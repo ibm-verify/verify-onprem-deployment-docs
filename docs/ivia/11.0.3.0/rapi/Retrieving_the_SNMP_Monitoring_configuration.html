@@ -1,0 +1,38 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving the SNMP Monitoring configuration</h1><div id="info"><div class="content"><p><doc> To retrieve the SNMP Monitoring configuration, issue an HTTP GET command on the SNMP Monitoring roles resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/snmp/v1</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">GET https://{appliance_hostname}/snmp/v1</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">Enables or disables SNMP Monitoring. Either snmpv1v2c or snmpv3 must be defined if SNMP monitoring is enabled. Only one of snmpv1v2c or snmpv3 may be defined.</td></tr><tr><td class="mono desc20">port</td><td class="mono desc20">Integer</td><td class="desc">The port the SNMP agent will listen on. Required if SNMP monitoring is enabled.</td></tr><tr><td class="mono desc20">snmpv1v2c</td><td class="mono desc20">SNMPv1/v2c Configuration</td><td class="desc">The SNMPv1/v2c configuration. Either this element or snmpv3 must be defined if SNMP monitoring is enabled. Only one of snmpv1v2c or snmpv3 may be defined.</td></tr><tr><td class="mono desc20">snmpv3</td><td class="mono desc20">SNMPv3 Configuration</td><td class="desc">The SNMPv3 configuration. Either this element or snmpv1v2c must be defined if SNMP monitoring is enabled. Only one of snmpv1v2c or snmpv3 may be defined. </td></tr></table><b class="tabbed"></b><br><h4>SNMPv1/v2c Configuration Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">community</td><td class="mono desc20">String</td><td class="desc">The SNMP Community string. </td></tr></table><b class="tabbed"></b><br><h4>SNMPv3 Configuration Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">securityUser</td><td class="mono desc20">String</td><td class="desc">The name of the user to access the SNMP agent</td></tr><tr><td class="mono desc20">securityLevel</td><td class="mono desc20">String</td><td class="desc">The security level granted to the user. Valid values are: "noAuthNoPriv", "authNoPriv", "authPriv"</td></tr><tr><td class="mono desc20">authPassword</td><td class="mono desc20">String</td><td class="desc">The password to used with the SNMP user. (Masked in responses)</td></tr><tr><td class="mono desc20">authProtocol</td><td class="mono desc20">String</td><td class="desc">The protocol associated with the SNMP user password. Valid values are: "MD5", "SHA"</td></tr><tr><td class="mono desc20">privacyPassword</td><td class="mono desc20">String</td><td class="desc">The privacy password for the SNMP agent. (Masked in responses)</td></tr><tr><td class="mono desc20">privacyProtocol</td><td class="mono desc20">String</td><td class="desc">The protocol associated with the SNMP privacy password. Valid values are: "DES", "CBC-DES" </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">SNMPv1/v2c
+ 
+ 200 OK
+ 
+ {
+   "snmpv1v2c": {
+     "community":"isam-community"
+   },
+   "enabled":true,
+   "port":161
+ }
+ 
+ SNMPv3 - Note that the passwords are masked
+ 
+ 200 OK
+ 
+ {
+   "snmpv3": {
+     "securityLevel":"authPriv",
+     "securityUser":"isamSnmp",
+     "authProtocol":"SHA",
+     "authPassword":"********",
+     "privacyProtocol":"CBC-DES",
+     "privacyPassword":"********"
+   },
+   "enabled":true,
+   "port":161
+ }
+ 
+ SNMP Monitoring disabled
+ 
+ 200 OK
+ 
+ {
+   "enabled":false,
+ }</pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

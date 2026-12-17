@@ -1,0 +1,79 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving the network configuration</h1><div id="info"><div class="content"><p><doc>  Get Complete Network Configuration </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/net</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>Request Successful</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">ContentType:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">general</td><td class="mono desc20">General Json</td><td class="desc">General Networking configuration</td></tr><tr><td class="mono desc20">dns</td><td class="mono desc20">DNS Json</td><td class="desc">DNS configuration</td></tr><tr><td class="mono desc20">interfaces</td><td class="mono desc20">Interface Json[]</td><td class="desc">Interface configuration<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">staticRoutes</td><td class="mono desc20">Static Routes Json[]</td><td class="desc">Static Route configuration <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>General Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">hostName</td><td class="mono desc20">String</td><td class="desc">system hostname. </td></tr></table><b class="tabbed"></b><br><h4>DNS Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">auto</td><td class="mono desc20">Boolean</td><td class="desc">true if DNS should be auto configured via dhcp.</td></tr><tr><td class="mono desc20">autoFromInterface</td><td class="mono desc20">String</td><td class="desc">uuid of interface whose dhcp will defined the dns settings.</td></tr><tr><td class="mono desc20">primaryServer</td><td class="mono desc20">String</td><td class="desc">primary DNS Server address</td></tr><tr><td class="mono desc20">secondaryServer</td><td class="mono desc20">String</td><td class="desc">secondary DNS Server address</td></tr><tr><td class="mono desc20">tertiaryServer</td><td class="mono desc20">String</td><td class="desc">tertiary DNS Server address</td></tr><tr><td class="mono desc20">searchDomains</td><td class="mono desc20">String</td><td class="desc">comma-separated list of DNS search domains </td></tr></table><b class="tabbed"></b><br><h4>Interface Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">unique id of the object.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">name of the object.</td></tr><tr><td class="mono desc20">comment</td><td class="mono desc20">String</td><td class="desc">comment to identify the interface object.</td></tr><tr><td class="mono desc20">objType</td><td class="mono desc20">String</td><td class="desc">type of the object (always "interface").</td></tr><tr><td class="mono desc20">label</td><td class="mono desc20">String</td><td class="desc">system label of the interface. e.g. "1.1".</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">one of "physical", "vlan", "bridge", "loopback".</td></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">true if the interface should be used, otherwise false.</td></tr><tr><td class="mono desc20">vlanId</td><td class="mono desc20">String</td><td class="desc">optional vlan id of interface in range "0".."4094".</td></tr><tr><td class="mono desc20">bondingMode</td><td class="mono desc20">String</td><td class="desc">none|slave|balance-rr|active-backup|balance-xor|broadcast|802.3ad|balance-tlb|balance-alb. Defaults to none if not provided.</td></tr><tr><td class="mono desc20">bondedTo</td><td class="mono desc20">String</td><td class="desc">Only required when bondingMode == 'slave'.  Set to UUID of interface bonded to.</td></tr><tr><td class="mono desc20">ipv4</td><td class="mono desc20">IPv4 Configuration Json</td><td class="desc">ipv4 configuration of the interface</td></tr><tr><td class="mono desc20">ipv6</td><td class="mono desc20">IPv6 Configuration Json</td><td class="desc">ipv6 configuration of the interface </td></tr></table><b class="tabbed"></b><br><h4>Static Routes Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">unique id of the object</td></tr><tr><td class="mono desc20">objType</td><td class="mono desc20">String</td><td class="desc">type of the object (always "staticRoute")</td></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">true if the route should be used, otherwise false.</td></tr><tr><td class="mono desc20">address</td><td class="mono desc20">String</td><td class="desc">route address (ipv4 or ipv6) or keyword "default"</td></tr><tr><td class="mono desc20">maskOrPrefix</td><td class="mono desc20">String</td><td class="desc">optional mask or prefix of the address</td></tr><tr><td class="mono desc20">gateway</td><td class="mono desc20">String</td><td class="desc">optional route gateway</td></tr><tr><td class="mono desc20">interfaceUUID</td><td class="mono desc20">String</td><td class="desc">optional interface for the route. If not defined, the operating system will determine the correct interface.</td></tr><tr><td class="mono desc20">metric</td><td class="mono desc20">Integer</td><td class="desc">optional route metric</td></tr><tr><td class="mono desc20">comment</td><td class="mono desc20">String</td><td class="desc">optional comment to identify the static route.</td></tr><tr><td class="mono desc20">table</td><td class="mono desc20">String</td><td class="desc">"main" or uuid of address. If not defined "main" is assumed. </td></tr></table><b class="tabbed"></b><br><h4>IPv4 Configuration Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">dhcp</td><td class="mono desc20">IPv4 DHCP Json</td><td class="desc">dhcp configuration details.</td></tr><tr><td class="mono desc20">addresses</td><td class="mono desc20">IPv4 Address Configuration Json[]</td><td class="desc">static address configuration details. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>IPv6 Configuration Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">dhcp</td><td class="mono desc20">IPv6 DHCP Json</td><td class="desc">dhcp configuration details.</td></tr><tr><td class="mono desc20">addresses</td><td class="mono desc20">IPv6 Address Configuration Json[]</td><td class="desc">static address configuration details. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>IPv4 DHCP Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">true to use dhcp to configure the interface, otherwise false.</td></tr><tr><td class="mono desc20">allowManagement</td><td class="mono desc20">Boolean</td><td class="desc">true to allow management access on the dhcp interface.</td></tr><tr><td class="mono desc20">providesDefaultRoute</td><td class="mono desc20">Boolean</td><td class="desc">true if the dhcp configuration should specify a default route.</td></tr><tr><td class="mono desc20">routeMetric</td><td class="mono desc20">Integer</td><td class="desc">optional default route metric if providesDefaultRoute is true. </td></tr></table><b class="tabbed"></b><br><h4>IPv4 Address Configuration Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">unique id of the object.</td></tr><tr><td class="mono desc20">objType</td><td class="mono desc20">String</td><td class="desc">type of the object (always "ipv4Address").</td></tr><tr><td class="mono desc20">address</td><td class="mono desc20">String</td><td class="desc">address value.</td></tr><tr><td class="mono desc20">maskOrPrefix</td><td class="mono desc20">String</td><td class="desc">subnet mask or prefix. e.g. "255.255.255.0", "24".</td></tr><tr><td class="mono desc20">broadcastAddress</td><td class="mono desc20">String</td><td class="desc">broadcast address on the subnet.</td></tr><tr><td class="mono desc20">allowManagement</td><td class="mono desc20">Boolean</td><td class="desc">true to allow management access on this address.</td></tr><tr><td class="mono desc20">isPrimary</td><td class="mono desc20">Boolean</td><td class="desc">true if this is the primary management address.</td></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">true to enabled this address, otherwise false. </td></tr></table><b class="tabbed"></b><br><h4>IPv6 DHCP Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">true to use dhcp to configure the interface, otherwise false.</td></tr><tr><td class="mono desc20">allowManagement</td><td class="mono desc20">Boolean</td><td class="desc">true to allow management access on the dhcp interface. </td></tr></table><b class="tabbed"></b><br><h4>IPv6 Address Configuration Json Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">unique id of the object.</td></tr><tr><td class="mono desc20">objType</td><td class="mono desc20">String</td><td class="desc">type of the object (always "ipv6Address").</td></tr><tr><td class="mono desc20">address</td><td class="mono desc20">String</td><td class="desc">address value.</td></tr><tr><td class="mono desc20">prefixLength</td><td class="mono desc20">String</td><td class="desc">prefix length in range "1".."128".</td></tr><tr><td class="mono desc20">allowManagement</td><td class="mono desc20">Boolean</td><td class="desc">true to allow management access on this address.</td></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">true to enabled this address, otherwise false. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+  200 OK
+  ContentType:application/json
+  {
+    "general"   : {
+      "hostName"         : "my.gw",
+
+    },
+    "dns"       : {
+      "auto"              : false,
+"autoFromInterface" : null,
+"primaryServer"     : "1.1.1.1",
+"secondaryServer"   : "2.2.2.2",
+"tertiaryServer"    : "3.3.3.3",
+"searchDomains"     : "my.com,com"
+
+    },
+    "interfaces": [{
+      "uuid"    : "ecb236a8-7f6a-48c2-a056-a4ae11f7d2e4",
+"name"    : "Private",
+"comment" : "",
+"objType" : "interface",
+"inUse"   : false,
+"label"   : "1.1",
+"type"    : "physical",
+"enabled" : true,
+"vlanId"  : null,
+"bondingMode": "none",
+"bondedTo": "",
+"ipv4"    : {
+  "dhcp"      : {
+    "enabled" : false,
+    "allowManagement" : false,
+    "providesDefaultRoute": false
+  },
+  "addresses" : [{
+    "uuid"            : "1e107d3b-0748-4e02-96f7-581cb8655356",
+    "objType"         : "ipv4Address",
+    "address"         : "10.0.254.1",
+    "maskOrPrefix"    : "24",
+    "broadcastAddress": null,
+    "allowManagement" : false,
+    "isPrimary"       : false,
+    "enabled"         : true
+  }]
+},
+"ipv6"    : {
+  "dhcp"      : {
+    "enabled" : false,
+    "allowManagement" : false
+  },
+  "addresses" : []
+}
+
+    }],
+    "staticRoutes": [{
+      "uuid"          : "7eb195d2-541c-45c3-a142-27ea85753b52",
+"objType"       : "staticRoute",
+"address"       : "default",
+"enabled"       : true,
+"maskOrPrefix"  : null,
+"gateway"       : "1.2.3.4",
+"metric"        : 0,
+"interfaceUUID" : "ecb236a8-7f6a-48c2-a056-a4ae11f7d2e4",
+"comment"       : "Our default static route."
+
+    }]
+  }
+ </pre></div></div></body></html>

@@ -1,0 +1,50 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve a list of attribute matchers</h1><div id="info"><div class="content"><p><doc>   To retrieve information on existing attribute matchers, issue an HTTP GET command on the   					 attribute-matchers resource URI. Qualify the list returned by specifying one or more   					 query parameters: sortBy or filter.  					 See the information about predefined attribute matchers and their properties in the  					 Administering topics of the IBM Knowledge Center. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/attribute-matchers/</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">sortBy</td><td>(Optional) The response field name that the returned data is sorted by. Precede the field name with a plus sign (+) for ascending order and a minus sign (-) for descending order.  Separate multiple field names by a comma. For example: sortBy=+fieldA or sortBy=-fieldB</td></tr><tr><td class="mono">filter</td><td>(Optional) One or more filter-statements, where filter-statement consists of &lt;name&gt;, &lt;operator&gt;, or &lt;expression&gt;. The &lt;name&gt; is the field name to apply the filter to. The &lt;operator&gt; is one of the following comparator operators: equals, gt, ge, lt, le, notequal, startswith, endswith, contains, or containsignorecase. The &lt;expression&gt; indicates the value to be included in the results. Multiple filter-statements can be combined with ' and '. The filter must be URL-safe encoded. For example: filter=fieldA%20contains%20scr%20and%20fieldB%20gt%205.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve a list of existing attribute matchers sorted ascendingly by URI:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/attribute-matchers/?sortBy=+uri
+ 
+ Retrieve the attribute matcher that is used with IP addresses:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/attribute-matchers/?filter=uri%20contains%20ipaddr
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Range:items n-nn/nnn</td><td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">Internally assigned ID value of the attribute matcher.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the attribute matcher.</td></tr><tr><td class="mono desc20">properties</td><td class="mono desc20">attributeMatcherProperty[]</td><td class="desc">Array of property values associated with this attribute matcher.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">predefined</td><td class="mono desc20">Boolean</td><td class="desc">True to indicate the attribute matcher is predefined and ships with the product.</td></tr><tr><td class="mono desc20">supportedDatatype</td><td class="mono desc20">String</td><td class="desc">"String" to accept string input for the properties.</td></tr><tr><td class="mono desc20">uri</td><td class="mono desc20">String</td><td class="desc">The identifier of the attribute matcher that is used in generated XACML. </td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>attributeMatcherProperty Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">ID of the attribute matcher associated with this property.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">A unique name for the attribute matcher property.</td></tr><tr><td class="mono desc20">value</td><td class="mono desc20">String</td><td class="desc">Current value for this property used by the attribute matcher. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ [
+ {
+ "id":"0",
+ "description":"Location attribute matcher",
+ "properties":[{"id":"0","name":"location.allowable.distance","value":"40"},
+               {"id":"0","name":"location.comparison","value":"Closest"}],
+ "predefined":true,
+ "supportedDatatype":"String",
+ "uri":"urn:ibm:security:matcher:location_matcher"
+ },
+ {
+ "id":"1",
+ "description":"Exact attribute matcher",
+ "properties":[],
+ "predefined":true,
+ "supportedDatatype":"String",
+ "uri":"urn:ibm:security:matcher:exact_match"
+ },
+ {
+ "id":"2",
+ "description":"Access time matcher",
+ "properties":[{"id":"2","name":"login.time.probability.threshold","value":"0.3"}],
+ "predefined":true,
+ "supportedDatatype":"String",
+ "uri":"urn:ibm:security:matcher:login_time_matcher"
+ },
+ {
+ "id":"3",
+ "description":"Internet Protocol address matcher",
+ "properties":[{"id":"3","name":"ip.blacklist","value":""},
+               {"id":"3","name":"ip.blacklist.netmask","value":""},
+               {"id":"3","name":"ip.whitelist","value":"X.X.X.X,X:X:X:X:X:X:X:X"},
+               {"id":"3","name":"ip.whitelist.netmask","value":"255.255.255.0,64"}],
+ "predefined":true,
+ "supportedDatatype":"String",
+ "uri":"urn:ibm:security:matcher:ipaddr_matcher"
+ }
+ ]    
+ </pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

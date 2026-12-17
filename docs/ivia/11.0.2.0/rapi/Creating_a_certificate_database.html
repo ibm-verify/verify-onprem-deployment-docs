@@ -1,0 +1,75 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Creating a certificate database</h1><div id="info"><div class="content"><p><doc>     To create a certificate database with the RESTful web service, issue an HTTP POST command on the SSL Certificates resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/isam/ssl_certificates/</p><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">kdb_name</td><td class="mono">String</td><td>No</td><td>The new certificate database name that is used to uniquely identify the certificate database.  Please note that the name cannot contain the following characters: /.</td></tr><tr><td class="mono">type</td><td class="mono">String</td><td>Yes</td><td>The type of the new certificate database. Valid options are "kdb" for local databases and "p11" for network databases. This parameter is optional. Defaults to "kdb".</td></tr><tr><td class="mono">token_label</td><td class="mono">String</td><td>Yes</td><td>The token label of the certificate database. Required if the database type is "p11".</td></tr><tr><td class="mono">serial_number</td><td class="mono">String</td><td>Yes</td><td>The serial number of the HSM partition. Property is only valid if "hsm_type" is "safenet".</td></tr><tr><td class="mono">passcode</td><td class="mono">String</td><td>Yes</td><td>The passcode of the certificate database. Required if the database type is "p11".</td></tr><tr><td class="mono">hsm_type</td><td class="mono">String</td><td>Yes</td><td>The type of network HSM device which is being used. Required if the database type is "p11". Valid types are "ncipher", "safenet" or "safenet-ha".</td></tr><tr><td class="mono">ip</td><td class="mono">String</td><td>Yes</td><td>The IP address of the module. Required if the database type is "p11".</td></tr><tr><td class="mono">port</td><td class="mono">Integer</td><td>Yes</td><td>The port of the module. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">kneti_hash</td><td class="mono">String</td><td>Yes</td><td>The hash of the KNETI key. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">esn</td><td class="mono">String</td><td>Yes</td><td>The Electronic Serial Number (ESN) of the module. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">secondary_ip</td><td class="mono">String</td><td>Yes</td><td>The IP address of the secondary module. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">secondary_port</td><td class="mono">Integer</td><td>Yes</td><td>The port of the secondary module. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">secondary_kneti_hash</td><td class="mono">String</td><td>Yes</td><td>The hash of the secondary's KNETI key. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">secondary_esn</td><td class="mono">String</td><td>Yes</td><td>The Electronic Serial Number (ESN) of the secondary module. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">use_rfs</td><td class="mono">Boolean</td><td>Yes</td><td>A flag indicating if an RFS will be used. Default is true. Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">rfs</td><td class="mono">String</td><td>Yes</td><td>The IP address of the Remote File System (RFS). Required if the hsm_type is "ncipher" and use_rfs is "true".</td></tr><tr><td class="mono">rfs_port</td><td class="mono">Integer</td><td>Yes</td><td>The port of the Remote File System (RFS). Only valid if the hsm_type is "ncipher".</td></tr><tr><td class="mono">rfs_auth</td><td class="mono">Boolean</td><td>Yes</td><td>Specifies whether KNETI authentication is used when connecting to the RFS. Only valid if the HSM type is "ncipher". Valid values are "on" or "off".</td></tr><tr><td class="mono">update_zip</td><td class="mono">File</td><td>Yes</td><td>A zip file containing local data to be uploaded from the device. Only valid if the hsm_type is "ncipher" and use_rfs is "false".</td></tr><tr><td class="mono">safenet_user</td><td class="mono">String</td><td>Yes</td><td>The SafeNet device admin account name. Only valid if the HSM type is "safenet". If not specified then the "admin" user is used.</td></tr><tr><td class="mono">safenet_pw</td><td class="mono">String</td><td>Yes</td><td>The password of the SafeNet device admin account. Only valid if the HSM type is "safenet" or "safenet-ha".</td></tr><tr><td class="mono">safenet_keystore_list</td><td class="mono">String[]</td><td>Yes</td><td>An optional list of SafeNet devices to add to a hagroup. Only valid if the HSM type is "safenet-ha".<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono">safenet_primary_keystore</td><td class="mono">String</td><td>Yes</td><td>The name of the Verify Identity Access SafeNet keystore to designate as the primary member for a hagroup. Only valid if the HSM type is "safenet-ha". </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">
+ Local certificate database
+ POST https://{appliance_hostname}/isam/ssl_certificates
+
+ POST_DATA: {
+ "kdb_name": "junctionkdb",
+ "type": "kdb"
+ }
+
+ Network certificate database: nCipher
+ POST https://{appliance_hostname}/isam/ssl_certificates
+
+ POST_DATA: {
+ "kdb_name": "junctionkdb",
+ "type": "p11",
+ "token_label": "label",
+ "passcode": "passcode",
+ "hsm_type": "ncipher",
+ "ip": "10.150.25.207",
+ "rfs": "10.150.25.208"
+ }
+
+ POST https://{appliance_hostname}/isam/ssl_certificates
+
+ POST_DATA: {
+ "kdb_name": "junctionkdb",
+ "type": "p11",
+ "token_label": "label",
+ "passcode": "passcode",
+ "hsm_type": "ncipher",
+ "ip": "10.150.25.207",
+ "port": 80,
+ "secondary_ip": "10.150.25.208",
+ "secondary_port": 80,
+ "kneti_hash": "2418ec85c86027eb2d5959fef35edc5e1b3b698f",
+ "esn": "3138-147F-2D64",
+ "rfs": "10.150.25.208",
+ "rfs_port": 81,
+ "rfs_auth": "on",
+ }
+
+ POST https://{appliance_hostname}/isam/ssl_certificates
+ The data in this request must be sent as multipart/form-data, not as JSON.
+
+ FORM_DATA: {
+ "kdb_name": "junctionkdb",
+ "type": "p11",
+ "token_label": "label",
+ "passcode": "passcode",
+ "hsm_type": "ncipher",
+ "ip": "10.150.25.207",
+ "use_rfs": false,
+ "update_zip": [zip as multipart]
+ }
+
+ Network certificate database: SafeNet
+ POST https://{appliance_hostname}/isam/ssl_certificates
+
+ POST_DATA: {
+ "kdb_name": "junctionkdb",
+ "type": "p11",
+ "token_label": "label",
+ "serial_number": "492364010",
+ "passcode": "passcode",
+ "hsm_type": "safenet",
+ "ip": "10.150.25.207",
+ "safenet_user": "admin",
+ "safenet_pw": "password"
+ }
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">The new certificate database name. </td></tr></table><b class="tabbed"></b><br><div class="note note"><span class="notetitle"><b>Note:</b></span> For the changes to take effect, they must be deployed as described in Configuration changes commit process.
+ </div><h3>Response Example</h3><pre class="filled">
+ 200 OK
+
+ {"id":"the new certificate database name"}
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

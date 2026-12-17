@@ -1,0 +1,88 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Create Container Deployment</h1><div id="info"><div class="content"><p><doc>          Create a new managed container deployment. </doc></p><p><doc> Warning: This API does not function without installing the Appliance Container Extension                  from the IBM Security App Exchange. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/isam/container_ext/container</p><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">name</td><td class="mono">String</td><td>No</td><td>Name of the container deployment.</td></tr><tr><td class="mono">image</td><td class="mono">String</td><td>No</td><td>Container image to use.</td></tr><tr><td class="mono">type</td><td class="mono">String</td><td>No</td><td>Container deployment metadata type.</td></tr><tr><td class="mono">ports</td><td class="mono">containerPortMap</td><td>No</td><td>Mapping between container ports and host ports.</td></tr><tr><td class="mono">volumes</td><td class="mono">containerVolumeMap</td><td>No</td><td>Container volume mount properties.</td></tr><tr><td class="mono">env</td><td class="mono">containerEnvMap</td><td>Yes</td><td>Container environment variable properties.</td></tr><tr><td class="mono">secrets</td><td class="mono">containerSecret[]</td><td>Yes</td><td>An optional list of secrets to pass to the container.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono">logging</td><td class="mono">containerLogging</td><td>Yes</td><td>Container logfile rollover properties.</td></tr><tr><td class="mono">command</td><td class="mono">String</td><td>Yes</td><td>An optional command from the metadata document to run instead of the container entrypoint.</td></tr><tr><td class="mono">args</td><td class="mono">String[]</td><td>Yes</td><td>An optional list of arguments to pass to the specified command. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>containerPortMap</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">name</td><td class="mono">String</td><td>No</td><td>Name of the Metadata port mapping being forwarded to the host appliance.</td></tr><tr><td class="mono">value</td><td class="mono">String</td><td>No</td><td>Host port to map to. This can optionally include an interface address. for example, "192.168.42.201:30443" </td></tr></table><b class="tabbed"></b><br><h4>containerVolumeMap</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">name</td><td class="mono">String</td><td>No</td><td>Name of Metadata volume mount point.</td></tr><tr><td class="mono">value</td><td class="mono">String</td><td>No</td><td>Id of the volume being mounted. </td></tr></table><b class="tabbed"></b><br><h4>containerEnvMap</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">name</td><td class="mono">String</td><td>No</td><td>Name of environment variable to create.</td></tr><tr><td class="mono">value</td><td class="mono">String</td><td>No</td><td>Value of environment variable. </td></tr></table><b class="tabbed"></b><br><h4>containerSecret</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">name</td><td class="mono">String</td><td>No</td><td>The name of the secret.</td></tr><tr><td class="mono">target</td><td class="mono">String</td><td>No</td><td>The target for the secret (either a filename or an environment variable, distinguished by embedded '/' characters). </td></tr></table><b class="tabbed"></b><br><h4>containerLogging</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">max_files</td><td class="mono">Integer</td><td>Yes</td><td>The maximum number of roll-over log files to keep. If a value is not specified, the default of 10 (10 files) will be used.</td></tr><tr><td class="mono">max_size</td><td class="mono">Integer</td><td>Yes</td><td>The maximum size of a log file, in megabytes, before it will be rolled over.  If a value is not specified, the default of 10 (10MB) will be used. </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">
+ POST https://{appliance_hostname}/isam/container_ext/container
+ POST_DATA: {
+       "name": "iag-deployment",
+       "image": "icr.io/ibmappgateway/ibm-application-gateway:23.04",
+       "type": "ibm-application-gateway",
+       "ports": [
+           {
+               "name": "https",
+               "value": "192.168.42.201:30443"
+           },
+           {
+               "name": "http",
+               "value": "0.0.0.0:30080"
+           }
+       ],
+       "volumes": [
+           {
+               "name": "configuration",
+               "value": "config.volume"
+           }
+       ],
+       "secrets": [
+           {
+               "name": "my.secret",
+               "target": "mysecretenv"
+           },
+           {
+               "name": "my.secret",
+               "target": "/var/my.secret.file"
+           }
+       ]
+   }
+ </pre></div><hr><h2>Response</h2><h3>Code: 201</h3><div class="content"><p>The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">Appliance generated unique identifier for this container deployment.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">Name of container created.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Metadata type used for container deployment.</td></tr><tr><td class="mono desc20">image</td><td class="mono desc20">String</td><td class="desc">Container image deployed. This include registry and tag information.</td></tr><tr><td class="mono desc20">state</td><td class="mono desc20">String</td><td class="desc">Current container state.</td></tr><tr><td class="mono desc20">ports</td><td class="mono desc20">containerPortMap</td><td class="desc">Properties for container to host port forwarding.</td></tr><tr><td class="mono desc20">volumes</td><td class="mono desc20">containerVolumeMap</td><td class="desc">Properties for config volume  mounts.</td></tr><tr><td class="mono desc20">env</td><td class="mono desc20">containerEnvMap</td><td class="desc">Properties for container environment variables.</td></tr><tr><td class="mono desc20">secrets</td><td class="mono desc20">containerSecret[]</td><td class="desc">A list of secrets which are referenced by the container.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">logging</td><td class="mono desc20">containerLogging</td><td class="desc">Container logfile rollover properties.</td></tr><tr><td class="mono desc20">state</td><td class="mono desc20">containerState</td><td class="desc">Properties for current container state. </td></tr></table><b class="tabbed"></b><br><h4>containerPortMap Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">Name of the Metadata port mapping being forwarded to the host appliance.</td></tr><tr><td class="mono desc20">value</td><td class="mono desc20">String</td><td class="desc">Host port to map to. This can optionally include an interface address. for example, "192.168.42.201:30443" </td></tr></table><b class="tabbed"></b><br><h4>containerVolumeMap Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">Name of Metadata volume mount point.</td></tr><tr><td class="mono desc20">value</td><td class="mono desc20">String</td><td class="desc">Id of the volume being mounted. </td></tr></table><b class="tabbed"></b><br><h4>containerEnvMap Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">Name of environment variable to create.</td></tr><tr><td class="mono desc20">value</td><td class="mono desc20">String</td><td class="desc">Value of environment variable. </td></tr></table><b class="tabbed"></b><br><h4>containerSecret Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name of the secret.</td></tr><tr><td class="mono desc20">target</td><td class="mono desc20">String</td><td class="desc">The target for the secret (either a filename or an environment variable, distinguished by embedded '/' characters). </td></tr></table><b class="tabbed"></b><br><h4>containerLogging Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">max_files</td><td class="mono desc20">Integer</td><td class="desc">The maximum number of roll-over log files to keep. If a value is not specified, the default of 10 (10 files) will be used.</td></tr><tr><td class="mono desc20">max_size</td><td class="mono desc20">Integer</td><td class="desc">The maximum size of a log file, in megabytes, before it will be rolled over.  If a value is not specified, the default of 10 (10MB) will be used. </td></tr></table><b class="tabbed"></b><br><h4>containerState Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">container-id</td><td class="mono desc20">String</td><td class="desc">64 character container id generated by the container runtime.</td></tr><tr><td class="mono desc20">container-running</td><td class="mono desc20">String</td><td class="desc">Boolean value of whether the container is running.</td></tr><tr><td class="mono desc20">container-image-id</td><td class="mono desc20">String</td><td class="desc">64 character image id generated by container runtime. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 201 CREATED
+   {
+     "id": "5fedc3d8-3d6b-11ee-87d8-5254003b7b74",
+     "name": "iag-deployment",
+     "type": "ibm-application-gateway",
+     "image": "icr.io/ibmappgateway/ibm-application-gateway:23.04",
+     "target-state": "running",
+     "ephemeral": false,
+     "ports": [
+       {
+         "name": "https",
+         "value": "192.168.42.201:30443"
+       },
+       {
+         "name": "http",
+         "value": "0.0.0.0:30080"
+       }
+     ],
+     "volumes": [
+       {
+         "name": "configuration",
+         "value": "3433f812-3d6a-11ee-a54e-5254003b7b74"
+       }
+     ],
+     "env": [
+       {}
+     ],
+     "secrets": [
+         {
+             "name": "my.secret",
+             "target": "mysecretenv"
+         },
+         {
+             "name": "my.secret",
+             "target": "/var/my.secret.file"
+         }
+     ],
+     "logging": {
+       "max_size": 20,
+       "max_files": 10
+     },
+     "state": {
+       "container-id": "38a2b543b3e3c7a4d0559b76319f59c31d8004567762535a239a068323f4f00d",
+       "container-running": "true",
+       "container-image-id": "727a26a350dc9f9e552cc76ed42d5b1c6a3eb280525f792abe6f6dfd997a35a7"
+     }
+   }
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

@@ -1,0 +1,28 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Exporting the filtered System Event Log</h1><div id="info"><div class="content"><p><doc>  To export the event log with the RESTful web service, issue an HTTP GET command on the system events log resource URI with a {field} and {filter} added to the path. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/events/system/{field}/{filter}</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">field</td><td>The field to apply the given filter to. Possible values: "occurred", "description", "eventid", "priority", "all".</td></tr><tr><td class="mono">filter</td><td>The filter pattern to be applied against the given field. The '*'' wildcard character can be used.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">Retrieving all events with a "priority" value which matches the pattern "high*"
+  GET https://{appliance_hostname}/events/system/priority/high*
+
+Retrieving all events with an "occurred" value which matches the pattern "1523364226"
+  GET https://{appliance_hostname}/events/system/occurred/1523364226
+  Note: There is an additional API "Exporting the filtered System Event Log Using a 
+        Date Range" which can be used to return events based on time ranges.
+</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">occurred</td><td class="mono desc20">String</td><td class="desc">The time of the Event, a numerical number that indicates Unix time in seconds.</td></tr><tr><td class="mono desc20">eventId</td><td class="mono desc20">String</td><td class="desc">The Event ID</td></tr><tr><td class="mono desc20">priority</td><td class="mono desc20">String</td><td class="desc">The priority of the event</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">The description for the event</td></tr><tr><td class="mono desc20">tzOffset</td><td class="mono desc20">Integer</td><td class="desc">The Timezone offset in milliseconds </td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h3>Response Example</h3><pre class="filled">200 ok
+
+ [
+   {
+     id: 200,
+     "occurred": "152338638",
+     "eventid": "WGAWA0643E",
+     "priority" "high",
+     "description": "High CPU utilization: 100%",
+     "tzOffset": 36000000
+   },
+   {
+     id: 192,
+     "occurred": "1523374590",
+     "eventid": "WGAWA0643E",
+     "priority" "high",
+     "description": "High CPU utilization: 100%",
+     "tzOffset": 36000000
+   }
+ ]
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

@@ -1,0 +1,103 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve the current audit configuration</h1><div id="info"><div class="content"><p><doc>   To retrieve the current audit configuration, issue an HTTP GET command on the   					 audit resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/audit/</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve the current audit configuration:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/audit
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">useJSONFormat</td><td class="mono desc20">Boolean</td><td class="desc">A flag indicating whether or not the audit events should be logged as JSON or XML.</td></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">The unique identifier of the audit type.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">The type of audit. Valid values are Syslog.</td></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">A flag indicating whether or not auditing is enabled.</td></tr><tr><td class="mono desc20">verbose</td><td class="mono desc20">Boolean</td><td class="desc">A flag indicating whether or not verbose auditing is enabled. This will add additional information to the audit events.</td></tr><tr><td class="mono desc20">config</td><td class="mono desc20">auditConfig[]</td><td class="desc">A list of audit configuration items. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>auditConfig Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">datatype</td><td class="mono desc20">String</td><td class="desc">The data type for this item. For example String, Integer or Boolean.</td></tr><tr><td class="mono desc20">sensitive</td><td class="mono desc20">String</td><td class="desc">A flag indicating whether or not this item contains sensitive data.</td></tr><tr><td class="mono desc20">validValues</td><td class="mono desc20">String[]</td><td class="desc">The list of valid values for this item.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">value</td><td class="mono desc20">String</td><td class="desc">The value for this item. If validValues has been specified this must match one of those values.</td></tr><tr><td class="mono desc20">key</td><td class="mono desc20">String</td><td class="desc">The name of this configuration item. Must match one of the keys included in the audit response. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ [
+   {
+     "useJSONFormat": false,
+     "id":"1",
+     "type":"Syslog",
+     "config":[
+       {
+         "datatype":"Integer",
+         "sensitive":false, 
+         "validValues":[],
+         "value":"1000",
+         "key":"ISAM.Audit.syslogclient.MAX_QUEUE_SIZE"
+       },
+       {
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"-1",
+         "key":"ISAM.Audit.syslogclient.QUEUE_FULL_TIMEOUT"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"TRANSPORT_UDP",
+         "key":"ISAM.Audit.syslogclient.TRANSPORT"
+       },
+       {
+         "datatype":"Hostname",
+         "sensitive":false,
+         "validValues":[],
+         "value":"127.0.0.1",
+         "key":"ISAM.Audit.syslogclient.SERVER_HOST"
+       },
+       {
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"514",
+         "key":"ISAM.Audit.syslogclient.SERVER_PORT"
+       },
+       {
+         "datatype":"Boolean",
+         "sensitive":false,
+         "validValues":[],
+         "value":"false",
+         "key":"ISAM.Audit.syslogclient.CLIENT_CERT_AUTH_REQUIRED"
+       },
+       { 
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"1",
+         "key":"ISAM.Audit.syslogclient.NUM_SENDER_THREADS"
+       },
+       {
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"2",
+         "key":"ISAM.Audit.syslogclient.NUM_RETRY"
+       },
+       {
+         "datatype":"Boolean",
+         "sensitive":false,
+         "validValues":[],
+         "value":"false",
+         "key":"ISAM.Audit.syslogclient.FAILOVER_TO_DISK"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"",
+         "key":"ISAM.Audit.syslogclient.CLIENT_AUTH_KEY"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"",
+         "key":"ISAM.Audit.syslogclient.SSL_TRUST_STORE"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"",
+         "key":"ISAM.Audit.syslogclient.TAG"
+       }
+     ],
+     "enabled":false,
+     "verbose":false
+   }
+ ]    
+ </pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

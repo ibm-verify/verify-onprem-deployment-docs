@@ -1,0 +1,68 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve a list of API protection clients</h1><div id="info"><div class="content"><p><doc>   To retrieve information on registered API protection clients,                       issue an HTTP GET command on the clients resource URI.                       Qualify the list returned by specifying one or more                       query parameters: sortBy, count, start, or filter. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/clients/</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">sortBy</td><td>(Optional) The response field name that the returned data is sorted by. Precede the field name with a plus sign (+) for ascending order and a minus sign (-) for descending order.  Separate multiple field names by a comma. For example: sortBy=+fieldA or sortBy=-fieldB</td></tr><tr><td class="mono">count</td><td>(Optional) The number of records to return.</td></tr><tr><td class="mono">start</td><td>(Optional) The record index from which to start returns. If specified, also define the count query parameter. Default is 0.</td></tr><tr><td class="mono">filter</td><td>(Optional) One or more filter-statements, where filter-statement consists of &lt;name&gt;, &lt;operator&gt;, or &lt;expression&gt;. The &lt;name&gt; is the field name to apply the filter to. The &lt;operator&gt; is one of the following comparator operators: equals, gt, ge, lt, le, notequal, startswith, endswith, contains, or containsignorecase. The &lt;expression&gt; indicates the value to be included in the results. Multiple filter-statements can be combined with ' and '. The filter must be URL-safe encoded. For example: filter=fieldA%20contains%20scr%20and%20fieldB%20gt%205.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve a list of existing API protection clients sorted ascendingly
+ by name:
+
+ GET https://{appliance_hostname}/iam/access/v8/clients/?sortBy=+name
+
+ Retrieve a list of existing API protection clients associated with the
+ company "Big":
+
+ GET https://{appliance_hostname}/iam/access/v8/clients/
+ ?sortBy=+name&amp;filter=companyName%20contains%20Big
+
+ Page through the clients beginning with 'm' (case-sensitive):
+
+ GET https://{appliance_hostname}/iam/access/v8/definitions/
+ ?filter=name%20startswith%m&amp;count=5&amp;start=2
+
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Range:items n-nn/nnn</td><td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">phone</td><td class="mono desc20">String</td><td class="desc">The telephone number of the contact person for this client.</td></tr><tr><td class="mono desc20">definition</td><td class="mono desc20">String</td><td class="desc">The ID of the related API protection definition which owns and defines this client. A client registration can only belong to one definition, but a definition can own many client registrations.  The definition cannot be modified.</td></tr><tr><td class="mono desc20">companyName</td><td class="mono desc20">String</td><td class="desc">Name of the company associated with this client.</td></tr><tr><td class="mono desc20">otherInfo</td><td class="mono desc20">String</td><td class="desc">Other information about the client contact.</td></tr><tr><td class="mono desc20">clientSecret</td><td class="mono desc20">String</td><td class="desc">A string that identifies this client as confidential and serves as this client's secret.  The client secret mechanism is a means of authorizing a client. Applications requesting an access token must know the client secret in order to gain the token.  Null indicates the client is considered a public client. If secret hashing is enabled it will be ********.</td></tr><tr><td class="mono desc20">companyUrl</td><td class="mono desc20">String</td><td class="desc">URL for the company associated with this client.</td></tr><tr><td class="mono desc20">clientId</td><td class="mono desc20">String</td><td class="desc">A unique OAUTH client identifier to identify this client to the authorization server. It is sent in the token endpoint request to perform client authentication.</td></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">Internally assigned ID value of the client.</td></tr><tr><td class="mono desc20">email</td><td class="mono desc20">String</td><td class="desc">The email address of the contact person for this client.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">A meaningful name to identify this API protection client.</td></tr><tr><td class="mono desc20">contactType</td><td class="mono desc20">String</td><td class="desc">Further describes the contact with one of the following values: "TECHNICAL", "SUPPORT", "ADMINISTRATIVE", "BILLING", or "OTHER".</td></tr><tr><td class="mono desc20">redirectUri</td><td class="mono desc20">String</td><td class="desc">The redirect URI to use for this client.</td></tr><tr><td class="mono desc20">contactPerson</td><td class="mono desc20">String</td><td class="desc">Name of the contact person for this client.</td></tr><tr><td class="mono desc20">requirePkce</td><td class="mono desc20">Boolean</td><td class="desc">Whether or not this client must perform proof of key exchange when performing an authorization code flow. This follows RFC 7636.</td></tr><tr><td class="mono desc20">encryptionDb</td><td class="mono desc20">String</td><td class="desc">The database containing the JWT encryption key. Not required for dir/AES key wrap / AES GCM key wrap.</td></tr><tr><td class="mono desc20">encryptionCert</td><td class="mono desc20">String</td><td class="desc">The certificate label of the JWT encryption key. Not required for dir/AES key wrap / AES GCM key wrap.</td></tr><tr><td class="mono desc20">jwksUri</td><td class="mono desc20">String</td><td class="desc">URI which is the location that a clients published JWK set. Used in validating client assertions, request JWTs and for encrypting id_tokens.</td></tr><tr><td class="mono desc20">introspectWithSecret</td><td class="mono desc20">Boolean</td><td class="desc">Does this client require a client secret when introspecting.</td></tr><tr><td class="mono desc20">extProperties</td><td class="mono desc20">ExtProperties</td><td class="desc">Dynamic Client information. This is free form JSON. </td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>ExtProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">property</td><td class="mono desc20">String</td><td class="desc">Any number of any typed properties can be added to the extension properties of a client. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ [
+ {
+ "phone":"8887777777",
+ "definition":"1",
+ "companyName":"My Big Company",
+ "otherInfo":"",
+ "clientSecret":null,
+ "companyUrl":"",
+ "clientId":"96kzkxpbKzSbPRtS8rO0",
+ "id":"1",
+ "email":"JaneDoe@us.big.com",
+ "name":"MyApp",
+ "contactType":"SUPPORT",
+ "redirectUri":"",
+ "contactPerson":"Jane Doe",
+ "requirePkce":false,
+ "encryptionDb":"rt_profile_keys",
+ "encryptionCert":"server",
+ "jwksUri":"https://www.big.com/sps/jwks",
+ "extProperties":{},
+ "introspectWithSecret": true"
+ },
+ {
+ "phone":"8888888",
+ "definition":"4",
+ "companyName":"Scriptilutions",
+ "otherInfo":null,
+ "clientSecret":"4b2cWJHadrQqlOwmnKDz",
+ "companyUrl":"http://scriptilutions.com",
+ "clientId":"V8QbWont0GJehT0IGthy",
+ "id":"2",
+ "email":"DonHeaderer@script.com",
+ "name":"myClientScribe",
+ "contactType":"BILLING",
+ "redirectUri":"http://scriptilution.com/rediscript",
+ "contactPerson":"Don Headerer",
+ "requirePkce":false,
+ "encryptionDb":"rt_profile_keys",
+ "encryptionCert":"server",
+ "jwksUri":"https://www.scriptilutions.com/jwks",
+ "extProperties":{}.
+ "introspectWithSecret": true"
+ }
+ ]
+
+ Note: If secret hashing is enabled the clientSecret will be returned as ******** if a secret is set.
+ 
+ </pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

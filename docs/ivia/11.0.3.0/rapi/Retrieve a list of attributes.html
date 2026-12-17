@@ -1,0 +1,55 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve a list of attributes</h1><div id="info"><div class="content"><p><doc>   To retrieve information on existing attributes, issue an HTTP GET command on the   					 attributes resource URI. Qualify the list returned by specifying one or more   					 query parameters: sortBy, count, start, or filter. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/attributes/</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">sortBy</td><td>(Optional) The response field name that the returned data is sorted by. Precede the field name with a plus sign (+) for ascending order and a minus sign (-) for descending order.  Separate multiple field names by a comma. For example: sortBy=+fieldA or sortBy=-fieldB</td></tr><tr><td class="mono">count</td><td>(Optional) The number of records to return.</td></tr><tr><td class="mono">start</td><td>(Optional) The record index from which to start returns. If specified, also define the count query parameter. Default is 0.</td></tr><tr><td class="mono">filter</td><td>(Optional) One or more filter-statements, where filter-statement consists of &lt;name&gt;, &lt;operator&gt;, or &lt;expression&gt;. The &lt;name&gt; is the field name to apply the filter to. The &lt;operator&gt; is one of the following comparator operators: equals, gt, ge, lt, le, notequal, startswith, endswith, contains, or containsignorecase. The &lt;expression&gt; indicates the value to be included in the results. Multiple filter-statements can be combined with ' and '. The filter must be URL-safe encoded. For example: filter=fieldA%20contains%20scr%20and%20fieldB%20gt%205.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve a list of existing attributes sorted ascendingly by name:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/attributes/?sortBy=+name
+ 
+ Retrieve the first 10 attributes:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/attributes/
+ ?sortBy=+name&amp;count=10
+ 
+ Retrieve all attributes beginning with 'A' (case-sensitive) with an ID 
+ greater than 44:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/attributes/
+ ?filter=id%20gt%2044%20and%20name%20startswith%20A
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Range:items n-nn/nnn</td><td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">tags</td><td class="mono desc20">String</td><td class="desc">Internal use only. Value is null.</td></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">Internally assigned ID value of the attribute.</td></tr><tr><td class="mono desc20">category</td><td class="mono desc20">String</td><td class="desc">The part of the XACML request that the attribute value comes from: 'Subject', 'Environment', 'Action', 'Resource'.</td></tr><tr><td class="mono desc20">matcher</td><td class="mono desc20">String</td><td class="desc">ID of the attribute matcher that is used to compare the value of this attribute in an incoming device fingerprint with an existing device fingerprint of the user.</td></tr><tr><td class="mono desc20">issuer</td><td class="mono desc20">String</td><td class="desc">The name of the policy information point from which the value of the attribute is retrieved.  Null if a policy information point is not used.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the attribute.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">A unique name for the attribute.</td></tr><tr><td class="mono desc20">datatype</td><td class="mono desc20">String</td><td class="desc">The type of values that the attribute can accept: 'String','Integer','Double','Boolean','Time','Date','X500Name'.</td></tr><tr><td class="mono desc20">storageDomain</td><td class="mono desc20">attributeStorageDomain</td><td class="desc">Boolean indicators of where the attribute is stored:  session, behavior, device.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">attributeType</td><td class="desc">Boolean indicators of where the attribute is used: policy, risk profiles.</td></tr><tr><td class="mono desc20">uri</td><td class="mono desc20">String</td><td class="desc">The identifier of the attribute that is used in the generated XACML policy.</td></tr><tr><td class="mono desc20">predefined</td><td class="mono desc20">Boolean</td><td class="desc">True, if the attribute is predefined and ships with the product; false, if the attribute is custom defined. Predefined attributes cannot be deleted. </td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>attributeStorageDomain Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">session</td><td class="mono desc20">Boolean</td><td class="desc">True if the attribute is collected in the user session.  Session attributes are stored temporarily until the session times out.  If the device is registered, they are also stored as part of the device fingerprint.</td></tr><tr><td class="mono desc20">behavior</td><td class="mono desc20">Boolean</td><td class="desc">True if historic data for this attribute is stored in the database and used for behavior-based attribute matching.</td></tr><tr><td class="mono desc20">device</td><td class="mono desc20">Boolean</td><td class="desc">True if the attribute is stored when a device is registered as part of the device fingerprint. </td></tr></table><b class="tabbed"></b><br><h4>attributeType Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">risk</td><td class="mono desc20">Boolean</td><td class="desc">True if the attribute is used in risk profiles.</td></tr><tr><td class="mono desc20">policy</td><td class="mono desc20">Boolean</td><td class="desc">True if the attribute is used in policies. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ [
+ {"tags":null,
+ "id":"39",
+ "category":"Environment",
+ "matcher":"1",
+ "issuer":null,
+ "description":"The session ID for the current attribute session.",
+ "name":"ac.uuid",
+ "datatype":"String",
+ "storageDomain":{"session":false,
+                  "behavior":true,
+                  "device":false},
+ "type":{"risk":true,
+         "policy":false},
+ "uri":"ac.uuid",
+ "predefined":true
+ }, 
+ {
+ "tags":null,
+ "id":"45",
+ "category":"Environment",
+ "matcher":"1",
+ "issuer":null,
+ "description":"A test attribute",
+ "name":"myAttribute",
+ "datatype":"Integer",
+ "storageDomain":{"session":false,
+                  "behavior":false, 
+                  "device":true},
+ "type":{"risk":false,
+         "policy":true},
+ "uri":"my.attribute",
+ "predefined":false
+ }
+ ]    
+ </pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

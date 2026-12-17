@@ -1,0 +1,25 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Install an update package</h1><div id="info"><div class="content"><p><doc> To install one or more available updates, issue an HTTP POST command on the available updates                  URI.                  <p>Use the <b>List the available updates</b> API to discover the update packages which can be                  installed.</p>                  <p>This API will also provide the "type" and "version" fields which should be used in requests                  to to this API.</p> </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/updates/available/install</p><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">updates</td><td class="mono">updatesJson[]</td><td>No</td><td>The list of available updates to install <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>updatesJson</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">type</td><td class="mono">String</td><td>No</td><td>The type of update package to install (For example, "firmware")</td></tr><tr><td class="mono">version</td><td class="mono">String</td><td>No</td><td>The version of the update package to install (For example, "10.0.6.0") </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">POST https://{appliance_hostname}/updates/available/install
+
+POST_DATA:
+{
+  "updates":
+  [
+    {
+      "type":"firmware",
+      "version":"10.0.6.0"
+    }
+  ]
+}</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Response Example</h3><pre class="filled">200 OK</pre></div><h3>Code: 400</h3><div class="content"><p>Invalid request</p><div class="note note"><span class="notetitle"><b>Note:</b></span> This response may be returned if the "type" and "version" fields were not present in the                 request.</div><div class="note note"><span class="notetitle"><b>Note:</b></span> This response may also be returned if the update operation is invalid for the current
+                 platform. For example, "firmware" updates can not be installed on Container deployments.</div><h3>Response Example</h3><pre class="filled">Malformed request:
+{
+  "result":"Required parameters are missing."
+}
+
+Unsupported operation:
+{
+   "result":"Firmware updates are not supported in this environment."
+}</pre></div><h3>Code: 404</h3><div class="content"><p>Not found</p><div class="note note"><span class="notetitle"><b>Note:</b></span> The provided "type" and "version" could not be resolved to an available update. Use the                 List the available updates API to discover valid values for these fields.</div><h3>Response Example</h3><pre class="filled">{
+  "result":"error"
+}</pre></div><h3>Code: 500</h3><div class="content"><p>Internal error</p><div class="note note"><span class="notetitle"><b>Note:</b></span> The package installation mechanism failed. If the file was uploaded using the Upload an                 update package API, ensure that the file checksum is correct.</div><h3>Response Example</h3><pre class="filled">{
+  "result":"error"
+}</pre></div></div></body></html>
