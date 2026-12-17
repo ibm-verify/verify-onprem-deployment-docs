@@ -1,0 +1,59 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Duplicate an existing policy</h1><div id="info"><div class="content"><p><doc>   To duplicate an existing policy, issue an HTTP POST                     command on the policies resource URI.  The POST DATA                    should come directly from the response data of an HTTP GET                    command for an existing policy. </doc></p><p><doc>   Policy creation is only supported using the Policy Editor                    on the appliance local management interface (LMI).  However,                    the POST command of the policies resource URI can be used to                    create a new policy by duplicating an existing policy.                     Use policy duplication to migrate policy to a different                     appliance or to restore a policy from a backup.  Ensure                    that the XACML submitted with this command was created                     using the Policy Editor on the LMI and that it was not altered                    in any way. Other XACML sources are not supported.  </doc></p><p><doc>   First, issue an HTTP GET command on the policies resource URI                     specifying the policy_id of the existing policy that you want                    to duplicate: https://{appliance_hostname}/iam/access/v8/policies/{policy_id}.                    Carefully copy the entire response maintaining all spaces and escape                    characters in the 'policy' element of the response payload . Use it                     as the request payload for the POST command of the                     policies resource URI, as described below.  Make any further updates                    to the generated XACML of the newly created policy using the                     Policy Editor on the LMI. </doc></p><p><doc>   Note: All attributes and obligations used within the extracted policy                    must be defined and available on the system where the duplicate                    policy is being created.                                      </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/policies/</p><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">dialect</td><td class="mono">String</td><td>No</td><td>The XACML specification used within the policy. Only valid value is XACML Version 2, "urn:oasis:names:tc:xacml:2.0:policy:schema:os".</td></tr><tr><td class="mono">description</td><td class="mono">String</td><td>Yes</td><td>A description of the policy.  If omitted, the description is set to "".</td></tr><tr><td class="mono">attributesrequired</td><td class="mono">Boolean</td><td>No</td><td>True if the values for any attributes specified in the policy must be present in the incoming request.  False if the attribute values may optionally be present.</td></tr><tr><td class="mono">name</td><td class="mono">String</td><td>No</td><td>The name of the policy.</td></tr><tr><td class="mono">policy</td><td class="mono">String</td><td>No</td><td>The configured policy in XACML 2.0.  This is an escaped character string that must come directly from the response of an HTTP GET command for an existing policy which was created using the Policy Editor on the appliance LMI.</td></tr><tr><td class="mono">predefined</td><td class="mono">Boolean</td><td>No</td><td>False to indicate the policy is custom defined. </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">
+ Migrate myLocationPolicy, an existing policy created using the
+ Policy Editor on the LMI, to a different appliance:
+ 
+ 1) Get the XACML string of myLocationPolicy, with policy ID value 12,
+ by issuing a GET command on the policies resource URI:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/policies/12
+ 
+ Response:
+ 200 OK
+ {
+ "id":"12",
+ "dialect":"urn:oasis:names:tc:xacml:2.0:policy:schema:os",
+ "description":"At work location policy.",
+ "userlastmodified":"admin",
+ "attributesrequired":false,
+ "name":"myLocationPolicy",
+ "lastmodified":"2014-01-18T10:28:01Z",
+ "policy":
+ "&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;&lt;!-- PolicyTag=urn:ibm:
+  security:isam:8.0:xacml:2.0:config-policy --&gt;&lt;!-- PolicyName='myL
+  ocationPolicy' --&gt;&lt;PolicySet xmlns=\"urn:oasis:names:tc:xacml:2.0
+  .......... 
+  e=\"http:\/\/www.w3.org\/2001\/XMLSchema#integer\"&gt;10&lt;\/AttributeValue
+  &gt;&lt;\/Apply&gt;&lt;\/Apply&gt;&lt;\/Apply&gt;&lt;\/Condition&gt;&lt;\/Rule&gt;&lt;\/Policy&gt;&lt;\/PolicySet&gt;"
+ "datecreated":"2014-01-18T10:28:01Z",
+ "predefined":false
+ }
+ 
+ 2) Copy the response and use it as the POST_DATA in the POST command.  Fields 
+ in the payload that are not required by the POST action will be ignored during
+ processing.
+ 
+ POST https://{other_appliance_hostname}/iam/access/v8/policies/
+ 
+ POST_DATA: {
+ "id":"12",
+ "dialect":"urn:oasis:names:tc:xacml:2.0:policy:schema:os",
+ "description":"At work location policy.",
+ "userlastmodified":"admin",
+ "attributesrequired":false,
+ "name":"myLocationPolicy",
+ "lastmodified":"2014-01-18T10:28:01Z",
+ "policy":
+ "&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;&lt;!-- PolicyTag=urn:ibm:
+  security:isam:8.0:xacml:2.0:config-policy --&gt;&lt;!-- PolicyName='myL
+  ocationPolicy' --&gt;&lt;PolicySet xmlns=\"urn:oasis:names:tc:xacml:2.0
+  .......... 
+  e=\"http:\/\/www.w3.org\/2001\/XMLSchema#integer\"&gt;10&lt;\/AttributeValue
+  &gt;&lt;\/Apply&gt;&lt;\/Apply&gt;&lt;\/Apply&gt;&lt;\/Condition&gt;&lt;\/Rule&gt;&lt;\/Policy&gt;&lt;\/PolicySet&gt;"
+ "datecreated":"2014-01-18T10:28:01Z",
+ "predefined":false
+ }
+ 
+ 3) Login to the LMI to make updates to myLocationPolicy using
+ the policy editor. 
+ 
+ </pre></div><hr><h2>Response</h2><h3>Code: 201</h3><div class="content"><p>Created. A new resource was created. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Location: https://{appliance_hostname}/iam/access/v8/{object}/{id}</td><td>URI to newly created object. </td></tr></table><h3>Response Example</h3><pre class="filled">201 Created</pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 409</h3><div class="content"><p>Conflict. The JSON result indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

@@ -1,0 +1,18 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Upload an update package</h1><div id="info"><div class="content"><p><doc>     To upload an update package with the web service, issue an HTTP POST command on the                      available updates URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/updates/available</p><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Content-Type</td><td>multipart/form-data </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">uploadedfile</td><td class="mono">File</td><td>No</td><td>The update file (as an application/octet-stream) </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">POST https://{appliance_hostname}/updates/available
+
+POST_DATA: {
+  "uploadedfile":"The update file as an application/octet-stream"
+}
+
+curl https://{appliance_hostname}/updates/available -u admin:password
+  --form uploadedfile=@update.pkg
+  -X POST</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><div class="note note"><span class="notetitle"><b>Note:</b></span> This web service will always return a 200 and a HTML body on success. The HTML body                 contains JSON which can be parsed to determine the result.</div><h3>Response Example</h3><pre class="filled">If the update package was uploaded successfully and validated, the following is returned:
+
+&lt;textarea&gt;{"status": 201}&lt;/textarea&gt;
+
+If the update package could not be validated, the following response is returned:
+
+&lt;textarea&gt;{"status":422,"msg":"The system failed to install the requested update."}&lt;/textarea&gt;</pre></div><h3>Code: 400</h3><div class="content"><p>Bad request</p><div class="note note"><span class="notetitle"><b>Note:</b></span> An update package was not found in the request. Review the example above and ensure that                 that the request contains multipart form data and that the package form field is named
+                 "uploadedfile".</div><h3>Response Example</h3><pre class="filled">{
+  "result":"An update package could not be found in the request."
+}</pre></div></div></body></html>

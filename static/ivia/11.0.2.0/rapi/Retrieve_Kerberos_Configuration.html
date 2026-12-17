@@ -1,0 +1,47 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve Kerberos Configuration</h1><div id="info"><div class="content"><p><doc>     To retrieve the Kerberos configuration with the RESTful web service, issue an HTTP GET command on the Kerberos configuration resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/wga/kerberos_config/{id}?recursive=yes</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">id</td><td>The id of the section/subsection to retrieve. This parameter is optional. If id is not set then the top level contents will be returned. If id is set and it is a section then the contents of that section will be returned. If id is set and it is a subsection then the contents of that sub-section will be returned.</td></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">recursive</td><td>When set to yes the response will include all of the contents of the Kerberos configuration file including sections, sub-section and property names. This parameter is optional.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve the top level contents
+ GET https://{appliance_hostname}/wga/kerberos/config
+ 
+ Retrieve a section contents
+ GET https://{appliance_hostname}/wga/kerberos/config/realms
+ 
+ Retrieve a sub-section contents
+ GET https://{appliance_hostname}/wga/kerberos/config/realms/example.com
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">Integer</td><td class="desc">Unique identifier.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name of the element.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">The type of this entry. Valid values are "section", "property"</td></tr><tr><td class="mono desc20">children</td><td class="mono desc20">KerberosConfigTopLevelComponent[]</td><td class="desc">Any child elements. (Optional) <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h3>Response Example</h3><pre class="filled">
+ Retrieve the top level contents
+ 200 ok
+ [{"id":0,
+   "name":"libdefaults",
+   "type":"section"
+ },
+ {"id":0,
+   "name":"realms",
+   "type":"section"
+ },
+ {"id":0,
+   "name":"domain_realm",
+   "type":"section"
+ },
+ {"id":0,
+   "name":"capaths",
+   "type":"section"
+ }]
+ 
+ Retrieve a section contents
+ 200 ok
+ [{"id":0,
+   "name":"example.com",
+   "type":"section"
+ }]
+ 
+ Retrieve a sub-section contents
+ 200 ok
+ [{"id":0,
+   "name":"kdc",
+   "type":"property"
+ },
+ {"id":1,
+   "name":"v4_instance_convert",
+   "type":"section"
+ }]
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

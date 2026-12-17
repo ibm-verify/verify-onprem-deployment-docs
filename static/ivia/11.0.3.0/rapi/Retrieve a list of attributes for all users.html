@@ -1,0 +1,42 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve a list of attributes for all users</h1><div id="info"><div class="content"><p><doc>   To retrieve user attribute information for all users,                    issue a HTTP GET command on the                     user info resource URI. Qualify the list returned                     by specifying one or more of the following query parameters:                    start, count. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/user-info</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">start</td><td>(Optional) The record index from which to start returns. If specified, also define the count query parameter. Default is 0.</td></tr><tr><td class="mono">count</td><td>(Optional) The number of records to return.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve all user attributes:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/user-info
+ 
+ Retrieve the first 20 sets of user attributes
+ 
+ GET https://{appliance_hostname}/iam/access/v8/user-info/?count=20
+ 
+ Retrieve the last 10 of the first 20 sets of user attributes
+ 
+ GET https://{appliance_hostname}/iam/access/v8/user-info/?count=10&amp;start=10
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Range:items n-nn/nnn</td><td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">attributeNamespace</td><td class="mono desc20">String</td><td class="desc">The attribute namespace.</td></tr><tr><td class="mono desc20">values</td><td class="mono desc20">userInfoValue[]</td><td class="desc">The values of the attribute.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">attributeName</td><td class="mono desc20">String</td><td class="desc">The name of the attribute.</td></tr><tr><td class="mono desc20">userId</td><td class="mono desc20">String</td><td class="desc">User who owns this attribute.</td></tr><tr><td class="mono desc20">attributeDataType</td><td class="mono desc20">String</td><td class="desc">The datatype of the attribute. </td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>userInfoValue Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">value</td><td class="mono desc20">String</td><td class="desc">The value of the attribute.</td></tr><tr><td class="mono desc20">valuesId</td><td class="mono desc20">String</td><td class="desc">Unique identifier of the attribute value. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ [
+   {
+     "attributeNamespace": "urn:ibm:security:otp:hmac",
+     "values": [
+       {
+         "value": "{obf2}85Wn4nOmDFsSK1XI7INgD7lWhAPK89QS4GUVfZbnMxYsIVtCoMuZAx9i3ca++KuY",
+         "valuesId": "GANZeTBGWoI1S3Lz79JoYg=="
+       }
+     ],
+     "attributeName": "otp.hmac.hotp.secret.key",
+     "userId": "testuser",
+     "attributeDatatype": "Password"
+   },
+   {
+     "attributeNamespace": "urn:ibm:security:otp:hmac",
+     "values": [
+       {
+         "value": "{obf2}Lg1MRWhALr8wTXmziVSAPbYexdpegq7UnjzZ2Lv7WzRGlHM3dyZUR+yfvgTkEdr1",
+         "valuesId": "rpA21N1p17j2R/NRWHV1yw=="
+       }
+     ],
+     "attributeName": "otp.hmac.totp.secret.key",
+     "userId": "testuser",
+     "attributeDatatype": "Password"
+   }
+ ]
+ </pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

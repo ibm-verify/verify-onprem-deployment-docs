@@ -1,0 +1,259 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving a list of all server connections</h1><div id="info"><div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP GET command on the runtime servers resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/mga/server_connections/v1</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">GET https://{appliance_hostname}/mga/server_connections/v1</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">jdbc</td><td class="mono desc20">runtimeServersJDBCJsonRsp[]</td><td class="desc">JDBC Connections<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">ldap</td><td class="mono desc20">runtimeServersLDAPJsonRsp[]</td><td class="desc">LDAP Connections<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">smtp</td><td class="mono desc20">runtimeServersSMTPJsonRsp[]</td><td class="desc">SMTP Connections<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">ws</td><td class="mono desc20">runtimeServersWSJsonRsp[]</td><td class="desc">Web Service Connections<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">ci</td><td class="mono desc20">runtimeServersCIJsonRsp[]</td><td class="desc">IBM Verify Connections<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">isamruntime</td><td class="mono desc20">runtimeServersIVIARuntimeJsonRsp[]</td><td class="desc">Verify Identity Access Runtime Connections<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">redis</td><td class="mono desc20">runtimeServersRedisJsonRsp[]</td><td class="desc">Redis Connections<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">sms</td><td class="mono desc20">runtimeServersSMSJsonRsp[]</td><td class="desc">SMS Gateway Connections <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>runtimeServersJDBCJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">The type of database this is a connection to. Valid types are: oracle, db2, soliddb, postgresql, mssql</td></tr><tr><td class="mono desc20">jndiId</td><td class="mono desc20">String</td><td class="desc">The internal JNDI id used to reference this connection. (Only alphanumeric characters are acceptable for this field.)</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionProperties</td><td class="desc">The connection properties.</td></tr><tr><td class="mono desc20">connectionManager</td><td class="mono desc20">runtimeServerConnectionManagerProperties</td><td class="desc">The connection manager properties. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServersLDAPJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Only valid type is ldap.</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionLDAPProperties</td><td class="desc">The connection properties.</td></tr><tr><td class="mono desc20">connectionManager</td><td class="mono desc20">runtimeServerConnectionManagerLDAPProperties</td><td class="desc">The connection manager properties.</td></tr><tr><td class="mono desc20">servers</td><td class="mono desc20">runtimeServerConnectionLDAPServers[]</td><td class="desc">Additional LDAP servers for this connection. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>runtimeServersSMTPJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Only valid type is smtp.</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionSMTPProperties</td><td class="desc">The connection properties.</td></tr><tr><td class="mono desc20">connectionManager</td><td class="mono desc20">runtimeServerConnectionManagerSMTPProperties</td><td class="desc">The connection manager properties. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServersWSJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Only valid type is ws.</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionWSProperties</td><td class="desc">The connection properties. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServersCIJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Only valid type is ci.</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionCIProperties</td><td class="desc">The connection properties. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServersIVIARuntimeJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Only valid type is isamruntime.</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionIVIARuntimeProperties</td><td class="desc">The connection properties. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServersRedisJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Only valid type is redis.</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionRedisProperties</td><td class="desc">The connection properties.</td></tr><tr><td class="mono desc20">connectionManager</td><td class="mono desc20">runtimeServerConnectionManagerRedisProperties</td><td class="desc">The connection manager properties.</td></tr><tr><td class="mono desc20">servers</td><td class="mono desc20">runtimeServerConnectionRedisServers[]</td><td class="desc">Additional Redis servers for this connection. This is only valid if the connection deploymentModel is set as sentinel. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>runtimeServersSMSJsonRsp Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name given for this connection.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A description of the connection.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">locked</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Only valid type is sms.</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionSMSProperties</td><td class="desc">The connection properties.</td></tr><tr><td class="mono desc20">connectionManager</td><td class="mono desc20">runtimeServerConnectionManagerSMTPProperties</td><td class="desc">The connection manager properties. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">serverName</td><td class="mono desc20">String</td><td class="desc">The IP address or hostname of the database.</td></tr><tr><td class="mono desc20">portNumber</td><td class="mono desc20">Integer</td><td class="desc">The port that the database is listening on.</td></tr><tr><td class="mono desc20">ssl</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether SSL is used to establish the connection.</td></tr><tr><td class="mono desc20">user</td><td class="mono desc20">String</td><td class="desc">The user name used to to authenticate with the database.</td></tr><tr><td class="mono desc20">password</td><td class="mono desc20">String</td><td class="desc">The password used to to authenticate with the database. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">The Oracle JDBC driver type. Valid types are (thin, oci) (Only applicable for Oracle connection, this parameter is required for all Oracle connections.)</td></tr><tr><td class="mono desc20">serviceName</td><td class="mono desc20">String</td><td class="desc">The name of the database service to connect to. (Only applicable for Oracle connections, this parameter is required for all Oracle connections.)</td></tr><tr><td class="mono desc20">databaseName</td><td class="mono desc20">String</td><td class="desc">The name of the database to connect to. (Only applicable for DB2, MSSQL and PostgreSQL connections, this parameter is required for all DB2, MSSQL and PostgreSQL connections.)</td></tr><tr><td class="mono desc20">instanceName</td><td class="mono desc20">String</td><td class="desc">The database instance name to connect to. (Only applicable for MSSQL connections).</td></tr><tr><td class="mono desc20">trustServerCertificate</td><td class="mono desc20">Boolean</td><td class="desc">Should the server certificate be trusted? (Only applicable for MSSQL connections).</td></tr><tr><td class="mono desc20">url</td><td class="mono desc20">String</td><td class="desc">The full JDBC connection URL. (Only applicable for Oracle connections, this parameter is optional for all Oracle connections. If this parameter is set, the serverName and portNumber values become optional and are ignored if set.) </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionManagerProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">agedTimeout</td><td class="mono desc20">String</td><td class="desc">Amount of time before a physical connection can be discarded by pool maintenance. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "-1")</td></tr><tr><td class="mono desc20">connectionTimeout</td><td class="mono desc20">String</td><td class="desc">Amount of time after which a connection request times out. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "30s")</td></tr><tr><td class="mono desc20">maxConnectionsPerThread</td><td class="mono desc20">Integer</td><td class="desc">Limits the number of open connections on each thread.</td></tr><tr><td class="mono desc20">maxIdleTime</td><td class="mono desc20">String</td><td class="desc">Amount of time after which an unused or idle connection can be discarded during pool maintenance, if doing so does not reduce the pool below the minimum size. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "30m")</td></tr><tr><td class="mono desc20">maxPoolSize</td><td class="mono desc20">Integer</td><td class="desc">Maximum number of physical connections for a pool. A value of 0 means unlimited. (Default value: 50)</td></tr><tr><td class="mono desc20">minPoolSize</td><td class="mono desc20">Integer</td><td class="desc">Minimum number of physical connections to maintain in the pool. The pool is not pre-populated. Aged timeout can override the minimum.</td></tr><tr><td class="mono desc20">numConnectionsPerThreadLocal</td><td class="mono desc20">Integer</td><td class="desc">Caches the specified number of connections for each thread.</td></tr><tr><td class="mono desc20">purgePolicy</td><td class="mono desc20">String</td><td class="desc">Specifies which connections to destroy when a stale connection is detected in a pool. Valid values are: EntirePool (When a stale connection is detected, all connections in the pool are marked stale, and when no longer in use, are closed.) FailingConnectionOnly (When a stale connection is detected, only the connection which was found to be bad is closed.) ValidateAllConnections (When a stale connection is detected, connections are tested and those found to be bad are closed.) (Default value: "EntirePool")</td></tr><tr><td class="mono desc20">reapTime</td><td class="mono desc20">String</td><td class="desc">Amount of time between runs of the pool maintenance thread. A value of -1 disables pool maintenance. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "3m") </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionLDAPProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">hostName</td><td class="mono desc20">String</td><td class="desc">The IP address or hostname of the LDAP server.</td></tr><tr><td class="mono desc20">hostPort</td><td class="mono desc20">Integer</td><td class="desc">The port that the LDAP server is listening on.</td></tr><tr><td class="mono desc20">bindDN</td><td class="mono desc20">String</td><td class="desc">The distinguished name to use to bind to the LDAP server.</td></tr><tr><td class="mono desc20">bindPwd</td><td class="mono desc20">String</td><td class="desc">The password for bindDN to use when binding to the LDAP server. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td></tr><tr><td class="mono desc20">ssl</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether SSL is used to establish the connection.</td></tr><tr><td class="mono desc20">sslTruststore</td><td class="mono desc20">String</td><td class="desc">The key database to be used as an SSL truststore.</td></tr><tr><td class="mono desc20">sslAuthKey</td><td class="mono desc20">String</td><td class="desc">The name of the key which should be used during mutual authentication with the LDAP server. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionManagerLDAPProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">connectTimeout</td><td class="mono desc20">Integer</td><td class="desc">Amount of time, in seconds, after which a connection to the LDAP server times out.</td></tr><tr><td class="mono desc20">idleTimeout</td><td class="mono desc20">Integer</td><td class="desc">Amount of time, in seconds, after which an established connection will be discarded as idle. Set this to a value lower than the connection idle timeout on the LDAP server. This value is only used when connections are pooled, currently this is only done when performing attribute mapping</td></tr><tr><td class="mono desc20">maxPoolSize</td><td class="mono desc20">Integer</td><td class="desc">Number of connections which will be pooled. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionLDAPServers Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">order</td><td class="mono desc20">Integer</td><td class="desc">The order of precedence for this server.</td></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">connection</td><td class="mono desc20">runtimeServerConnectionLDAPProperties</td><td class="desc">The connection properties.</td></tr><tr><td class="mono desc20">connectionManager</td><td class="mono desc20">runtimeServerConnectionManagerLDAPProperties</td><td class="desc">The connection manager properties. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionSMTPProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">hostName</td><td class="mono desc20">String</td><td class="desc">The IP address or hostname of the SMTP server.</td></tr><tr><td class="mono desc20">hostPort</td><td class="mono desc20">Integer</td><td class="desc">The port that the SMTP server is listening on.</td></tr><tr><td class="mono desc20">user</td><td class="mono desc20">String</td><td class="desc">The user name to authenticate to the SMTP server.</td></tr><tr><td class="mono desc20">password</td><td class="mono desc20">String</td><td class="desc">The password used to to authenticate with the SMTP server. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td></tr><tr><td class="mono desc20">ssl</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether SSL is used to establish the connection. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionManagerSMTPProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">connectTimeout</td><td class="mono desc20">Integer</td><td class="desc">Amount of time, in seconds, after which a connection to the SMTP server times out. </td></tr><tr><td class="mono desc20">requestParameters</td><td class="mono desc20">String</td><td class="desc">The list of name and value pairs that is included in the body of the HTTP POST request to the SMS Gateway.</td></tr><tr><td class="mono desc20">successReturnCode</td><td class="mono desc20">Integer</td><td class="desc">The response code from the SMS Gateway that is an acknowledgement from the SMS Gateway that the request is successfully processed. Defaults to 200 if not provided.</td></tr><tr><td class="mono desc20">responseBodyRegex</td><td class="mono desc20">String</td><td class="desc">This parameter defines the Java™ regular-expression pattern that matches the HTTP response body that is returned by the SMS Gateway. When the match is successful, the SMS delivery is successful. The default value is empty. The default behavior is that the HTTP response body is not going to be matched against any Java regular-expression and the success or failure decision is going to be based on the success return code value only. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionWSProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">url</td><td class="mono desc20">String</td><td class="desc">The fully qualified URL of the web service endpoint, including the protocol, host/IP, port and path. Do not include a trailing slash '/' in this URL. If a trailing slash is included, the web service will remove it.</td></tr><tr><td class="mono desc20">user</td><td class="mono desc20">String</td><td class="desc">The user name to authenticate to the web service.</td></tr><tr><td class="mono desc20">password</td><td class="mono desc20">String</td><td class="desc">The password used to to authenticate with the web service. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td></tr><tr><td class="mono desc20">ssl</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether SSL is used to establish the connection.</td></tr><tr><td class="mono desc20">sslTruststore</td><td class="mono desc20">String</td><td class="desc">The key database to be used as an SSL truststore. This field is required when "ssl" is true.</td></tr><tr><td class="mono desc20">sslAuthKey</td><td class="mono desc20">String</td><td class="desc">The name of the key which should be used during mutual authentication with the web server. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionCIProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">adminHost</td><td class="mono desc20">String</td><td class="desc">The IBM Verify administration host to connect to.</td></tr><tr><td class="mono desc20">clientId</td><td class="mono desc20">String</td><td class="desc">The client ID to authenticate to the IBM Verify tenant.</td></tr><tr><td class="mono desc20">clientSecret</td><td class="mono desc20">String</td><td class="desc">The client secret to authenticate to the IBM Verify tenant.</td></tr><tr><td class="mono desc20">ssl</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether SSL is used to establish the connection.</td></tr><tr><td class="mono desc20">sslTruststore</td><td class="mono desc20">String</td><td class="desc">The key database to be used as an SSL truststore. This field is required when "ssl" is true.</td></tr><tr><td class="mono desc20">sslAuthKey</td><td class="mono desc20">String</td><td class="desc">The name of the key which should be used during mutual authentication with the web server.</td></tr><tr><td class="mono desc20">usersEndpoint</td><td class="mono desc20">String</td><td class="desc">The versioned endpoint for user requests.</td></tr><tr><td class="mono desc20">authorizeEndpoint</td><td class="mono desc20">String</td><td class="desc">The versioned endpoint for authorization requests.</td></tr><tr><td class="mono desc20">authenticatorsEndpoint</td><td class="mono desc20">String</td><td class="desc">The versioned endpoint for authenticator requests.</td></tr><tr><td class="mono desc20">authnmethodsEndpoint</td><td class="mono desc20">String</td><td class="desc">The DEPRECATED versioned endpoint for authentication method requests.</td></tr><tr><td class="mono desc20">factorsEndpoint</td><td class="mono desc20">String</td><td class="desc">The versioned endpoint for factors requests. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionIVIARuntimeProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">bindDN</td><td class="mono desc20">String</td><td class="desc">The distinguished name to use to bind to the Verify Identity Access Runtime LDAP server.</td></tr><tr><td class="mono desc20">bindPwd</td><td class="mono desc20">String</td><td class="desc">The password for bindDN to use when binding to the Verify Identity Access Runtime LDAP server. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td></tr><tr><td class="mono desc20">ssl</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether SSL is used to establish the connection.</td></tr><tr><td class="mono desc20">sslTruststore</td><td class="mono desc20">String</td><td class="desc">The key database to be used as an SSL truststore. This field is required when "ssl" is true.</td></tr><tr><td class="mono desc20">sslAuthKey</td><td class="mono desc20">String</td><td class="desc">The name of the key which should be used during mutual authentication with the Verify Identity Access runtime LDAP server. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionRedisProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">deploymentModel</td><td class="mono desc20">String</td><td class="desc">The Redis deployment model. Valid values are standalone and sentinel.</td></tr><tr><td class="mono desc20">masterName</td><td class="mono desc20">String</td><td class="desc">The key used in the redis sentinel node to store the master/slave configuration. This is only required if the deploymentModel is set as sentinel.</td></tr><tr><td class="mono desc20">hostName</td><td class="mono desc20">String</td><td class="desc">The IP address or hostname of the Redis server. This is only required if the deploymentModel is set as standalone.</td></tr><tr><td class="mono desc20">hostPort</td><td class="mono desc20">Integer</td><td class="desc">The port that the Redis server is listening on. This is only required if the deploymentModel is set as standalone.</td></tr><tr><td class="mono desc20">userName</td><td class="mono desc20">String</td><td class="desc">The user name to authenticate to the Redis server.</td></tr><tr><td class="mono desc20">password</td><td class="mono desc20">String</td><td class="desc">The password used to to authenticate with the Redis server. Note: The password is not returned in responses.</td></tr><tr><td class="mono desc20">ssl</td><td class="mono desc20">Boolean</td><td class="desc">Controls whether SSL is used to establish the connection. Defaults to false if not specified.</td></tr><tr><td class="mono desc20">sslTruststore</td><td class="mono desc20">String</td><td class="desc">The key database to be used as an SSL truststore. Only required if ssl is set to true.</td></tr><tr><td class="mono desc20">sslKeystore</td><td class="mono desc20">String</td><td class="desc">The key database to be used as an SSL keystore. Only required if ssl is set to true.</td></tr><tr><td class="mono desc20">sslKeystoreLabel</td><td class="mono desc20">String</td><td class="desc">The name of the key which should be used during mutual authentication with the Redis server. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionManagerRedisProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">connectTimeout</td><td class="mono desc20">Integer</td><td class="desc">Amount of time, in seconds, after which a connection to the Redis server times out.</td></tr><tr><td class="mono desc20">idleTimeout</td><td class="mono desc20">Integer</td><td class="desc">Amount of time, in seconds, after which an established connection will be discarded as idle. Set this to a value lower than the connection idle timeout on the Redis server. This value is only used when connections are pooled, currently this is only done when performing attribute mapping</td></tr><tr><td class="mono desc20">maxPoolSize</td><td class="mono desc20">Integer</td><td class="desc">Number of connections which will be pooled.</td></tr><tr><td class="mono desc20">minIdleSize</td><td class="mono desc20">Integer</td><td class="desc">The minimum number of idle connections in the pool.</td></tr><tr><td class="mono desc20">maxIdleSize</td><td class="mono desc20">Integer</td><td class="desc">The maximum number of idle connections in the pool.</td></tr><tr><td class="mono desc20">ioTimeout</td><td class="mono desc20">Integer</td><td class="desc">Amount of time, in seconds, after which the connection socket will timeout. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionRedisServers Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td></tr><tr><td class="mono desc20">hostName</td><td class="mono desc20">String</td><td class="desc">The IP address or hostname of the Redis server.</td></tr><tr><td class="mono desc20">hostPort</td><td class="mono desc20">Integer</td><td class="desc">The port that the Redis server is listening on. </td></tr></table><b class="tabbed"></b><br><h4>runtimeServerConnectionSMSProperties Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">url</td><td class="mono desc20">String</td><td class="desc">The URL of the SMS Gateway where the phone number of the user and the one-time password is sent.</td></tr><tr><td class="mono desc20">user</td><td class="mono desc20">String</td><td class="desc">The user name to authenticate to the SMS server.</td></tr><tr><td class="mono desc20">password</td><td class="mono desc20">String</td><td class="desc">The password used to to authenticate with the SMS server. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td></tr><tr><td class="mono desc20">sslTruststore</td><td class="mono desc20">String</td><td class="desc">The key database to be used as an SSL truststore.</td></tr><tr><td class="mono desc20">sslAuthKey</td><td class="mono desc20">String</td><td class="desc">The name of the key which should be used during mutual authentication with the web server. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ Content-Type:application/json
+  {
+   "jdbc": [
+    {
+     "connection": {
+       "user": "isamUser",
+       "password": "***",
+       "serverName": "oracle.isam-test.ibm.com",
+       "portNumber": "401",
+       "ssl": true,
+       "serviceName": "isamService",
+       "type": "thin"
+     },
+     "connectionManager": {
+       "agedTimeout": "20s",
+       "connectionTimeout": "1m30s",
+       "minPoolSize": 5,
+       "maxPoolSize": 20,
+       "purgePolicy": "ValidateAllConnections",
+       "reapTime": "30s",
+       "maxConnectionsPerThread": 5,
+       "numConnectionsPerThreadLocal": 10
+     },
+     "jndiId": "oracleTest",
+     "type": "oracle",
+     "name": "OracleTestConnection",
+     "description": "An test connection to an Oracle database",
+     "locked": false,
+     "uuid": "22b9365a-e473-4ec0-8445-f9d221a6dad3"
+   },
+   {
+     "connection": {
+       "user": "isamUser",
+       "password": "***",
+       "serverName": "db2.isam-test.ibm.com",
+       "portNumber": "400",
+       "ssl": true,
+     },
+     "jndiId": "db2Test",
+     "type": "db2",
+     "name": "DB2TestConnection",
+     "description": "An test connection to a DB2 database",
+     "locked": false,
+     "uuid": "2d99b88e-d9f1-40b7-89da-f4b24ae6d37f"
+   },
+   {
+    "connection": {
+     	"user": "isamUser",
+      "password": "***",
+      "serverName": "postgres.isam-test.ibm.com",
+      "portNumber": "2020",
+      "ssl": true,
+      "databaseName": "testdb"
+    },
+    "connectionManager": {
+      "agedTimeout": "20s",
+      "connectionTimeout": "1m30s",
+      "minPoolSize": 5,
+      "maxPoolSize": 20,
+      "purgePolicy": "ValidateAllConnections",
+      "reapTime": "30s",
+      "maxConnectionsPerThread": 5,
+      "numConnectionsPerThreadLocal": 10
+    },
+    "jndiId": "postgresqlTest",
+    "type": "postgresql",
+    "name": "PostgreSQLTestConnection",
+    "description": "An test connection to a PostgreSQL database",
+    "locked": false,
+    "uuid": "66e114b1-ddce-4558-95ae-0e60dda1018a
+    "
+   },
+   ...
+  ],
+   "ldap": [
+    {
+     "connection": {
+       "hostName": "ldap.isam-test.ibm.com",
+       "hostPort": "389",
+       "bindDN": "cn=root",
+       "bindPwd": "***",
+       "ssl": false
+     },
+     "connectionManager": {
+       "connectTimeout": "30",
+           },
+     "type": "ldap",
+     "name": "LdapTestConnection",
+     "description": "A test connection to an LDAP server",
+     "locked": false,
+     "uuid": "56e114b1-ddce-4558-95ae-0e60dda1018b"
+   },
+   ...
+  ],
+   "smtp": [
+    {
+     "connection": {
+       "hostName": "smtp.isam-test.ibm.com",
+       "hostPort": 587,
+       "user": "isamUser",
+       "ssl": false
+     },
+     "connectionManager": {
+       "connectTimeout": 30
+           },
+     "type": "smtp",
+     "name": "SMTPTestConnection",
+     "description": "A test connection to a SMTP server",
+     "locked": false,
+     "uuid": "56e114b1-ddce-4558-95ae-0e60dda1018c"
+   },
+   ...
+  ],
+   "ws": [
+    {
+     "connection": {
+       "url": "https://id.ibm.com:444/scim",
+       "user": "easuser",
+       "ssl": true,
+       "sslTruststore": "rt_profile_keys",
+       "sslAuthKey": "service-key"
+     },
+     "type": "ws",
+     "name": "WSTestConnection",
+     "description": "A test web service connection",
+     "locked": false,
+     "uuid": "56e114b1-ddce-4558-95ae-0e60dda1018d"
+   },
+   ...
+   ],
+   "ci": [
+    {
+     "connection": {
+       "adminHost": "example.verify.ibm.com",
+       "clientId": "aBWWlwp21h",
+       "clientSecret": "ZUhkjjmSItkTD3w3tsYs",
+       "ssl": true,
+       "sslTruststore": "rt_profile_keys",
+       "sslAuthKey": "service-key",
+       "usersEndpoint": "/v2.0/Users",
+       "authorizeEndpoint": "/v1.0/endpoint/default/token",
+       "authenticatorsEndpoint": "/v1.0/authenticators",
+       "authnmethodsEndpoint": "/v1.0/authnmethods",
+       "factorsEndpoint": "/v2.0/factors"
+     },
+     "type": "ci",
+     "name": "CITestConnection",
+     "description": "A test CI connection",
+     "locked": false,
+     "uuid": "56e114b1-ddce-4558-95ae-0e60dda1018e"
+   },
+   ...
+   ],
+   "isamruntime": [
+    {
+     "connection": {
+       "bindDN": "cn=root,secAuthority=Default",
+       "ssl": true,
+       "sslTruststore": "lmi_trust_store",
+       "sslAuthKey": "server"
+     },
+     "type": "isamruntime",
+     "name": "VerifyAccessRuntimeConnection",
+     "description": "The Verify Identity Access runtime connection",
+     "locked": false,
+     "uuid": "56e114b1-ddce-4558-95ae-0e60dda1018e"
+   },
+   ...
+   ],
+    "redis": [
+    {
+     "connection": {
+       "hostName": "redis.isam-test.ibm.com",
+       "hostPort": "9999",
+       "userName": "admin",
+       "password": "***",
+       "ssl": false
+     },
+     "connectionManager": {
+       "connectTimeout": "30",
+     },
+     "type": "redis",
+     "name": "RedisTestConnection",
+     "description": "A test connection to a Redis server",
+     "locked": false,
+     "uuid": "56e114b1-ddce-4558-95ae-0e60dda1018r"
+   },
+   {
+     "connection": {
+       "masterName": "redismaster",
+       "userName": "admin",
+       "password": "***",
+       "ssl": false
+     },
+     "servers": [
+       {
+         "uuid": "56e114b1-ddce-4558-95ae-0e60dda101rs",
+         "hostName": 1.2.3.4,
+         "hostPort": 1234
+       }
+     ],
+     "connectionManager": {
+       "connectTimeout": "30",
+     },
+     "type": "redis",
+     "name": "RedisMasterConnection",
+     "description": "A test connection to a Redis sentinel server",
+     "locked": false,
+     "uuid": "56e114b1-ddce-4558-95ae-0e60dda101rs"
+   },
+   ...
+  ],
+   "sms": [
+    {
+     "connection": {
+       "url": "https://localhost",
+       "user": "isamUser",
+       "sslTruststore": "lmi_trust_store",
+       "sslAuthKey": "server"
+     },
+     "connectionManager": {
+       "requestParameters": "from = +12345678, to = $DEST_NO$, message = $MSG$",
+       "successReturnCode": 201,
+       "responseBodyRegex": ".*"
+     },
+     "type": "sms",
+     "name": "SMSTestConnection",
+     "description": "A test connection to a SMS server",
+     "locked": false,
+     "uuid": "cff46737-d3be-47ba-ae12-0561f7b6edcc"
+    },
+    ...
+   ]
+  }
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

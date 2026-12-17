@@ -1,0 +1,39 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve a list of grants</h1><div id="info"><div class="content"><p><doc>   To retrieve information on existing grants, issue an HTTP                       GET command on the grants resource URI.  </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/grants/</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve a list of existing grants:
+
+ GET https://{appliance_hostname}/iam/access/v8/grants/
+
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Range:items n-nn/nnn</td><td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">The state id of the grant.</td></tr><tr><td class="mono desc20">isEnabled</td><td class="mono desc20">Boolean</td><td class="desc">A flag that indicate if the grant is enabled or not. If disabled (false), the tokens issued under this grant cannot be used.</td></tr><tr><td class="mono desc20">clientId</td><td class="mono desc20">String</td><td class="desc">The client id which issued the grant.</td></tr><tr><td class="mono desc20">tokens</td><td class="mono desc20">grantToken[]</td><td class="desc">Array of tokens associated with the grant.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">attributes</td><td class="mono desc20">grantAttribute[]</td><td class="desc">Array of attributes associated with the grant. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>grantToken Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">tokenId</td><td class="mono desc20">String</td><td class="desc">A unique identifier for this token.</td></tr><tr><td class="mono desc20">tokenString</td><td class="mono desc20">String</td><td class="desc">The value of the token.</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">The token type.</td></tr><tr><td class="mono desc20">subType</td><td class="mono desc20">String</td><td class="desc">The token sub-type.</td></tr><tr><td class="mono desc20">dateCreated</td><td class="mono desc20">String</td><td class="desc">The date and time of creation of this token.</td></tr><tr><td class="mono desc20">lifetime</td><td class="mono desc20">String</td><td class="desc">The lifetime of this token, in seconds.</td></tr><tr><td class="mono desc20">lastUsed</td><td class="mono desc20">String</td><td class="desc">Indicate when this token was last used.</td></tr><tr><td class="mono desc20">scope</td><td class="mono desc20">String</td><td class="desc">The scope of this token. </td></tr></table><b class="tabbed"></b><br><h4>grantAttribute Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name of the attribute.</td></tr><tr><td class="mono desc20">value</td><td class="mono desc20">String</td><td class="desc">The value of the attribute.</td></tr><tr><td class="mono desc20">sensitive</td><td class="mono desc20">Boolean</td><td class="desc">A flag that indicates if the attribute value is a sensitive value. Sensitive value will be masked in JSON reponses.</td></tr><tr><td class="mono desc20">readonly</td><td class="mono desc20">Boolean</td><td class="desc">A flag that indicates if the attribute value is a read-only value. Read-only value cannot be modified. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ [
+ {
+ "id": "uuid61d28e1d-0145-16a7-b660-eac330b19ccf",
+ "isEnabled": true,
+ "clientId": "AcmPEY7ZJnEKuvIFCp4x",
+ "tokens": [{
+         "tokenId": "JuDegX9wybOF4GOpG71K1ZmUJlJXwD",
+         "tokenString": "JuDegX9wybOF4GOpG71K1ZmUJlJXwD",
+         "type": "authorization_grant",
+         "subType": "authorization_code",
+         "dateCreated": "2014-04-14T19:59:20Z",
+         "lifetime": 300,
+         "lastUsed": "2014-04-14T19:59:20Z",
+         "scope": ""
+         }],
+ "attributes": [{
+         "name": "pin",
+         "value": "*****",
+         "sensitive": true,
+         "readonly": false
+         }, {
+         "name": "myAttr",
+         "value": "attrValue",
+         "sensitive": false,
+         "readonly": false
+         }]
+ }
+ ]
+
+</pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

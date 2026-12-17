@@ -1,0 +1,109 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve a list of FIDO2 Relying Parties</h1><div id="info"><div class="content"><p><doc>   To retrieve a list of FIDO2 Relying Parties, issue an HTTP GET command                    on the relying parties resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/fido2/relying-parties</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">GET https://{appliance_hostname}/iam/access/v8/fido2/relying-parties</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Range:items n-nn/nnn</td><td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">The ID of the FIDO2 Relying Party.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The display name of the FIDO2 Relying Party.</td></tr><tr><td class="mono desc20">rpId</td><td class="mono desc20">String</td><td class="desc">The Relying Party ID. It is a valid domain string that uniquely identifies the FIDO2 Relying Party.</td></tr><tr><td class="mono desc20">fidoServerOptions</td><td class="mono desc20">serverOptions</td><td class="desc">The FIDO2 Server configuration options.</td></tr><tr><td class="mono desc20">relyingPartyOptions</td><td class="mono desc20">rpOptions</td><td class="desc">The FIDO2 Relying Party configuration options. </td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>serverOptions Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">origins</td><td class="mono desc20">String[]</td><td class="desc">A list of origins that can be used for attestation and authentication. The RP ID must be equal to the origin's effective domain, or a registrable domain suffix of the origin's effective domain. The origin's scheme must be https. The origin's port may be included but ensure it is unrestricted. The Origin entry in the signed payload indicates where a request originates from. It doesn't include any path information, but only the server name. Each origin entry here will be compared to the Origin entry in the signed payload contents and will fail validation if the supplied Origin does not exist in this list.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">metadataSet</td><td class="mono desc20">String[]</td><td class="desc">A list of FIDO2 Metadata ID's that this FIDO2 Relying Party will support. Can be empty to indicate no metadata is associated with this FIDO2 Relying Party.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">metadataSoftFail</td><td class="mono desc20">Boolean</td><td class="desc">True if an attestation should "soft-fail" if metadata is not present or does not match any metadata that is present in metadataSet.</td></tr><tr><td class="mono desc20">preferMdsOverStatic</td><td class="mono desc20">Boolean</td><td class="desc">True if during attestation validation, metadata retrieved from a metadata service takes presedence over statically configured local metadata files. Default value is false.</td></tr><tr><td class="mono desc20">mdsRefresh</td><td class="mono desc20">Integer</td><td class="desc">The period in seconds before the metadata downloaded from the configured metadata services will be checked for expiration and refreshed if required. Default value is 86400 (1 day).</td></tr><tr><td class="mono desc20">metadataServices</td><td class="mono desc20">String[]</td><td class="desc">A list of FIDO2 Metadata service ID's that this FIDO2 Relying Party will use to retrieve metadata used for attestation validation. Can be empty to indicate no metadata service will be used.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">mediatorMappingRuleId</td><td class="mono desc20">String</td><td class="desc">The ID of the mediator mapping-rule assigned to this FIDO2 Relying Party. The absence of this field will result in mediation being disabled.</td></tr><tr><td class="mono desc20">attestation</td><td class="mono desc20">attestationOptions</td><td class="desc">The FIDO2 attestation configuration options for this FIDO2 Relying Party.</td></tr><tr><td class="mono desc20">android-safetynet</td><td class="mono desc20">androidSafetyNetOptions</td><td class="desc">The Android SafetyNet Statement Format options. Required if "android-safetynet" is included in the list of "statementFormats".</td></tr><tr><td class="mono desc20">timeout</td><td class="mono desc20">Integer</td><td class="desc">The timeout in seconds for attestation and/or assertion requests. The minimum value is 30s. Default is 300s. </td></tr></table><b class="tabbed"></b><br><h4>rpOptions Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">impersonationGroup</td><td class="mono desc20">String</td><td class="desc">The Verify Identity Access group used for acting on another users behalf for attestation and assertion ceremonies.</td></tr><tr><td class="mono desc20">webauthnSpecEnforcement</td><td class="mono desc20">Boolean</td><td class="desc">True if WebAuthn Specification Enforcement is enabled. The WebAuthn Spec enforces user presence as a requirement during attestation and assertion. Default is enabled. </td></tr></table><b class="tabbed"></b><br><h4>attestationOptions Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">statementTypes</td><td class="mono desc20">String[]</td><td class="desc">A list of permitted attestation statement types for this FIDO2 Relying Party. Valid values are "basic", "self", "attCA", "anonCA", and "none".<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">statementFormats</td><td class="mono desc20">String[]</td><td class="desc">A list of permitted attestation statement formats for this FIDO2 Relying Party. Valid values are "fido-u2f", "packed", "tpm", "android-key", "android-safetynet", "apple", and "none".<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">publicKeyAlgorithms</td><td class="mono desc20">String[]</td><td class="desc">A list of accepted public key algorithms for this FIDO2 Relying Party. Valid values are "SHA256withECDSA", "SHA384withECDSA", "SHA512withECDSA", "SHA1withRSA", "SHA256withRSA", "SHA384withRSA", "SHA512withRSA", "Ed25519", "SHA256withRSASSA-PSS", "SHA384withRSASSA-PSS" and "SHA512withRSASSA-PSS".<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">compoundAttestationAllValid</td><td class="mono desc20">Boolean</td><td class="desc">True if all attestation statements in the compound attestation format must be valid for the attestation to be verified. Only valid if the list of "statementFormats" includes the "compound" format. Default is true. </td></tr></table><b class="tabbed"></b><br><h4>androidSafetyNetOptions Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">attestationMaxAge</td><td class="mono desc20">Integer</td><td class="desc">The maximum age in milliseconds of an attestation using the Android SafetyNet Statement Format.</td></tr><tr><td class="mono desc20">clockSkew</td><td class="mono desc20">Integer</td><td class="desc">The amount of allowed variance in milliseconds when validating from the Google servers reported time of statement generation.</td></tr><tr><td class="mono desc20">ctsProfileMatch</td><td class="mono desc20">Boolean</td><td class="desc">True if strict device integrity should be enforced. This should always be true. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">200 OK
+
+ [
+     {
+         "id": "c4988274-be93-4960-bc27-592a605d82ee",
+         "name": "Example",
+         "rpId": "example.com",
+         "fidoServerOptions": {
+             "origins": [
+                 "https://test.example.com",
+                 "https://another.example.com:8080"
+             ],
+             "metadataSet": [ "2", "4", "5" ],
+             "metadataSoftFail": true,
+             "preferMdsOverStatic": true,
+             "mdsRefresh": 9000,
+             "metadataServices": [ "1", "2", "3"],
+             "mediatorMappingRuleId": "101",
+             "attestation": {
+                 "statementTypes": [
+                     "basic",
+                     "self",
+                     "attCA",
+                     "anonCA",
+                     "none"
+                 ],
+                 "statementFormats": [
+                     "fido-u2f",
+                     "packed",
+                     "tpm",
+                     "android-key",
+                     "android-safetynet",
+                     "apple",
+                     "none"
+                 ],
+                 "publicKeyAlgorithms": [
+                     "SHA256withECDSA",
+                     "SHA384withECDSA",
+                     "SHA512withECDSA",
+                     "SHA256withRSA",
+                     "SHA384withRSA",
+                     "SHA512withRSA",
+                     "SHA1withRSA",
+                     "Ed25519", 
+                     "SHA256withRSASSA-PSS",
+                     "SHA384withRSASSA-PSS", 
+                     "SHA512withRSASSA-PSS"
+                 ],
+             },
+             "android-safetynet": {
+                 "attestationMaxAge": 60000,
+                 "clockSkew": 30000
+             },
+             "timeout": 300
+         },
+         "relyingPartyOptions": {
+             "impersonationGroup": "adminGroup",
+             "webauthnSpecEnforcement": true
+         }
+     },
+     {
+         "id": "7b45f113-5267-4b70-a586-3fcebf09a8fb",
+         "name": "test",
+         "rpId": "test.com",
+         "fidoServerOptions": {
+             "origins": [
+                 "https://test.com"
+             ],
+             "metadataSet": [
+                 "1"
+             ],
+             "metadataSoftFail": false,
+             "preferMdsOverStatic": false,
+             "mdsRefresh": 7000,
+             "metadataServices": ["2", "3"],
+             "attestation": {
+                 "statementTypes": [
+                     "basic",
+                     "self"
+                 ],
+                 "statementFormats": [
+                     "fido-u2f",
+                     "packed",
+                     "android-key",
+                     "android-safetynet"
+                 ],
+                 "publicKeyAlgorithms": [
+                     "SHA256withECDSA",
+                     "SHA1withRSA",
+                     "SHA256withRSA",
+                     "SHA512withRSA"
+                 ]
+             },
+             "android-safetynet": {
+                 "attestationMaxAge": 60000,
+                 "clockSkew": 30000
+             },
+             "timeout": 300
+         },
+         "relyingPartyOptions": {
+             "impersonationGroup": "adminGroup",
+             "webauthnSpecEnforcement": true
+         }
+     }
+ ]</pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>
