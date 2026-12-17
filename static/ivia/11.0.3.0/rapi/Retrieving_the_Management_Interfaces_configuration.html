@@ -1,0 +1,73 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving the Management Interfaces configuration</h1><div id="info"><div class="content"><p><doc> To retrieve the management interfaces configuration, issue a GET request to the management interfaces endpoint. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iface_mgmt_cfg</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">GET https://{appliance_hostname}/iface_mgmt_cfg</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">config</td><td class="mono desc20">Management Interfaces Config</td><td class="desc">Interface configuration options.</td></tr><tr><td class="mono desc20">dns</td><td class="mono desc20">Management Interfaces DNS</td><td class="desc">DNS Configuration</td></tr><tr><td class="mono desc20">mgmtInterfaces</td><td class="mono desc20">Management Interfaces[]</td><td class="desc">The two management interface ports, M.1 and M.2. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>Management Interfaces Config Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">hostName</td><td class="mono desc20">String</td><td class="desc">The Appliance hostname.</td></tr><tr><td class="mono desc20">defaultInterface</td><td class="mono desc20">String</td><td class="desc">The default interface. Valid values are M.1 and M.2.</td></tr><tr><td class="mono desc20">mdnsResponder</td><td class="mono desc20">Boolean</td><td class="desc">Advertise default interface using multicast DNS. </td></tr></table><b class="tabbed"></b><br><h4>Management Interfaces DNS Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">autoAssigned</td><td class="mono desc20">Boolean</td><td class="desc">If true, manually configured DNS servers will be ignored.</td></tr><tr><td class="mono desc20">servers</td><td class="mono desc20">DNS Servers</td><td class="desc">Manually configured DNS servers.</td></tr><tr><td class="mono desc20">searchDomains</td><td class="mono desc20">Search Domains[]</td><td class="desc">Manually configured search domains. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>Management Interfaces Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">port</td><td class="mono desc20">String</td><td class="desc">The interface port name. Values are M.1 or M.2</td></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">Enables or disables the interface.</td></tr><tr><td class="mono desc20">ip4</td><td class="mono desc20">Management Interface IPv4 Address</td><td class="desc">IPv4 address settings.</td></tr><tr><td class="mono desc20">ip6</td><td class="mono desc20">Management Interface IPv6 Address</td><td class="desc">IPv6 address settings.</td></tr><tr><td class="mono desc20">speedDuplex</td><td class="mono desc20">String</td><td class="desc">Not applicable. Always set to 'auto'. </td></tr></table><b class="tabbed"></b><br><h4>DNS Servers Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">primaryDNS</td><td class="mono desc20">String</td><td class="desc">The primary DNS server.</td></tr><tr><td class="mono desc20">secondaryDNS</td><td class="mono desc20">String</td><td class="desc">The secondary DNS server.</td></tr><tr><td class="mono desc20">tertiaryDNS</td><td class="mono desc20">String</td><td class="desc">The tertiary DNS server. </td></tr></table><b class="tabbed"></b><br><h4>Search Domains Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">Integer</td><td class="desc">Incremental unique identifier. (0,1,2 etc.)</td></tr><tr><td class="mono desc20">domainName</td><td class="mono desc20">String</td><td class="desc">The search domain. </td></tr></table><b class="tabbed"></b><br><h4>Management Interface IPv4 Address Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">dhcp</td><td class="mono desc20">Boolean</td><td class="desc">If true, any static IPv4 addresses will be ignored and DHCP used.</td></tr><tr><td class="mono desc20">staticAddr</td><td class="mono desc20">Static IPv4 Address</td><td class="desc">A static IPv4 address. </td></tr></table><b class="tabbed"></b><br><h4>Management Interface IPv6 Address Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">auto</td><td class="mono desc20">Boolean</td><td class="desc">If true, any static IPv6 addresses will be ignored and auto address assignment used.</td></tr><tr><td class="mono desc20">staticAddr</td><td class="mono desc20">Static IPv6 Address</td><td class="desc">A static IPv6 address. </td></tr></table><b class="tabbed"></b><br><h4>Static IPv4 Address Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">ipAddr</td><td class="mono desc20">String</td><td class="desc">The static IPv4 address.</td></tr><tr><td class="mono desc20">subnetMask</td><td class="mono desc20">String</td><td class="desc">The IPv4 netmask.</td></tr><tr><td class="mono desc20">gatewayIpAddr</td><td class="mono desc20">String</td><td class="desc">The IPv4 gateway. </td></tr></table><b class="tabbed"></b><br><h4>Static IPv6 Address Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">ipAddr</td><td class="mono desc20">String</td><td class="desc">The static IPv6 address.</td></tr><tr><td class="mono desc20">prefix</td><td class="mono desc20">Integer</td><td class="desc">The IPv6 prefix.</td></tr><tr><td class="mono desc20">gatewayIpAddr</td><td class="mono desc20">String</td><td class="desc">The IPv6 gateway. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">{
+  "config": {
+    "warningNotice": null,
+    "hostName": "isam.ibm.com",
+    "mdnsResponder": true,
+    "defaultInterface": "M.1",
+    "killInterface": null,
+    "killDestinationMAC": null
+  },
+  "dns": {
+    "servers": {
+      "primaryDNS": "10.251.210.1",
+      "secondaryDNS": "10.251.210.2",
+      "tertiaryDNS": "10.251.210.3"
+    },
+    "autoAssigned": null,
+    "searchDomains": [
+      {
+        "id": 0,
+        "domainName": "ibm.com"
+      },
+      {
+        "id": 1,
+        "domainName": "demo.com"
+      }
+    ]
+  },
+  "mgmtInterfaces": [
+    {
+      "ip4": {
+        "staticAddr": {
+          "ipAddr": "10.251.210.10",
+          "subnetMask": "255.255.255.0",
+          "gatewayIpAddr": "10.251.210.1"
+        },
+        "dhcp": null
+      },
+      "ip6": {
+        "staticAddr": {
+          "ipAddr": "15a3::10",
+          "prefix": "64",
+          "gatewayIpAddr": "15a3::1"
+        },
+        "auto": null
+      },
+      "speedDuplex": "Auto",
+      "port": "M.1",
+      "enabled": true
+    },
+    {
+      "ip4": {
+        "staticAddr": null,
+        "dhcp": true
+      },
+      "ip6": {
+        "staticAddr": null,
+        "auto": true
+      },
+      "speedDuplex": "Auto",
+      "port": "M.2",
+      "enabled": true
+    }
+  ]
+}</pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

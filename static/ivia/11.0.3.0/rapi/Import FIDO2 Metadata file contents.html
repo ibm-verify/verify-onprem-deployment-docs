@@ -1,0 +1,27 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Import FIDO2 Metadata file contents</h1><div id="info"><div class="content"><p><doc>   To import the contents of a file to replace the contents of an existing FIDO2 Metadata file,                    issue an HTTP POST command on the metadata file resource URI. </doc></p><p><doc>   Only a valid FIDO MDS Document (extension .json), Yubico Metadata (extension .yubico), or PEM Certificate (extension .pem) will be accepted. </doc></p><p><doc>   Any other file type will fail validation. </doc></p><p><doc>   The content of the imported file is validated and any errors are reported. </doc></p><p><doc>   Note: For the changes to take effect, they must be deployed as                          described in the Configuration changes commit process. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/fido2/metadata/{id}/file</p><div class="note note"><span class="notetitle"><b>Note</b></span>To determine the id value of the FIDO2 Metadata to be updated, issue an HTTP GET command on the
+ metadata resource URI:  https://{appliance_hostname}/iam/access/v8/fido2/metadata/.</div><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">id</td><td>The system-assigned metadata ID value.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Content-type:multipart/form-data</td><td>Media type sent. </td></tr><tr><td class="mono">Accept:application/json,text/html,application/*</td><td>Required for requests. </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">file</td><td class="mono">String</td><td>No</td><td>The file to import. </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">POST https://{appliance_hostname}/iam/access/v8/fido2/metadata/1/file
+
+ POST_DATA: {
+ "file":"The file"  (as application/file)
+ }</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successfully submitted.  See response body for more information.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:text/html</td><td>Response is an HTML document with TEXTAREA tag containing a JSON payload. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">headers</td><td class="mono desc20">String</td><td class="desc">An empty object, {}, indicates success. Otherwise, contains a JSON object representing the HTTP headers for the response.</td></tr><tr><td class="mono desc20">body</td><td class="mono desc20">JsonResponse</td><td class="desc">An empty string, "", indicates success and no message is returned. Otherwise, contains a JSON response object with result specifying the message associated with the status code.</td></tr><tr><td class="mono desc20">status</td><td class="mono desc20">Integer</td><td class="desc">HTTP status code identifying the result of the operation. Status of '204' indicates success. </td></tr></table><b class="tabbed"></b><br><h4>JsonResponse Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The message associated with the status code. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">Successful import:
+
+ 200 OK
+ &lt;html&gt;
+     &lt;body&gt;
+         &lt;textarea&gt;
+             {"headers":{},"body":"","status":204}
+         &lt;/textarea&gt;
+     &lt;/body&gt;
+ &lt;/html&gt;
+
+ Imported file did not pass validation:
+
+ 200 OK
+ &lt;html&gt;
+     &lt;body&gt;
+         &lt;textarea&gt;
+             {"headers":{"Content-Language":"en_GB","Content-Type":"application/json"},"body":"{"result":"FBTRBA460E Invalid Fido2 Metadata file."}","status":400}
+         &lt;/textarea&gt;
+     &lt;/body&gt;
+ &lt;/html&gt;</pre></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

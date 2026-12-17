@@ -1,0 +1,64 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieve a list of risk profiles</h1><div id="info"><div class="content"><p><doc>   To retrieve information on existing risk profiles, issue an HTTP GET command on the   					 /risk/profiles resource URI. Qualify the list returned by specifying one or more   					 query parameters: sortBy or filter.  The Active risk profile will have its active                     field set to 'True'. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/iam/access/v8/risk/profiles/</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">sortBy</td><td>(Optional) The response field name that the returned data is sorted by. Precede the field name with a plus sign (+) for ascending order and a minus sign (-) for descending order.  Separate multiple field names by a comma. For example: sortBy=+fieldA or sortBy=-fieldB</td></tr><tr><td class="mono">filter</td><td>(Optional) One or more filter-statements, where filter-statement consists of &lt;name&gt;, &lt;operator&gt;, or &lt;expression&gt;. The &lt;name&gt; is the field name to apply the filter to. The &lt;operator&gt; is one of the following comparator operators: equals, gt, ge, lt, le, notequal, startswith, endswith, contains, or containsignorecase. The &lt;expression&gt; indicates the value to be included in the results. Multiple filter-statements can be combined with ' and '. The filter must be URL-safe encoded. For example: filter=fieldA%20contains%20scr%20and%20fieldB%20gt%205.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization: Basic</td><td>Basic authentication header. </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service. </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve a list of existing risk profiles sorted ascendingly by name:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/risk/profiles/?sortBy=+name
+ 
+ Determine the currently active risk profile:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/risk/profiles/
+ ?filter=active%20equals%20true
+ 
+ Retrieve all the custom risk profiles that begin with 'D' (case-sensitive):
+ 
+ GET https://{appliance_hostname}/iam/access/v8/risk/profiles/
+ ?filter=predefined%20equals%20false%20and%20name%20startswith%20D
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK. The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Range:items n-nn/nnn</td><td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">String</td><td class="desc">Internally assigned ID value of the risk profile.</td></tr><tr><td class="mono desc20">description</td><td class="mono desc20">String</td><td class="desc">A brief description of the risk profile.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">A unique name for the risk profile.</td></tr><tr><td class="mono desc20">active</td><td class="mono desc20">Boolean</td><td class="desc">True indicates this risk profile is the currently active risk profile. Only one profile can be active at a time.</td></tr><tr><td class="mono desc20">attributes</td><td class="mono desc20">riskProfileAttribute[]</td><td class="desc">Array of attributes comprising this risk profile and the weight value of each attribute which is used in determining the risk score.<p>Note: This is an array of elements.</p></td></tr><tr><td class="mono desc20">predefined</td><td class="mono desc20">Boolean</td><td class="desc">True, if the risk profile is predefined and ships with the product; false, if the risk profile is custom defined. Predefined risk profiles cannot be deleted. </td></tr></table><b class="tabbed">Note: Response body is an array.</b><br><h4>riskProfileAttribute Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">weight</td><td class="mono desc20">Integer</td><td class="desc">Determines the importance of this attribute within the associated risk profile. A higher weight value indicates the attribute has more importance within the risk profile. The weight values of the attributes are used in determining the risk score or the level of risk associated with permitting a request to access a resource.</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The unique name for the attribute associated with the specified attribute ID.</td></tr><tr><td class="mono desc20">attributeID</td><td class="mono desc20">String</td><td class="desc">Internally assigned ID value of the attribute. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ [
+ {
+ "id":"0",
+ "description":"Default risk profile",
+ "name":"Default",
+ "active":true,
+ "attributes":[
+    {"weight":0,"name":"username","attributeID":"0"},
+    {"weight":0,"name":"userDN","attributeID":"1"},
+    {"weight":0,"name":"ipAddress","attributeID":"7"},
+    {"weight":0,"name":"authenticationMethod","attributeID":"8"},
+    {"weight":0,"name":"authenticationMechanism","attributeID":"9"},
+    {"weight":0,"name":"qop","attributeID":"10"},
+    {"weight":0,"name":"accessTime","attributeID":"13"},
+    {"weight":0,"name":"http:accept","attributeID":"14"},
+    {"weight":0,"name":"http:acceptEncoding","attributeID":"15"},
+    {"weight":0,"name":"http:acceptLanguage","attributeID":"16"},
+    {"weight":0,"name":"http:userAgent","attributeID":"17"},
+    {"weight":0,"name":"screenHeight","attributeID":"19"},
+    {"weight":0,"name":"screenWidth","attributeID":"20"},
+    {"weight":0,"name":"screenAvailableHeight","attributeID":"21"},
+    {"weight":0,"name":"screenAvailableWidth","attributeID":"22"},
+    {"weight":0,"name":"colorDepth","attributeID":"23"},
+    {"weight":0,"name":"deviceLanguage","attributeID":"24"},
+    {"weight":0,"name":"devicePlatform","attributeID":"25"},
+    {"weight":0,"name":"browserPlugins","attributeID":"26"},
+    {"weight":0,"name":"deviceFonts","attributeID":"27"},
+    {"weight":0,"name":"geoLocation","attributeID":"28"},
+    {"weight":0,"name":"geoCountryCode","attributeID":"32"},
+    {"weight":0,"name":"geoRegionCode","attributeID":"33"},
+    {"weight":0,"name":"geoCity","attributeID":"34"}],
+ "predefined":true
+ },
+ {
+ "id":"5",
+ "description":"Description of this risk profile",
+ "name":"myProfile",
+ "active":false,
+ "attributes":[{"weight":40,"name":"username","attributeID":"0"},
+               {"weight":20,"name":"ipAddress","attributeID":"7"},
+               {"weight":20,"name":"geoLocation","attributeID":"28"},
+               {"weight":30,"name":"myAttribute","attributeID":"45"}],
+ "predefined":false
+ }
+ ]
+     
+ </pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting. </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

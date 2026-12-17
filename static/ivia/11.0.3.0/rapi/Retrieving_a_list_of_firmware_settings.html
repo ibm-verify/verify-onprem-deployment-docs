@@ -1,0 +1,32 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving a list of firmware settings</h1><div id="info"><div class="content"><p><doc>   To retrieve the current list of firmware settings with the RESTful web service, issue an HTTP GET command on the firmware settings URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/firmware_settings/</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">
+ GET https://{appliance_hostname}/firmware_settings
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">Integer</td><td class="desc">The id for this partition</td></tr><tr><td class="mono desc20">active</td><td class="mono desc20">Boolean</td><td class="desc">Whether or not this partition is the active partition</td></tr><tr><td class="mono desc20">partition</td><td class="mono desc20">String</td><td class="desc">A string representation including both id and active</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name of the partition</td></tr><tr><td class="mono desc20">comment</td><td class="mono desc20">String</td><td class="desc">The comment attached to the partition</td></tr><tr><td class="mono desc20">firmware_version</td><td class="mono desc20">String</td><td class="desc">The current version of the firmware on the partition, in the format "%PRODUCT NAME% %VERSION%".</td></tr><tr><td class="mono desc20">install_date</td><td class="mono desc20">String</td><td class="desc">The date the firmware was installed. In seconds since epoch</td></tr><tr><td class="mono desc20">install_type</td><td class="mono desc20">String</td><td class="desc">The type of the firmware installation</td></tr><tr><td class="mono desc20">last_boot</td><td class="mono desc20">String</td><td class="desc">The date the partition was last booted. In seconds since epoch</td></tr><tr><td class="mono desc20">backup_date</td><td class="mono desc20">String</td><td class="desc">The date the active partition was backed up. In seconds since epoch. This in only valid for the backup partition. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ Content-Type:application/json
+ [
+ {
+     "id":1,
+     "active":true,
+     "partition":"1 (Active)",
+     "name":"ivia_11.0.0.0_20240612-0420",
+     "comment":"Active partition",
+     "firmware_version":"IBM Verify Identity Access 11.0.0.0",
+     "install_date":"1591935600",
+     "install_type":"ISO",
+     "last_boot":"1591935600",
+     "backup_date":null
+ },
+ {
+     "id":2,
+     "active":false,
+     "partition":"2",
+     "name":"ivia_11.0.0.0_20240612-0420",
+     "comment":"Backup partition",
+     "firmware_version":"IBM Verify Identity Access 11.0.0.0",
+     "install_date":"1591935600",
+     "install_type":"Backup",
+     "last_boot":"1591935600",
+     "backup_date":"1591935600"
+ }
+ ]
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

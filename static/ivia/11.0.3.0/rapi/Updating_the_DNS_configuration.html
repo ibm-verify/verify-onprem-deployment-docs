@@ -1,0 +1,23 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Updating the DNS configuration</h1><div id="info"><div class="content"><p><doc>  Update DNS Configuration </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/net/dns</p><h3>Method</h3><p class="filled">PUT</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr><tr><td class="mono">ContentType:application/json</td><td>Request is in JSON formatting </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">auto</td><td class="mono">Boolean</td><td>No</td><td>true if DNS should be auto configured via dhcp.</td></tr><tr><td class="mono">autoFromInterface</td><td class="mono">String</td><td>No</td><td>uuid of interface whose dhcp will defined the dns settings.</td></tr><tr><td class="mono">primaryServer</td><td class="mono">String</td><td>No</td><td>primary DNS Server address</td></tr><tr><td class="mono">secondaryServer</td><td class="mono">String</td><td>No</td><td>secondary DNS Server address</td></tr><tr><td class="mono">tertiaryServer</td><td class="mono">String</td><td>No</td><td>tertiary DNS Server address</td></tr><tr><td class="mono">searchDomains</td><td class="mono">String</td><td>No</td><td>comma-separated list of DNS search domains </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">
+  ContentType:application/json
+  {
+    "auto"              : false,
+"autoFromInterface" : null,
+"primaryServer"     : "1.1.1.1",
+"secondaryServer"   : "2.2.2.2",
+"tertiaryServer"    : "3.3.3.3",
+"searchDomains"     : "my.com,com"
+
+  }
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>Request Successful</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">ContentType:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">auto</td><td class="mono desc20">Boolean</td><td class="desc">true if DNS should be auto configured via dhcp.</td></tr><tr><td class="mono desc20">autoFromInterface</td><td class="mono desc20">String</td><td class="desc">uuid of interface whose dhcp will defined the dns settings.</td></tr><tr><td class="mono desc20">primaryServer</td><td class="mono desc20">String</td><td class="desc">primary DNS Server address</td></tr><tr><td class="mono desc20">secondaryServer</td><td class="mono desc20">String</td><td class="desc">secondary DNS Server address</td></tr><tr><td class="mono desc20">tertiaryServer</td><td class="mono desc20">String</td><td class="desc">tertiary DNS Server address</td></tr><tr><td class="mono desc20">searchDomains</td><td class="mono desc20">String</td><td class="desc">comma-separated list of DNS search domains </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+  ContentType:application/json
+  {
+    "auto"              : false,
+"autoFromInterface" : null,
+"primaryServer"     : "1.1.1.1",
+"secondaryServer"   : "2.2.2.2",
+"tertiaryServer"    : "3.3.3.3",
+"searchDomains"     : "my.com,com"
+
+  }
+ </pre></div><h3>Code: 400</h3><div class="content"><p>Bad Request</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">ContentType:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

@@ -1,0 +1,59 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Updating the general SCIM configuration settings</h1><div id="info"><div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP PUT command on the general SCIM configuration resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/mga/scim/configuration/general</p><h3>Method</h3><p class="filled">PUT</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">enable_header_authentication</td><td class="mono">Boolean</td><td>No</td><td>Whether or not SCIM header authentication is enabled. This will extract credential information from the request and add the required SCIM headers for authentication.</td></tr><tr><td class="mono">enable_authz_filter</td><td class="mono">Boolean</td><td>No</td><td>Whether or not the authorization filter is enabled.</td></tr><tr><td class="mono">admin_group</td><td class="mono">String</td><td>No</td><td>The name of the administrator group. Used to determine if the authenticated user is an administrator.</td></tr><tr><td class="mono">max_user_responses</td><td class="mono">Integer</td><td>Yes</td><td>The maximum number of entries that can be returned from a single call to the /User endpoint. If not defined a default value of 500 will be used.</td></tr><tr><td class="mono">attribute_modes</td><td class="mono">scimAttributeModesJsonResponse[]</td><td>Yes</td><td>The customized attribute modes. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>scimAttributeModesJsonResponse</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">schema</td><td class="mono">String</td><td>No</td><td>The name of the schema.</td></tr><tr><td class="mono">modes</td><td class="mono">scimAttributeModeEntryJsonResponse[]</td><td>No</td><td>An array of customised attribute modes for the schema. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>scimAttributeModeEntryJsonResponse</h4><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">attribute</td><td class="mono">String</td><td>No</td><td>The name of the attribute.</td></tr><tr><td class="mono">mode</td><td class="mono">String</td><td>No</td><td>The mode for the attribute (readonly, writeonly, readwrite, adminwrite or immutable).</td></tr><tr><td class="mono">subattribute</td><td class="mono">String</td><td>Yes</td><td>For a multivalued attribute - the second level SCIM attribute name. </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">
+ PUT https://{appliance_hostname}/mga/scim/configuration/general
+ PUT_DATA:
+ {
+     "enable_header_authentication":true,
+     "enable_authz_filter":false,
+     "max_user_responses":10,
+     "attribute_modes":[
+       {
+         "schema": "urn:ietf:params:scim:schemas:core:2.0:User",
+         "modes": [
+           {
+             "attribute":"home",
+             "subattribute":"address",
+             "mode":"readonly"
+           }
+         ]
+       },
+       {
+         "schema": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
+         "modes": [
+           {
+             "attribute":"employeeNumber",
+             "mode":"readonly"
+           }
+         ]
+       }
+     ]
+ }</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">enable_header_authentication</td><td class="mono desc20">Boolean</td><td class="desc">Whether or not SCIM header authentication is enabled. This will extract credential information from the request and add the required SCIM headers for authentication.</td></tr><tr><td class="mono desc20">enable_authz_filter</td><td class="mono desc20">Boolean</td><td class="desc">Whether or not the authorization filter is enabled.</td></tr><tr><td class="mono desc20">admin_group</td><td class="mono desc20">String</td><td class="desc">The name of the administrator group. Used to determine if the authenticated user is an administrator.</td></tr><tr><td class="mono desc20">max_user_responses</td><td class="mono desc20">Integer</td><td class="desc">The maximum number of entries that can be returned from a single call to the /User endpoint.</td></tr><tr><td class="mono desc20">attribute_modes</td><td class="mono desc20">scimAttributeModesJsonResponse[]</td><td class="desc">The customized attribute modes. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>scimAttributeModesJsonResponse Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">schema</td><td class="mono desc20">String</td><td class="desc">The name of the schema.</td></tr><tr><td class="mono desc20">modes</td><td class="mono desc20">scimAttributeModeEntryJsonResponse[]</td><td class="desc">An array of customised attribute modes for the schema. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>scimAttributeModeEntryJsonResponse Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">attribute</td><td class="mono desc20">String</td><td class="desc">The name of the attribute.</td></tr><tr><td class="mono desc20">mode</td><td class="mono desc20">String</td><td class="desc">The mode for the attribute (readonly, writeonly, readwrite, adminwrite or immutable).</td></tr><tr><td class="mono desc20">subattribute</td><td class="mono desc20">String</td><td class="desc">For a multivalued attribute - the second level SCIM attribute name. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 OK
+ {
+     "enable_header_authentication":true,
+     "enable_authz_filter":false,
+     "max_user_responses":10,
+     "attribute_modes":[
+       {
+         "schema": "urn:ietf:params:scim:schemas:core:2.0:User",
+         "modes": [
+           {
+             "attribute":"home",
+             "subattribute":"address",
+             "mode":"readonly"
+           }
+         ]
+       },
+       {
+         "schema": "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User",
+         "modes": [
+           {
+             "attribute":"employeeNumber",
+             "mode":"readonly"
+           }
+         ]
+       }
+     ]
+ }
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

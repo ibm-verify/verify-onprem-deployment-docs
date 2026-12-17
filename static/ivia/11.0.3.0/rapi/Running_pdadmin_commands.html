@@ -1,0 +1,30 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Running pdadmin commands</h1><div id="info"><div class="content"><p><doc>     To run one or multiple pdadmin commands with the RESTful web service, issue an HTTP POST command on the pdadmin resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/isam/pdadmin/</p><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">admin_id</td><td class="mono">String</td><td>No</td><td>The Verify Identity Access administrator name.</td></tr><tr><td class="mono">admin_pwd</td><td class="mono">String</td><td>No</td><td>The Verify Identity Access administrator password.</td></tr><tr><td class="mono">admin_domain</td><td class="mono">String</td><td>Yes</td><td>The Verify Identity Access administration domain. The 'Default' domain will be used if this parameter is not supplied.</td></tr><tr><td class="mono">commands</td><td class="mono">String</td><td>No</td><td>The pdadmin commands to run. </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">
+ POST https://{appliance_hostname}/isam/pdadmin
+
+ POST_DATA:
+ {
+ "admin_id":"The administrator id",
+ "admin_pwd":"The administrator password",
+ "commands":
+ [
+ "The first command to run",
+ "The second command to run",
+ "server list",
+ "server task ..."
+ ]
+ }
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">result</td><td class="mono desc20">String</td><td class="desc">Output from the command, for e.g., cmd&gt; server listn ivmgrd-mastern test-webseald-appliance </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ 200 ok
+ {"result":"cmd&gt; server listn ivmgrd-mastern test-webseald-appliance"}
+
+ Note:
+ HTTP response code and JSON data that represents the output from the pdadmin commands.
+ If you run multiple pdadmin commands, a failure response is only returned if the last command fails.
+ If a command other than the last fails, the response is successful.
+ View the result to ensure that the previous commands are all successful.
+ Also, if a single command fails, it does not halt the operation of subsequent commands.
+
+ Note:
+ This API takes into account whether or not the machine it is running on is a Cluster Restricted Node.
+ If it is a Cluster Restricted Node, the API will only work if the requester is the same host machine.
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

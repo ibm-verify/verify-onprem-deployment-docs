@@ -1,0 +1,18 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving all static routes</h1><div id="info"><div class="content"><p><doc>  Get Static Routes Configuration </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/net/routes</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>Request Successful</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">ContentType:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">uuid</td><td class="mono desc20">String</td><td class="desc">unique id of the object</td></tr><tr><td class="mono desc20">objType</td><td class="mono desc20">String</td><td class="desc">type of the object (always "staticRoute")</td></tr><tr><td class="mono desc20">enabled</td><td class="mono desc20">Boolean</td><td class="desc">true if the route should be used, otherwise false.</td></tr><tr><td class="mono desc20">address</td><td class="mono desc20">String</td><td class="desc">route address (ipv4 or ipv6) or keyword "default"</td></tr><tr><td class="mono desc20">maskOrPrefix</td><td class="mono desc20">String</td><td class="desc">optional mask or prefix of the address</td></tr><tr><td class="mono desc20">gateway</td><td class="mono desc20">String</td><td class="desc">optional route gateway</td></tr><tr><td class="mono desc20">interfaceUUID</td><td class="mono desc20">String</td><td class="desc">optional interface for the route. If not defined, the operating system will determine the correct interface.</td></tr><tr><td class="mono desc20">metric</td><td class="mono desc20">Integer</td><td class="desc">optional route metric</td></tr><tr><td class="mono desc20">comment</td><td class="mono desc20">String</td><td class="desc">optional comment to identify the static route.</td></tr><tr><td class="mono desc20">table</td><td class="mono desc20">String</td><td class="desc">"main" or uuid of address. If not defined "main" is assumed. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+  200 OK
+  ContentType:application/json
+  {
+    "staticRoutes": [{
+      "uuid"          : "7eb195d2-541c-45c3-a142-27ea85753b52",
+"objType"       : "staticRoute",
+"address"       : "default",
+"enabled"       : true,
+"maskOrPrefix"  : null,
+"gateway"       : "1.2.3.4",
+"metric"        : 0,
+"interfaceUUID" : "ecb236a8-7f6a-48c2-a056-a4ae11f7d2e4",
+"comment"       : "Our default static route."
+
+    }]
+  }
+ </pre></div></div></body></html>

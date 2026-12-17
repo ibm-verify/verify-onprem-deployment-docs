@@ -1,0 +1,45 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving junction average response times for a Reverse Proxy instance</h1><div id="info"><div class="content"><p><doc> To retrieve junction average response time records for a Reverse Proxy instance using the web service, issue an HTTP GET command on the resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/analysis/reverse_proxy_traffic/reqtime?duration={duration}&amp;date={date}&amp;instance={instance}</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">date</td><td>The starting time, represented as a UNIX time stamp.</td></tr><tr><td class="mono">duration</td><td>The duration of records from the starting time to retrieve, in seconds. (For example, 86400 for one day)</td></tr><tr><td class="mono">instance</td><td>The name of the Reverse Proxy instance to retrieve records for.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">GET https://{appliance_hostname}/analysis/reverse_proxy_traffic/reqtime?duration=86400&amp;date=1390323600&amp;instance=default</pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">bucket_size</td><td class="mono desc20">Integer</td><td class="desc">The interval of the records, in seconds. (For example, 600 for ten minutes, 86400 for 24 hours)</td></tr><tr><td class="mono desc20">duration</td><td class="mono desc20">Integer</td><td class="desc">The duration of the records returned, in seconds. (For example, 600 for ten minutes, 86400 for 24 hours)</td></tr><tr><td class="mono desc20">instance</td><td class="mono desc20">String</td><td class="desc">The name of the Reverse Proxy instance records were returned for.</td></tr><tr><td class="mono desc20">start_time</td><td class="mono desc20">Integer</td><td class="desc">The time of the first record returned in this set.</td></tr><tr><td class="mono desc20">records</td><td class="mono desc20">Average Response Time Record[]</td><td class="desc">The returned records. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>Average Response Time Record Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">junction</td><td class="mono desc20">String</td><td class="desc">The name of the junction</td></tr><tr><td class="mono desc20">records</td><td class="mono desc20">Average Response Time Records[]</td><td class="desc">The records for this junction. <p>Note: This is an array of elements.</p></td></tr></table><b class="tabbed"></b><br><h4>Average Response Time Records Type Definition
+                      </h4><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">t</td><td class="mono desc20">Integer</td><td class="desc">The starting time of this interval.</td></tr><tr><td class="mono desc20">r</td><td class="mono desc20">Integer</td><td class="desc">The average response time during this interval, in ms. (Thousandths of a second)</td></tr><tr><td class="mono desc20">n</td><td class="mono desc20">Integer</td><td class="desc">The total number of requests measured. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">200 ok
+ 
+ {
+  "bucket_size": 600,
+  "duration":    86400,
+  "start_time":  1390323600,
+  "instance":    "default",
+  "records": [
+    {
+      "junction": "mobile.ibm.com",
+      "records": [
+        {
+          "t": 1390323600,
+          "r": 41,
+          "n": 100000
+        },
+        {
+          "t": 1390324200,
+          "r": 34,
+          "n": 100000
+        }
+        ...
+      ]
+    },
+    {
+      "junction": "webseal.ibm.com",
+      "records": [
+        {
+          "t": 1390323600,
+          "r": 68,
+          "n": 100000
+        },
+        {
+          "t": 1390324200,
+          "r": 69,
+          "n": 100000
+        },
+        ...
+      ]
+    },
+    ...
+   ],
+ }</pre></div></div></body></html>

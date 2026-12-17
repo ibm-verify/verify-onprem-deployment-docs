@@ -1,0 +1,71 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving the current administration pages root contents</h1><div id="info"><div class="content"><p><doc>     To retrieve the current administration pages root contents with the RESTful web service,                      issue an HTTP GET command on the Administration Pages Root resource URI.   </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/wga/reverseproxy/{instance_id}/management_root</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">instance_id</td><td>ID of the relevant instance.</td></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">
+ Retrieve the contents of the administration pages root non-recursively
+ 
+ GET https://{appliance_hostname}/wga/reverseproxy/{instance_id}/management_root/{id}
+ 
+ Retrieve the contents of a sub directory 
+ 
+ GET https://{appliance_hostname}/wga/reverseproxy/{instance_id}/management_root/management
+ 
+ Retrieve the contents of the administration pages root or a sub directory recursively
+ 
+ GET https://{appliance_hostname}/wga/reverseproxy/{instance_id}/management_root?recursive=yes
+ 
+ GET https://{appliance_hostname}/wga/reverseproxy/{instance_id}/management_root/management?recursive=yes
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">id</td><td class="mono desc20">Integer</td><td class="desc">Resource index</td></tr><tr><td class="mono desc20">name</td><td class="mono desc20">String</td><td class="desc">The name of the resource</td></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">Resource type. Valid values are "file" and "directory".</td></tr><tr><td class="mono desc20">version</td><td class="mono desc20">Integer</td><td class="desc">The current version of the file. This is the last modified time of the file. A numerical number that indicates the number of seconds since the Epoch (00:00:00 UTC, January 1, 1970). </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ Retrieve the contents of the administration pages root non-recursively
+ 
+ 200 ok
+ 
+ {
+ "id": "0",
+ "name":"management",
+ "type":"Directory",
+ "version":"version_id"
+ },
+ {
+ "id": "1",
+ "name":"errors",
+ "type":"Directory",
+ "version":"version_id"
+ }
+ {
+ "id": "2",
+ "name":"oauth",
+ "type":"Directory",
+ "version":"version_id"
+ },
+ {
+ "id": "3",
+ "name":"junction_root",
+ "type":"Directory",
+ "version":"version_id"
+ }
+  
+ Retrieve the contents of the administration pages root or a sub directory recursively
+  
+ 200 ok
+ 
+ {
+ "contents":[{
+ "id":0,
+ "name":"C",
+ "type":"Directory",
+ "children":[{
+ "id":1,
+ "name":
+ "acct_locked.html",
+ "type":"File"
+ },
+ {
+ "id":2,
+ "name":"certfailure.html",
+ "type":"File"
+ },
+ {
+ ...
+ }
+ }]
+ }]
+ }
+  </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

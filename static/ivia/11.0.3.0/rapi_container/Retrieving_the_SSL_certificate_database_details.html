@@ -1,0 +1,59 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Retrieving the SSL certificate database details</h1><div id="info"><div class="content"><p><doc>     To retrieve the SSL certificate database details with the RESTful web service, issue an HTTP GET command on the SSL Certificates resource URI. </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/isam/ssl_certificates/{cert_dbase_id}/details</p><h3>Method</h3><p class="filled">GET</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr><tr><td class="mono">cert_dbase_id</td><td>Name of the certificate database to delete.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Example</h3><pre class="filled">
+ GET https://{appliance_hostname}/isam/ssl_certificates/{id}/details
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>The request was successful.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">type</td><td class="mono desc20">String</td><td class="desc">The type of the database. Valid values are 'kdb' (local database) and 'p11' (network).</td></tr><tr><td class="mono desc20">hsm.type</td><td class="mono desc20">String</td><td class="desc">The HSM type of the database. Only returned if type is 'p11'.</td></tr><tr><td class="mono desc20">pkcs11.library</td><td class="mono desc20">String</td><td class="desc">The HSM library for the database. Only returned if type is 'p11'.</td></tr><tr><td class="mono desc20">pkcs11.tokenlabel</td><td class="mono desc20">String</td><td class="desc">The tokenl label of the HSM device. Only returned if type is 'p11'.</td></tr><tr><td class="mono desc20">hsm.ip</td><td class="mono desc20">String</td><td class="desc">The IP address of the HSM device. Only returned if type is 'p11'.</td></tr><tr><td class="mono desc20">hsm.port</td><td class="mono desc20">String</td><td class="desc">The port of the module. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.kneti-hash</td><td class="mono desc20">String</td><td class="desc">The hash of the KNETI key. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.esn</td><td class="mono desc20">String</td><td class="desc">The Electronic Serial Number (ESN) of the module. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.secondary-ip</td><td class="mono desc20">String</td><td class="desc">The IP address of the secondary module. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.secondary-port</td><td class="mono desc20">Integer</td><td class="desc">The port of the secondary module. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.secondary-kneti-hash</td><td class="mono desc20">String</td><td class="desc">The hash of the secondary's KNETI key. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.secondary-esn</td><td class="mono desc20">String</td><td class="desc">The Electronic Serial Number (ESN) of the secondary module. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.use-rfs</td><td class="mono desc20">Boolean</td><td class="desc">The HSM type of the database. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.rfs</td><td class="mono desc20">String</td><td class="desc">The HSM type of the database. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.rfs-port</td><td class="mono desc20">Integer</td><td class="desc">The HSM type of the database. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.rfs-auth</td><td class="mono desc20">Boolean</td><td class="desc">Specifies whether KNETI authentication is used when connecting to the RFS. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.update-zip</td><td class="mono desc20">String</td><td class="desc">The name of the zip file containing local data that was uploaded from the device. Only returned if the HSM type is 'ncipher'.</td></tr><tr><td class="mono desc20">hsm.client-ip</td><td class="mono desc20">String</td><td class="desc">The hostname that was used to create the certificate transfered to the Luna SA device. Only returned if the HSM type is 'safenet'.</td></tr><tr><td class="mono desc20">hsm.serialnumber</td><td class="mono desc20">String</td><td class="desc">The serial number of the HSM partition. Only returned if the HSM type is 'safenet'. </td></tr></table><b class="tabbed"></b><br><h3>Response Example</h3><pre class="filled">
+ Local certificate database
+ GET https://{appliance_hostname}/isam/ssl_certificates/pdsrv/details
+
+ 200 OK
+ {
+ "type": "kdb"
+ }
+
+ Network certificate database: nCipher with RFS enabled
+ GET https://{appliance_hostname}/isam/ssl_certificates/mythalesdb/details
+
+ 200 OK
+ {
+ "type": "p11",
+ "pkcs11.library": "libcknfast.so",
+ "pkcs11.tokenlabel": "label",
+ "hsm.type": "ncipher",
+ "hsm.ip":"10.150.25.207",
+ "hsm.port":"80",
+ "hsm.secondary-ip":"10.150.25.209",
+ "hsm.secondary-port":"80",
+ "hsm.kneti-hash": "2418ec85c86027eb2d5959fef35edc5e1b3b698f",
+ "hsm.esn": "3138-147F-2D64",
+ "hsm.use-rfs":true,
+ "hsm.rfs": "10.150.25.208",
+ "hsm.rfs-port":"81"
+ }
+
+ Network certificate database: nCipher with RFS disabled
+ GET https://{appliance_hostname}/isam/ssl_certificates/mythalesdb/details
+
+ 200 OK
+ {
+ "type": "p11",
+ "pkcs11.library": "libcknfast.so",
+ "pkcs11.tokenlabel": "label",
+ "hsm.ip":"10.150.25.207",
+ "hsm.port":"9004",
+ "hsm.use-rfs":false,
+ "hsm.update-zip": "local.zip"
+ }
+
+ Network certificate database: SafeNet
+ GET https://{appliance_hostname}/isam/ssl_certificates/mysafenetdb/details
+
+ 200 OK
+ {
+ "type": "p11",
+ "pkcs11.library": "libCryptoki2_64.so",
+ "pkcs11.tokenlabel": "label",
+ "hsm.type": "safenet",
+ "hsm.ip":"10.150.25.207",
+ "hsm.client-ip": "10.150.25.206",
+ "hsm.serialnumber": "492364010"
+ }
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p><h3>Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Content-Type:application/json</td><td>Response is in JSON formatting </td></tr></table><h3>Response Body</h3><table><tr><th class="desc30">Name</th><th class="desc30">Type</th><th class="desc40">Description</th></tr><tr><td class="mono desc20">message</td><td class="mono desc20">String</td><td class="desc">The error message. </td></tr></table><b class="tabbed"></b><br></div></div></body></html>

@@ -1,0 +1,14 @@
+<html><head><meta charset="UTF-8"><link rel="stylesheet" type="text/css" href="./RAPI.css"></head><body><h1 class="heading">Installing a fix pack</h1><div id="info"><div class="content"><p><doc>     To install a fix pack with the RESTful web service, issue an HTTP POST command on the fix packs URI.  </doc></p></div><hr><h2>Request</h2><div class="content"><h3>URL</h3><p class="filled">https://{appliance_hostname}/fixpacks/</p><h3>Method</h3><p class="filled">POST</p><h3>URL Parameters</h3><table><tr><th class="desc40">Parameter</th><th class="desc">Description</th></tr><tr><td class="mono">appliance_hostname</td><td>Host name of the appliance.</td></tr></table><h3>Request Headers</h3><table><tr><th class="desc40">Header</th><th class="desc">Description</th></tr><tr><td class="mono">Authorization</td><td>Basic Authentication header </td></tr><tr><td class="mono">Accept:application/json</td><td>Required for requests to the service </td></tr></table><h3>Request Body</h3><table><tr><th class="desc20">Name</th><th class="desc20">Type</th><th class="desc20">Optional</th><th class="desc40">Description</th></tr><tr><td class="mono">file</td><td class="mono">String</td><td>No</td><td>The name of the fixpack to install</td></tr><tr><td class="mono">type</td><td class="mono">String</td><td>No</td><td>application/octet-stream </td></tr></table><b class="tabbed"></b><br><h3>Request Example</h3><pre class="filled">
+ POST https://{appliance_hostname}/fixpacks
+ 
+ POST_DATA: {
+ "file": "file name",
+ "type":"application/octect-stream",
+ }
+ 
+ curl https://{appliance_hostname}/fixpacks -u admin:password 
+   --form file=@security_fix.fixpack
+   -H "Accept: application/json" -X POST 
+ </pre></div><hr><h2>Response</h2><h3>Code: 200</h3><div class="content"><p>OK, The request was successful.</p><h3>Response Example</h3><pre class="filled">
+ 200 ok
+ </pre></div><h3>Code: 400</h3><div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p></div><h3>Code: 404</h3><div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p></div><h3>Code: 500</h3><div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p></div></div></body></html>
