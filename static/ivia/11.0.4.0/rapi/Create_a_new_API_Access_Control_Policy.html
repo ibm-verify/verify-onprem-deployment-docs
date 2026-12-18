@@ -1,0 +1,187 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Create a new API Access Control Policy</h1>
+<div id="info">
+<div class="content">
+<p><doc> To create a new API Access Control Policy with the RESTful web service, issue an HTTP POST command on the API Access Control policy resource URI. </doc></p>
+<p><doc> Note that prior to running this web service the Verify Identity Access administrator credential must be stored using the Store the Verify Identity Access administrator credentials web service. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/wga/apiac/policy</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the policy.</td>
+</tr>
+<tr>
+<td class="mono">groups</td>
+<td class="mono">String[]</td>
+<td>Yes</td>
+<td>The groups referenced by this policy. User must be a member of at least one group for this policy to be authorised. The default is no groups if not specified.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">attributes</td>
+<td class="mono">String[]</td>
+<td>Yes</td>
+<td>The attribute matches referenced by this policy. Each attribute must be matched for this policy to be authorised. The default is no attributes if not specified. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">POST https://{appliance_hostname}/wga/apiac/policy
+
+ POST_DATA:
+ {
+   "name":"privileged",
+   "groups": ["admins", "managers"],
+   "attributes": [
+     "SCOPE='usr:write' OR SCOPE='usr:admin' OR AZN_CRED_AUTH_METHOD='password'",
+     "ATTR2=‘test’ OR ATTR3=‘first’",
+     "AUTHENTICATION_LEVEL=‘2’"
+   ]
+ }</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 201</h3>
+<div class="content">
+<p>The request has been fulfilled and resulted in a new resource being created.</p>
+<h3>Response Example</h3>
+<pre class="filled">201 Created</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Create an authentication policy (Full JSON API)</h1>
+<div id="info">
+<div class="content"><p><doc>   Policy creation is now supported using both the Policy Editor on the appliance local                    management interface (LMI) and this JSON specific API by defining the policy as a JSON object. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/authentication/policies/json</p>
+<div class="note note">
+<span class="notetitle"><b>Note</b></span>
+ All authentication mechanisms referred to within the policy must already exist on the appliance.  A list
+ of authentication mechanisms configured on the appliance issuing an HTTP GET request to the authentication
+ mechanism resource URI: GET https://{appliance_hostname}/iam/access/v8/authentication/mechanisms
+ </div>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Specify a unique name for the authentication policy.</td>
+</tr>
+<tr>
+<td class="mono">policy</td>
+<td class="mono">jsonAuthPolicy[]</td>
+<td>No</td>
+<td>Configured policy content represented as an array of objects which contain either policy steps, or policy decisions, in order of execution.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">uri</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Specify a unique identifier for the authentication policy.</td>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Description of the authentication policy.</td>
+</tr>
+<tr>
+<td class="mono">dialect</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Authentication policy specification used to format the authentication policy. The only valid value is "urn:ibm:security:authentication:policy:1.0:schema".</td>
+</tr>
+<tr>
+<td class="mono">enabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>True if the policy is enabled and invocable at runtime.  Set to false to disable the policy. If the policy is disabled it cannot be used by context based access. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jsonAuthPolicy</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">step</td>
+<td class="mono">jsonAuthPolicyStep</td>
+<td>Yes</td>
+<td>The policy step which describes a single mechanism to be executed at runtime.</td>
+</tr>
+<tr>
+<td class="mono">decision</td>
+<td class="mono">jsonAuthPolicyDecision</td>
+<td>Yes</td>
+<td>The policy decision which describes an entire decision flow to be executed at runtime. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jsonAuthPolicyStep</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">mechanism</td>
+<td class="mono">jsonAuthPolicyMechanism</td>
+<td>No</td>
+<td>The authentication mechanism object. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jsonAuthPolicyDecision</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the decision.</td>
+</tr>
+<tr>
+<td class="mono">rule</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The Javascript mapping rule to be executed at policy runtime for this decision.</td>
+</tr>
+<tr>
+<td class="mono">template</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The template page to be rendered by a browser at policy runtime for this decision.</td>
+</tr>
+<tr>
+<td class="mono">returnEnabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>A boolean to indicate whether a branch is able to return to the decision during policy runtime.</td>
+</tr>
+<tr>
+<td class="mono">branches</td>
+<td class="mono">jsonAuthPolicyBranches[]</td>
+<td>No</td>
+<td>The branches within this decision. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jsonAuthPolicyMechanism</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Unique identifier of the authentication mechanism.</td>
+</tr>
+<tr>
+<td class="mono">parameters</td>
+<td class="mono">jsonAuthPolicyMechanismParameters[]</td>
+<td>Yes</td>
+<td>The parameters for this authentication mechanism. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jsonAuthPolicyBranches</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the branch.</td>
+</tr>
+<tr>
+<td class="mono">steps</td>
+<td class="mono">jsonAuthPolicyStep[]</td>
+<td>No</td>
+<td>Array of steps within this branch. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jsonAuthPolicyMechanismParameters</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Identifier for the mechanism parameter.</td>
+</tr>
+<tr>
+<td class="mono">source</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The source to be used for the mechanism parameter. Can be "value", "session", or "request".</td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The value of the mechanism parameter.</td>
+</tr>
+<tr>
+<td class="mono">namespace</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The namespace from which to retrieve the value for this mechanism parameter if "source" is "session" or "request". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+
+ POST https://{other_appliance_hostname}/iam/access/v8/authentication/policies/json
+
+ POST_DATA:
+ {
+   "description":"My Policy",
+   "name":"MyPolicy",
+   "uri":"urn:ibm:security:authentication:asf:policy1",
+   "policy": [
+       {
+           "step": {
+               "mechanism": {
+                   "id": "urn:ibm:security:authentication:asf:mechanism:password"
+               }
+           }
+       }
+   ],
+   "enabled":true
+ }
+
+</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content"><p>No content returned.  The request was successful.</p></div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

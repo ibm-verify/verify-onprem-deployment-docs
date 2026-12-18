@@ -1,0 +1,289 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Updating the date and time settings</h1>
+<div id="info">
+<div class="content"><p><doc> To update the date/time settings, issue a PUT request to the date/time settings endpoint. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/time_cfg</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Accept</td>
+<td>application/json </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">dateTime</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The current date and time, in the format "YYYY-MM-DD HH:mm:ss"</td>
+</tr>
+<tr>
+<td class="mono">enableNtp</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Should NTP be enabled?</td>
+</tr>
+<tr>
+<td class="mono">ntpServers</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A comma-separated list of NTP server hostnames or IP addresses.</td>
+</tr>
+<tr>
+<td class="mono">timeZone</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The id of the timezone the appliance is operating in. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">PUT https://{appliance_hostname}/time_cfg
+ 
+{
+  "dateTime": "0000-00-00 00:00:00",
+  "timeZone": "Australia/Brisbane",
+  "enableNtp": true,
+  "ntpServers": "time.ibm.com,time2.ibm.com"
+}</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>Success</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">dateTime</td>
+<td class="mono desc20">String</td>
+<td class="desc">The current date and time, in the format "YYYY-MM-DD HH:mm:ss"</td>
+</tr>
+<tr>
+<td class="mono desc20">ntpConfig</td>
+<td class="mono desc20">ntpConfig</td>
+<td class="desc">Details of the NTP configuration.</td>
+</tr>
+<tr>
+<td class="mono desc20">timeZone</td>
+<td class="mono desc20">String</td>
+<td class="desc">The id of the timezone the appliance is operating in. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>ntpConfig Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">enableNtp</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">The current date and time, in the format "YYYY-MM-DD HH:mm:ss"</td>
+</tr>
+<tr>
+<td class="mono desc20">ntpServers</td>
+<td class="mono desc20">ntpServer[]</td>
+<td class="desc">An array of NTP server hostnames or IP addresses.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">ntpVersion</td>
+<td class="mono desc20">String</td>
+<td class="desc">The version of the network time protocol which is to be used.</td>
+</tr>
+<tr>
+<td class="mono desc20">syncIntervalMinutes</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Administrator LMI session timeout, in minutes. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>ntpServer Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">ntpServer</td>
+<td class="mono desc20">String</td>
+<td class="desc">The NTP server, as a hostname or IP address. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">{
+  "ntpConfig": {
+    "ntpServers": [
+      {
+        "ntpServer": "time.ibm.com"
+      },
+      {
+        "ntpServer": "time2.ibm.com"
+      }
+    ],
+    "enableNtp": true,
+    "ntpVersion": "three",
+    "synchIntervalMinutes": 30
+  },
+  "dateTime": null,
+  "timeZone": "Australia/Brisbane"
+}</pre>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>The changes were invalid and were not accepted.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">dateTime</td>
+<td class="mono desc20">String</td>
+<td class="desc">The current date and time, in the format "YYYY-MM-DD HH:mm:ss"</td>
+</tr>
+<tr>
+<td class="mono desc20">ntpConfig</td>
+<td class="mono desc20">ntpConfig</td>
+<td class="desc">Details of the NTP configuration.</td>
+</tr>
+<tr>
+<td class="mono desc20">timeZone</td>
+<td class="mono desc20">String</td>
+<td class="desc">The id of the timezone the appliance is operating in. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>ntpConfig Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">enableNtp</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">The current date and time, in the format "YYYY-MM-DD HH:mm:ss"</td>
+</tr>
+<tr>
+<td class="mono desc20">ntpServers</td>
+<td class="mono desc20">ntpServer[]</td>
+<td class="desc">An array of NTP server hostnames or IP addresses.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">ntpVersion</td>
+<td class="mono desc20">String</td>
+<td class="desc">The version of the network time protocol which is to be used.</td>
+</tr>
+<tr>
+<td class="mono desc20">syncIntervalMinutes</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Administrator LMI session timeout, in minutes. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>ntpServer Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">ntpServer</td>
+<td class="mono desc20">String</td>
+<td class="desc">The NTP server, as a hostname or IP address. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">Note: This response contains the un-modified configuration.
+ 
+{
+  "ntpConfig": {
+    "ntpServers": [
+      {
+        "ntpServer": "time.ibm.com"
+      },
+      {
+        "ntpServer": "time2.ibm.com"
+      }
+    ],
+    "enableNtp": true,
+    "ntpVersion": "three",
+    "synchIntervalMinutes": 30
+  },
+  "dateTime": null,
+  "timeZone": "Australia/Brisbane"
+}</pre>
+</div>
+</div>
+</body>
+</html>

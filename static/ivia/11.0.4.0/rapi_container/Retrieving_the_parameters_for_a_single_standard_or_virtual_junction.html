@@ -1,0 +1,539 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving the parameters for a single standard or virtual junction</h1>
+<div id="info">
+<div class="content"><p><doc>   To retrieve the parameters for a single standard or virtual junction with the RESTful web service, issue an HTTP GET command on the Reverse Proxy Instances resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/wga/reverseproxy/{reverseproxy_id}/junctions?junctions_id={junctions_id}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">reverseproxy_id</td>
+<td>The Reverse Proxy instance name.</td>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">junctions_id</td>
+<td>The name of the standard or virtual junction to retrieve parameters for.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">Standard Junction
+GET https://test.isam.ibm.com/wga/reverseproxy/test/junctions?junctions_id=/test
+
+Virtual Junction
+GET https://test.isam.ibm.com/wga/reverseproxy/test/junctions?junctions_id=preprod.ibm.com</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">junction_point</td>
+<td class="mono desc20">String</td>
+<td class="desc">Name of the location in the Reverse Proxy namespace where the root of the back-end application server namespace is mounted.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">A description for this junction.</td>
+</tr>
+<tr>
+<td class="mono desc20">junction_type</td>
+<td class="mono desc20">String</td>
+<td class="desc">Type of junction.</td>
+</tr>
+<tr>
+<td class="mono desc20">active_worker_threads</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The number of threads which are allocated to service requests.</td>
+</tr>
+<tr>
+<td class="mono desc20">basic_auth_mode</td>
+<td class="mono desc20">String</td>
+<td class="desc">How the Reverse Proxy server passes client identity information in HTTP basic authentication (BA) headers to the back-end server.</td>
+</tr>
+<tr>
+<td class="mono desc20">cookie_include_path</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether script generated server-relative URLs are included in cookies for junction identification.</td>
+</tr>
+<tr>
+<td class="mono desc20">insert_session_cookies</td>
+<td class="mono desc20">String</td>
+<td class="desc">Whether to send the session cookie to the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">junction_hard_limit</td>
+<td class="mono desc20">String</td>
+<td class="desc">The hard limit percentage for consumption of worker threads.</td>
+</tr>
+<tr>
+<td class="mono desc20">junction_soft_limit</td>
+<td class="mono desc20">String</td>
+<td class="desc">The soft limit percentage for consumption of worker threads.</td>
+</tr>
+<tr>
+<td class="mono desc20">http_header_ident</td>
+<td class="mono desc20">String</td>
+<td class="desc">Available HTTP identity headers</td>
+</tr>
+<tr>
+<td class="mono desc20">boolean_rule_header</td>
+<td class="mono desc20">String</td>
+<td class="desc">Authorization rule decision information</td>
+</tr>
+<tr>
+<td class="mono desc20">mutual_auth</td>
+<td class="mono desc20">String</td>
+<td class="desc">Whether to enforce mutual authentication between a front-end Reverse Proxy server and a back-end Reverse Proxy server over SSL.</td>
+</tr>
+<tr>
+<td class="mono desc20">preserve_cookie</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether modifications of the names of non-domain cookies are to be made.</td>
+</tr>
+<tr>
+<td class="mono desc20">remote_http_header</td>
+<td class="mono desc20">String</td>
+<td class="desc">Inserted Verify Identity Access specific client identity information in HTTP headers across the junction.</td>
+</tr>
+<tr>
+<td class="mono desc20">request_encoding</td>
+<td class="mono desc20">String</td>
+<td class="desc">The encoding to use when the system generates HTTP headers for junctions.</td>
+</tr>
+<tr>
+<td class="mono desc20">servers</td>
+<td class="mono desc20">JunctionServers</td>
+<td class="desc">Back-end servers for the junction. This is an encoded string and not a JSON object. Each server is separated by the '#' character. Each server contains a series of key value pairs separated by the ';' character. Each key value pair is in the format '&lt;key&gt;!&lt;value&gt;'.</td>
+</tr>
+<tr>
+<td class="mono desc20">stateful_junction</td>
+<td class="mono desc20">String</td>
+<td class="desc">Whether the junction supports stateful applications.</td>
+</tr>
+<tr>
+<td class="mono desc20">http2_junction</td>
+<td class="mono desc20">String</td>
+<td class="desc">Whether the junction supports the HTTP/2 protocol.</td>
+</tr>
+<tr>
+<td class="mono desc20">http2_proxy</td>
+<td class="mono desc20">String</td>
+<td class="desc">Whether the junction proxy supports the HTTP/2 protocol.</td>
+</tr>
+<tr>
+<td class="mono desc20">sni_name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The server name indicator (SNI) to send to TLS junction servers.</td>
+</tr>
+<tr>
+<td class="mono desc20">tfim_sso</td>
+<td class="mono desc20">String</td>
+<td class="desc">Is Security Federated Identity Manager single sign-on (SSO) enabled for the junction.</td>
+</tr>
+<tr>
+<td class="mono desc20">transparent_path_junction</td>
+<td class="mono desc20">String</td>
+<td class="desc">Whether a transparent path junction was created.</td>
+</tr>
+<tr>
+<td class="mono desc20">delegation_support</td>
+<td class="mono desc20">String</td>
+<td class="desc">This option is valid only with junctions that were created with the type of ssl or sslproxy. Indicates single sign-on from a front-end WebSEAL server to a back-end WebSEAL server.</td>
+</tr>
+<tr>
+<td class="mono desc20">scripting_support</td>
+<td class="mono desc20">String</td>
+<td class="desc">Supplies junction identification in a cookie to handle script-generated server-relative URLs.</td>
+</tr>
+<tr>
+<td class="mono desc20">forms_based_sso</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the configuration file that is used for forms based single sign-on.</td>
+</tr>
+<tr>
+<td class="mono desc20">client_ip_http</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether to insert the IP address of the incoming request into an HTTP header for transmission to the junctioned Web server. Value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono desc20">enable_basic_auth</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether to use BA header information to authenticate to back-end server. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono desc20">ba_username</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Reverse Proxy user name. Used to send BA header information to the back-end server.</td>
+</tr>
+<tr>
+<td class="mono desc20">version_two_cookies</td>
+<td class="mono desc20">String</td>
+<td class="desc">Either receiving this value or 'insert_ltpa_cookies'</td>
+</tr>
+<tr>
+<td class="mono desc20">insert_ltpa_cookies</td>
+<td class="mono desc20">String</td>
+<td class="desc">Either receiving this value or 'version_two_cookies'</td>
+</tr>
+<tr>
+<td class="mono desc20">gso_resource_group</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the GSO resource or resource group.</td>
+</tr>
+<tr>
+<td class="mono desc20">session_cookie_backend_portal</td>
+<td class="mono desc20">String</td>
+<td class="desc">Whether to send the session cookie to the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">key_label</td>
+<td class="mono desc20">String</td>
+<td class="desc">The key label for the client-side certificate that is used when the system authenticates to the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">authz_rules</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether to allow denied requests and failure reason information from authorization rules to be sent in the Boolean Rule header (AM_AZN_FAILURE) across the junction. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono desc20">virtual_junction_hostname</td>
+<td class="mono desc20">String</td>
+<td class="desc">Virtual host name that is used for the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">virtual_junction_aliases</td>
+<td class="mono desc20">String</td>
+<td class="desc">A comma separated list of hostname aliases for the virtual host junction.</td>
+</tr>
+<tr>
+<td class="mono desc20">fsso_config_file</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the configuration file that is used for forms based single sign-on.</td>
+</tr>
+<tr>
+<td class="mono desc20">junction_cookie_javascript_block</td>
+<td class="mono desc20">String</td>
+<td class="desc">Controls the junction cookie JavaScript block. The value should be one of: trailer, inhead, onfocus, xhtml10, httpheader. Use trailer to append the junction cookie JavaScript to HTML page returned from back-end server. Use inhead to insert the JavaScript block between   tags for HTML 4.01 compliance. Use onfocus to use the onfocus event handler in the JavaScript to ensure the correct junction cookie is used in a multiple-junction/multiple-browser-window scenario. Use xhtml10 to insert a JavaScript block that is HTML 4.01 and XHTML 1.0 compliant. Use httpheader to insert the junction cookie as a standard HTTP cookie in the HTTP response headers.</td>
+</tr>
+<tr>
+<td class="mono desc20">ltpa_keyfile</td>
+<td class="mono desc20">String</td>
+<td class="desc">Location of the key file that is used to encrypt the LTPA cookie data.</td>
+</tr>
+<tr>
+<td class="mono desc20">ltpa_keyfile_password</td>
+<td class="mono desc20">String</td>
+<td class="desc">An obfuscated version of the password for the LTPA key file (always '******').</td>
+</tr>
+<tr>
+<td class="mono desc20">server_sms</td>
+<td class="mono desc20">String</td>
+<td class="desc">Only applicable for virtual junctions. Specifies the replica set that sessions on the virtual junction are managed under. The replica set also provides the ability to group or separate log in sessions among multiple virtual hosts. If this option is not used to specify the replica set, the virtual host junction is automatically assigned to a replica set matching its virtual host name. For example, if the virtual host name is vhostA.example.com, the replica set is named vhostA.example.com. The replica set used for the virtual host junction must be present in the [replica-sets] stanza of the Reverse Proxy configuration file. This option cannot be used in a non-DSC environment.</td>
+</tr>
+<tr>
+<td class="mono desc20">server_vhost</td>
+<td class="mono desc20">String</td>
+<td class="desc">Only applicable for virtual junctions. Causes a second virtual junction to share the protected object space with the initial virtual junction. This option is appropriate for junction pairs only (2 junctions with complementary protocols). The option does not support the association of more than 2 junctions. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>JunctionServers Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">server_uuid</td>
+<td class="mono desc20">String</td>
+<td class="desc">The UUID used to identify the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">server_state</td>
+<td class="mono desc20">String</td>
+<td class="desc">Can this server be contacted by the Reverse Proxy?</td>
+</tr>
+<tr>
+<td class="mono desc20">operation_state</td>
+<td class="mono desc20">String</td>
+<td class="desc">Is this server being used to fulfill requests? Valid values are "Online" and "Offline". Administrators can set a particular server's operation state using pdadmin.</td>
+</tr>
+<tr>
+<td class="mono desc20">server_hostname</td>
+<td class="mono desc20">String</td>
+<td class="desc">The DNS host name or IP address of the target back-end server.</td>
+</tr>
+<tr>
+<td class="mono desc20">server_port</td>
+<td class="mono desc20">String</td>
+<td class="desc">TCP port of the back-end third-party server. Default is 80 for TCP junctions and 443 for SSL junctions.</td>
+</tr>
+<tr>
+<td class="mono desc20">http_port</td>
+<td class="mono desc20">String</td>
+<td class="desc">HTTP port of the back-end third-party server. Applicable when the junction type is tcp.</td>
+</tr>
+<tr>
+<td class="mono desc20">priority</td>
+<td class="mono desc20">String</td>
+<td class="desc">The priority of the server (1-9). Default is 9.</td>
+</tr>
+<tr>
+<td class="mono desc20">virtual_junction_hostname</td>
+<td class="mono desc20">String</td>
+<td class="desc">Virtual host name that is used for the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">server_dn</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the distinguished name of the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">server_cn</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the common name, or subject alternative name, of the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono desc20">local_ip</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the local IP address that the Reverse Proxy is using when it communicates with the target back-end server.</td>
+</tr>
+<tr>
+<td class="mono desc20">query_content_url</td>
+<td class="mono desc20">String</td>
+<td class="desc">URL to the query contents resource which will allow the Reverse Proxy to populate the object space.</td>
+</tr>
+<tr>
+<td class="mono desc20">query_contents</td>
+<td class="mono desc20">String</td>
+<td class="desc">Current state of the query contents operation. Possible values are "working", "not working", "not found" and "unknown".</td>
+</tr>
+<tr>
+<td class="mono desc20">case_insensitive_url</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether the Reverse Proxy server treats URLs as case sensitive. Valid values are "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono desc20">windows_style_url</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether Windows style URLs are supported. Valid values are "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono desc20">current_requests</td>
+<td class="mono desc20">String</td>
+<td class="desc">The number of worker threads currently actively using this server.</td>
+</tr>
+<tr>
+<td class="mono desc20">total_requests</td>
+<td class="mono desc20">String</td>
+<td class="desc">The total number of requests fulfilled by this server. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">Standard Junction
+200 ok
+
+{
+  "junction_point":"/test",
+  "description":"Test application point of contact",
+  "active_worker_threads":"0",
+  "authz_rules":"no",
+  "basic_auth_mode":"filter",
+  "boolean_rule_header":"no",
+  "client_ip_http":"do not insert",
+  "cookie_include_path":"no",
+  "delegation_support":"no",
+  "forms_based_sso":"disabled",
+  "fsso_config_file":"disabled",
+  "http_header_ident":"insert - iv_user iv_user_l iv_groups iv_creds",
+  "insert_session_cookies":"no",
+  "junction_hard_limit":"0 - using global value",
+  "junction_soft_limit":"0 - using global value"
+  "junction_type":"SSL",
+  "mutual_auth":"no",
+  "preserve_cookie":"no",
+  "remote_http_header":"insert - iv_user iv_user_l iv_groups iv_creds",
+  "request_encoding":"UTF-8, URI Encoded",
+  "scripting_support":"no",
+  "session_cookie_backend_portal":"no",
+  "stateful_junction":"no",
+  "tfim_sso":"no",
+  "transparent_path_junction":"no",
+  "servers":"server_uuid!e841e652-82c2-11e2-8670-000c29f1e7c2;server_state!running;operation_state!Online;server_hostname!w3.ibm.com;server_port!80;http_port!80;priority!9;virtual_junction_hostname!w3.ibm.com;server_dn!;server_cn!;local_ip!;query_content_url!/cgi-bin/query_contents;query_contents!unknown;case_insensitive_url!no;windows_style_url!yes;current_requests!0;total_requests!1;"
+}
+
+Virtual Junction
+200 ok
+
+{
+  "junction_point":"preprod.ibm.com",
+  "description":"Pre-production junction for test",
+  "active_worker_threads":"0",
+  "authz_rules":"no",
+  "basic_auth_mode":"filter",
+  "boolean_rule_header":"no",
+  "client_ip_http":"do not insert",
+  "delegation_support":"no",
+  "forms_based_sso":"disabled",
+  "fsso_config_file":"disabled",
+  "http_header_ident":"do not insert",
+  "insert_session_cookies":"no",
+  "junction_hard_limit":"0 - using global value",
+  "junction_soft_limit":"0 - using global value",
+  "junction_type":"TCP",
+  "mutual_auth":"no",
+  "remote_http_header":"do not insert",
+  "request_encoding":"UTF-8, URI Encoded",
+  "session_cookie_backend_portal":"no",
+  "stateful_junction":"no",
+  "tfim_sso":"no",
+  "virtual_junction_hostname":"preprod.ibm.com:443",
+  "virtual_junction_aliases":"preprod.ibm.com:80,alias.ibm.com:443",
+  "servers":"server_uuid!e841e652-82c2-11e2-8670-000c29f1e7c2;server_state!running;operation_state!Online;server_hostname!w3.ibm.com;server_port!80;http_port!80;priority!9;virtual_junction_hostname!w3.ibm.com;server_dn!;server_cn!;local_ip!;query_content_url!/cgi-bin/query_contents;query_contents!unknown;case_insensitive_url!no;windows_style_url!yes;current_requests!0;total_requests!1;"
+}</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

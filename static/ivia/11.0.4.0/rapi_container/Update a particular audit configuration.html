@@ -1,0 +1,384 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update a particular audit configuration</h1>
+<div id="info">
+<div class="content"><p><doc>   To update a particular audit configuration, issue an HTTP PUT command on the   					 audit resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/audit/{audit_id}</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">audit_id</td>
+<td>The unique identifier of the audit configuration.</td>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">useJSONFormat</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>A flag indicating whether or not the audit events should be logged as JSON or XML.</td>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The unique identifier of the audit type.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of audit. Valid values are Syslog.</td>
+</tr>
+<tr>
+<td class="mono">enabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>A flag indicating whether or not auditing is enabled.</td>
+</tr>
+<tr>
+<td class="mono">verbose</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>A flag indicating whether or not verbose auditing is enabled. This will add additional information to the audit events.</td>
+</tr>
+<tr>
+<td class="mono">config</td>
+<td class="mono">auditConfig[]</td>
+<td>No</td>
+<td>The list of audit configuration items.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">components</td>
+<td class="mono">componentsJsonResponse[]</td>
+<td>Yes</td>
+<td>The list of audit components. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>auditConfig</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">datatype</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The data type for this item. For example String, Integer or Boolean.</td>
+</tr>
+<tr>
+<td class="mono">sensitive</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A flag indicating whether or not this item contains sensitive data.</td>
+</tr>
+<tr>
+<td class="mono">validValues</td>
+<td class="mono">String[]</td>
+<td>No</td>
+<td>The list of valid values for this item.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The value for this item. If validValues has been specified this must match one of those values.</td>
+</tr>
+<tr>
+<td class="mono">key</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of this configuration item. Must match one of the keys included in the audit response. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>componentsJsonResponse</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">group</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the audit component group.</td>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The unique identifier of the audit component group.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of the audit component group. Valid values are runtime or management.</td>
+</tr>
+<tr>
+<td class="mono">enabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>A flag indicating whether or not auditing for this audit component group is enabled. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ Update a particular audit configuration:
+ 
+ PUT https://{appliance_hostname}/iam/access/v8/audit/1
+
+ PUT_DATA: {
+     "useJSONFormat": false,
+     "id":"1",
+     "type":"Syslog",
+     "config":[
+       {
+         "datatype":"Integer",
+         "sensitive":false, 
+         "validValues":[],
+         "value":"1000",
+         "key":"ISAM.Audit.syslogclient.MAX_QUEUE_SIZE"
+       },
+       {
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"-1",
+         "key":"ISAM.Audit.syslogclient.QUEUE_FULL_TIMEOUT"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"TRANSPORT_UDP",
+         "key":"ISAM.Audit.syslogclient.TRANSPORT"
+       },
+       {
+         "datatype":"Hostname",
+         "sensitive":false,
+         "validValues":[],
+         "value":"127.0.0.1",
+         "key":"ISAM.Audit.syslogclient.SERVER_HOST"
+       },
+       {
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"514",
+         "key":"ISAM.Audit.syslogclient.SERVER_PORT"
+       },
+       {
+         "datatype":"Boolean",
+         "sensitive":false,
+         "validValues":[],
+         "value":"false",
+         "key":"ISAM.Audit.syslogclient.CLIENT_CERT_AUTH_REQUIRED"
+       },
+       { 
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"1",
+         "key":"ISAM.Audit.syslogclient.NUM_SENDER_THREADS"
+       },
+       {
+         "datatype":"Integer",
+         "sensitive":false,
+         "validValues":[],
+         "value":"2",
+         "key":"ISAM.Audit.syslogclient.NUM_RETRY"
+       },
+       {
+         "datatype":"Boolean",
+         "sensitive":false,
+         "validValues":[],
+         "value":"false",
+         "key":"ISAM.Audit.syslogclient.FAILOVER_TO_DISK"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"",
+         "key":"ISAM.Audit.syslogclient.CLIENT_AUTH_KEY"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"",
+         "key":"ISAM.Audit.syslogclient.SSL_TRUST_STORE"
+       },
+       {
+         "datatype":"String",
+         "sensitive":false,
+         "validValues":[],
+         "value":"",
+         "key":"ISAM.Audit.syslogclient.TAG"
+       }
+     ],
+     "enabled":true,
+     "verbose":false,
+     "components": 
+       [
+         {
+           "enabled": true,
+           "group": "User Authentication",
+           "id": "1",
+           "type": "Runtime"
+          },
+          {
+           ...	
+         }
+       ]
+ }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>No content returned.  The request was successful.</p>
+<h3>Response Example</h3>
+<pre class="filled">204 NO CONTENT</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

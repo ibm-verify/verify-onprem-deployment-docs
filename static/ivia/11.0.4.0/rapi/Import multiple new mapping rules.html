@@ -1,0 +1,182 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Import multiple new mapping rules</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To Import multiple mapping rules, issue an HTTP POST command on the mapping rules zip resource URI. </doc></p>
+<p><doc>   Note: If one of the new mapping rules already exists, the contents will overwrite the existing mapping rule. </doc></p>
+<p><doc>   Note: For the change to take effect, it must be deployed as described in the Configuration changes commit process. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/mapping-rules/zip</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Content-type:multipart/form-data</td>
+<td>Media type sent. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json,text/html,application/*</td>
+<td>Required for requests. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">zipfile</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The zipped mapping rule file to import. This must include all mapping rules at the root level and a manifest.json file that describes each of the new entries. [{name: "name", category: "category", fileName: "fileName.js"</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+  POST https://{appliance_hostname}/iam/access/v8/mapping-rules/zip
+
+  POST_DATA: {
+      "zipfile": "the zipped mapping rules file" (as application/file)
+  }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK. The request was successfully submitted.  See response body for more information.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:text/html</td>
+<td>Response is an HTML document with TEXTAREA tag containing a JSON payload. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">headers</td>
+<td class="mono desc20">String</td>
+<td class="desc">An empty object, {}, indicates success. Otherwise, contains a JSON object representing the HTTP headers for the response.</td>
+</tr>
+<tr>
+<td class="mono desc20">body</td>
+<td class="mono desc20">JsonResponse</td>
+<td class="desc">An empty string, "", indicates success and no message is returned. Otherwise, contains a JSON response object with result specifying the message associated with the status code.</td>
+</tr>
+<tr>
+<td class="mono desc20">status</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">HTTP status code identifying the result of the operation. Status of '204' indicates success. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>JsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The message associated with the status code. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ Successful import:
+
+ 200 OK
+ &lt;html&gt;&lt;body&gt;&lt;textarea&gt;{"headers":{},"body":"","status":201}
+ &lt;/textarea&gt;&lt;/body&gt;&lt;/html&gt;
+
+
+
+ Imported file did not pass validation:
+
+ 200 OK
+ &lt;html&gt;&lt;body&gt;&lt;textarea&gt;{"headers":{"Content-Language":"en",
+ "Content-Type":"application/json"},"body":"{"result":"FBTRBA0146E
+ The JavaScript mapping rule that you submitted is not valid. The
+ JavaScript validator reported a syntax error at line 5 and column 6
+ with the message: Unexpected end of file."}","status":400}&lt;/textarea&gt;
+ &lt;/body&gt;&lt;/html&gt;
+
+ </pre>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

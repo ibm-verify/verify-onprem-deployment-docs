@@ -1,0 +1,335 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update the current database configuration</h1>
+<div id="info">
+<div class="content">
+<p><doc>   This web service will update the current database configuration information with the specified values.                    This will only update the values that are specified. Any existing values that are not specified will not be changed. </doc></p>
+<p><doc>   An initial configuration create must have been executed before this web service can be run. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/isam/cluster/v2</p>
+<div class="note note">
+<span class="notetitle"><b>Note</b></span>
+ See the topic 'Create a new database configuration' for examples and explanation of external database configuration.
+ </div>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">hvdb_db_type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of database that is being used. Valid values are db2, postgresql, mssql and oracle.</td>
+</tr>
+<tr>
+<td class="mono">hvdb_address</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The IP or hostname of the external database server.</td>
+</tr>
+<tr>
+<td class="mono">hvdb_port</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The port on which the external database server is listening.</td>
+</tr>
+<tr>
+<td class="mono">hvdb_user</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The administrator name for the external database.</td>
+</tr>
+<tr>
+<td class="mono">hvdb_password</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The administrator password for the external database.</td>
+</tr>
+<tr>
+<td class="mono">hvdb_db2_alt_address</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The IP or hostname of the fail-over server in DB2 HADR/ACR environments. (Can be specified for DB2 only).</td>
+</tr>
+<tr>
+<td class="mono">hvdb_db2_alt_port</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The IP or hostname of the fail-over server in DB2 HADR/ACR environments. (Can be specified for DB2 only).</td>
+</tr>
+<tr>
+<td class="mono">hvdb_db2_ssl_version</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The SSL protocol version to use when communicating with the DB2 server. If not specified, the system default will be used. (Can be specified for DB2 only).</td>
+</tr>
+<tr>
+<td class="mono">hvdb_mssql_instance_name</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The database instance name to connect to. When it isn't specified, a connection is made to the default instance. (Can be specified for MSSQL only)</td>
+</tr>
+<tr>
+<td class="mono">hvdb_mssql_trust_server_cert</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Set to "true" to specify that the driver doesn't validate the server TLS/SSL certificate. (Can be specified for MSSQL only)</td>
+</tr>
+<tr>
+<td class="mono">hvdb_mssql_failover_partner</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the failover server used in a database mirroring configuration. This property is used for an initial connection failure to the principal server. After you make the initial connection, this property is ignored. (Can be specified for MSSQL only)</td>
+</tr>
+<tr>
+<td class="mono">hvdb_db_name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the external database (Required for DB2, PostgreSQL, MSSQL and Oracle).</td>
+</tr>
+<tr>
+<td class="mono">hvdb_db_secure</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>A flag true/false indicating whether or not the external database is secure. (Required for DB2, PostgreSQL, MSSQL and Oracle).</td>
+</tr>
+<tr>
+<td class="mono">hvdb_db_truststore</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The SSL Key Store which contains the trusted certificate of the Oracle DB requiring secure connectivity. (Required for Oracle only when hvdb_db_secure is true)</td>
+</tr>
+<tr>
+<td class="mono">hvdb_driver_type</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The type of Oracle JDBC driver to use. (Required for Oracle only).</td>
+</tr>
+<tr>
+<td class="mono">hvdb_failover_servers</td>
+<td class="mono">FailoverServer[]</td>
+<td>Yes</td>
+<td>An ordered list of PostgreSQL failover servers for the Runtime database. (Can be specified for PostgreSQL only). <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>FailoverServer</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">address</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The IP addess or hostname of the failover server.</td>
+</tr>
+<tr>
+<td class="mono">port</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The port of the failover server.</td>
+</tr>
+<tr>
+<td class="mono">order</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The order of the failover server. This will be used to indicate the order in which the array of failover servers will be configured in the JDBC settings. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ PUT https://{appliance_hostname}/isam/cluster/v2
+ PUT_DATA: {
+     "hvdb_db_type":"oracle",
+     "hvdb_address":"192.168.93.110",
+     "hvdb_port":"1521",
+     "hvdb_user":"SYSTEM",
+     "hvdb_password":"passw0rd",
+     "hvdb_db_name":"ORCL",
+     "hvdb_db_secure":"true",
+     "hvdb_db_truststore": "oracle_keys",
+     "hvdb_driver_type":"thin",
+     }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ Content-Type:application/json
+ {
+     "warning":"The runtime database server cannot be contacted with the specified username and password."
+ }
+
+</pre>
+</div>
+<h3>Code: 204</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">
+ 204 No Content
+ Content-Type:application/json
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

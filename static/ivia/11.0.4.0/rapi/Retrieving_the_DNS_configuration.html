@@ -1,0 +1,110 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving the DNS configuration</h1>
+<div id="info">
+<div class="content"><p><doc>  Get DNS Configuration </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/net/dns</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table><tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr></table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>Request Successful</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">ContentType:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">auto</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">true if DNS should be auto configured via dhcp.</td>
+</tr>
+<tr>
+<td class="mono desc20">autoFromInterface</td>
+<td class="mono desc20">String</td>
+<td class="desc">uuid of interface whose dhcp will defined the dns settings.</td>
+</tr>
+<tr>
+<td class="mono desc20">primaryServer</td>
+<td class="mono desc20">String</td>
+<td class="desc">primary DNS Server address</td>
+</tr>
+<tr>
+<td class="mono desc20">secondaryServer</td>
+<td class="mono desc20">String</td>
+<td class="desc">secondary DNS Server address</td>
+</tr>
+<tr>
+<td class="mono desc20">tertiaryServer</td>
+<td class="mono desc20">String</td>
+<td class="desc">tertiary DNS Server address</td>
+</tr>
+<tr>
+<td class="mono desc20">searchDomains</td>
+<td class="mono desc20">String</td>
+<td class="desc">comma-separated list of DNS search domains </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+  200 OK
+  ContentType:application/json
+  {
+    "auto"              : false,
+"autoFromInterface" : null,
+"primaryServer"     : "1.1.1.1",
+"secondaryServer"   : "2.2.2.2",
+"tertiaryServer"    : "3.3.3.3",
+"searchDomains"     : "my.com,com"
+
+  }
+ </pre>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Register an API protection client</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To register an API protection client, issue an HTTP POST command on the                       clients resource URI. </doc></p>
+<p><doc>   Each client is associated with an API protection definition.                       Therefore, a definition must be created prior to creating the                       client. To create an API protection definition, issue an HTTP                    POST command on the definitions resource URI:                    https://{appliance_hostname}/iam/access/v8/definitions/ </doc></p>
+<p><doc>   Note: For the change to take effect, it must be deployed as                          described in the Configuration changes commit process. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/clients/</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A meaningful name to identify this API protection client.</td>
+</tr>
+<tr>
+<td class="mono">redirectUri</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The redirect URI to use for this client.  If omitted, the value is set to null.</td>
+</tr>
+<tr>
+<td class="mono">companyName</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Name of the company associated with this client.</td>
+</tr>
+<tr>
+<td class="mono">companyUrl</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>URL for the company associated with this client. If omitted, the value is set to null.</td>
+</tr>
+<tr>
+<td class="mono">contactPerson</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Name of the contact person for this client.  If omitted, the value is set to null.</td>
+</tr>
+<tr>
+<td class="mono">contactType</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Further describes the contact.  Specify one of the following values: "TECHNICAL", "SUPPORT", "ADMINISTRATIVE", "BILLING", or "OTHER".  If omitted, the value is set to null.</td>
+</tr>
+<tr>
+<td class="mono">email</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The email address of the contact person for this client.  If omitted, the value is set to null.</td>
+</tr>
+<tr>
+<td class="mono">phone</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The telephone number of the contact person for this client.  Input must be completely numeric with no parenthesis or dashes.  If omitted, value is set to null.</td>
+</tr>
+<tr>
+<td class="mono">otherInfo</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Other information about the client contact.  If omitted, the value is set to null.</td>
+</tr>
+<tr>
+<td class="mono">definition</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The ID of the related API protection definition which owns and defines this client. A client registration can only belong to one definition, but a definition can own many client registrations. The definition cannot be modified.</td>
+</tr>
+<tr>
+<td class="mono">clientId</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A unique OAUTH client identifier to identify this client to the authorization server. It is sent in the token endpoint request to perform client authentication. If omitted, a random and unique alphanumeric string is generated and used as the client identifier.</td>
+</tr>
+<tr>
+<td class="mono">clientSecret</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A string that identifies this client as confidential and serves as this client's secret.  The client secret mechanism is a means of authorizing a client. Applications requesting an access token must know the client secret in order to gain the token.  If omitted, the value is set to null and the client is considered a public client.</td>
+</tr>
+<tr>
+<td class="mono">requirePkce</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether or not this client must perform proof of key exchange when performing an authorization code flow. This follows RFC 7636. Defaults to false.</td>
+</tr>
+<tr>
+<td class="mono">encryptionDb</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The database containing the JWT encryption key. Not required for dir/AES key wrap / AES GCM key wrap.</td>
+</tr>
+<tr>
+<td class="mono">encryptionCert</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The certificate label of the JWT encryption key. Not required for dir/AES key wrap / AES GCM key wrap.</td>
+</tr>
+<tr>
+<td class="mono">jwksUri</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>URI which is the location that a clients published JWK set. Used in validating client assertions, request JWTs and for encrypting id_tokens.</td>
+</tr>
+<tr>
+<td class="mono">introspectWithSecret</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Does this client require a client secret when introspecting. When not provided defaults to true.</td>
+</tr>
+<tr>
+<td class="mono">extProperties</td>
+<td class="mono">ExtProperties</td>
+<td>Yes</td>
+<td>Dynamic Client information. This is free form JSON. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>ExtProperties</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">property</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Any number of any typed properties can be added to the extension properties of a client. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ POST https://{appliance_hostname}/iam/access/v8/clients/
+
+ POST_DATA: {
+ "name":"MyApp",
+ "redirectUri":"http://mySite.com",
+ "companyName":"My Big Company",
+ "companyUrl":"http://www.big.com",
+ "contactPerson":"Jane Doe",
+ "contactType":"SUPPORT",
+ "email":"JaneDoe@us.big.com",
+ "phone":"8885555555",
+ "otherInfo":"",
+ "definition":"1",
+ "clientId":"sCfZK2Y1CFTNne5UD03l",
+ "clientSecret":"4b2cWJHadrQqlOwmnKDz",
+ "requirePkce":false,
+ "encryptionDb":"rt_profile_keys",
+ "encryptionCert":"server",
+ "jwksUri":"https://www.big.com/sps/jwks",
+ "extProperties":{},
+ "introspectWithSecret": true"
+ }
+
+ Note:  To determine the API protection definition ID value used as
+ the definition value, issue an HTTP GET command on the definitions
+ resource URI: https://{appliance_hostname}/iam/access/v8/definitions/.
+
+
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 201</h3>
+<div class="content">
+<p>Created. A new resource was created. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Location: https://{appliance_hostname}/iam/access/v8/{object}/{id}</td>
+<td>URI to newly created object. </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">201 Created</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

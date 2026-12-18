@@ -1,0 +1,150 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Generating a silent configuration CDROM ISO</h1>
+<div id="info">
+<div class="content"><p><doc> To generate a silent configuration CDROM ISO, POST form data to the silent configuration endpoint indicating what data should be included. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/silent_config/generate/iso</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type</td>
+<td>application/x-www-form-urlencoded </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">network.hostname</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The hostname to be set on the appliance.</td>
+</tr>
+<tr>
+<td class="mono">network.1.1.ipv4.address</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The static IPv4 address to be set for 1.1. If this parameter is given, then network.1.1.ipv4.netmask must be given too. If this parameter is not set, then DHCP will be used.</td>
+</tr>
+<tr>
+<td class="mono">network.1.1.ipv4.netmask</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The netmask for 1.1's static IPv4 address. Given in dotted-decimal format. For example: "255.255.255.0"</td>
+</tr>
+<tr>
+<td class="mono">network.1.1.ipv4.gateway</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The gateway IP address for 1.1's static IPv4 address.</td>
+</tr>
+<tr>
+<td class="mono">network.1.1.ipv6.address</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The static IPv6 address to be set for 1.1. If this parameter is given, then network.1.1.ipv6.prefix must be given too. If this parameter is not set, then DHCP will be used.</td>
+</tr>
+<tr>
+<td class="mono">network.1.1.ipv6.prefix</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The prefix for 1.1's static IPv6 address. For example: "64"</td>
+</tr>
+<tr>
+<td class="mono">network.1.1.ipv6.gateway</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The gateway IP address for 1.1's static IPv6 address.</td>
+</tr>
+<tr>
+<td class="mono">include_policy</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Should the system configuration policy also be included? Valid values are "true" or "false". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled"> The parameters must be sent as form data.
+ 
+ POST /silent_config/create/iso HTTP/1.1
+ Content-Type: application/x-www-form-urlencoded
+ 
+ Example Form Data: Provide a hostname, static IPv4 address and include system policy.
+ 
+ network.hostname:        "isam23.security.ibm.com"
+ network.1.1.ipv4.address: "10.0.8.23"
+ network.1.1.ipv4.netmask: "255.255.0.0"
+ network.1.1.ipv4.gateway: "10.0.8.1"
+ include_policy:          "true"
+ 
+ Example Form Data: Provide a hostname and a static IPv6 address.
+
+ network.hostname:        "isam23.security.ibm.com"
+ network.1.1.ipv6.address: "2002:a3a7::8:23"
+ network.1.1.ipv6.prefix:  "64"
+ network.1.1.ipv6.gateway: "2002:a3a7::1"
+ 
+ To capture the returned image file, redirect the response to a new file. For example, when using curl:
+ 
+ curl https://10.0.8.23/silent_config/create/iso -u admin:password  
+      -H 'Content-Type: application/x-www-form-urlencoded' 
+      --data 'network.hostname=isam23.security.ibm.com&amp;network.1.1.ipv4.address=10.0.8.23&amp;network.1.1.ipv4.netmask=255.255.0.0&amp;network.1.1.ipv4.gateway=10.0.8.1&amp;include_policy=true' 
+      &gt; app-metadata.iso</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>Successfully generated a silent install image.</p>
+<h3>Response Example</h3>
+<pre class="filled"> Content-Type: application/octet-stream; charset=UTF-8
+ Content-Disposition: attachment;filename="app-metadata.iso"
+ 
+ The ISO image as an application/octet-stream</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>The request was incomplete or malformed.</p>
+<h3>Response Example</h3>
+<pre class="filled">If a required parameter is missing, the following JSON is returned:
+{"error": "A required parameter is missing: abc"}
+ 
+If a parameter supplied did not contain a valid value, the following JSON is returned:
+{"error": "Parameter is not valid: xyz"}</pre>
+</div>
+<h3>Code: 500</h3>
+<div class="content"><p>An internal error occurred.</p></div>
+</div>
+</body>
+</html>

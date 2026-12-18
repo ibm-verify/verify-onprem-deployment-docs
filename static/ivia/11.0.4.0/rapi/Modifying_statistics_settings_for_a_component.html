@@ -1,0 +1,264 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Modifying statistics settings for a component</h1>
+<div id="info">
+<div class="content"><p><doc>     To modify the statistics settings for a component with the RESTful web service, issue an HTTP PUT command on the Reverse Proxy statistics resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/wga/reverseproxy/{instance_id}/statistics/{component_id}</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">instance_id</td>
+<td>ID of the relevant instance.</td>
+</tr>
+<tr>
+<td class="mono">component_id</td>
+<td>The relative path of the statistics component.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">status</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The new status for this component. Can be either "on" or "off". If the value is set to "off", all other parameters are ignored.</td>
+</tr>
+<tr>
+<td class="mono">interval</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The time interval between reports of information in the format hours:minutes:seconds or minutes:seconds or just seconds. This parameter is not required if any of interval_hours, interval_mins or interval_secs are used. If this parameter is used, the value must be quoted and escaped. For example, "hours:mins:secs".</td>
+</tr>
+<tr>
+<td class="mono">interval_hours</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The time interval between reports of information in hours. This parameter can be used with interval_mins and interval_secs and its usage means that the interval parameter is not used.</td>
+</tr>
+<tr>
+<td class="mono">interval_mins</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The time interval between reports of information in minutes. This parameter can be used with interval_hours and interval_secs and its usage means that the interval parameter is not used.</td>
+</tr>
+<tr>
+<td class="mono">interval_secs</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The time interval between reports of information in seconds. This parameter can be used with interval_hours and interval_mins and its usage means that the interval parameter is not used.</td>
+</tr>
+<tr>
+<td class="mono">count</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The number of entries that is be sent to the log file.</td>
+</tr>
+<tr>
+<td class="mono">flush_interval</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The number of seconds between the flushing of cached records to the log file.</td>
+</tr>
+<tr>
+<td class="mono">rollover_size</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The maximum file size (in bytes) before the file is rolled-over.</td>
+</tr>
+<tr>
+<td class="mono">max_rollover_files</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The maximum number of rollover files to be kept on disk. This parameter is optional. If not specified, all rollover files will be kept.</td>
+</tr>
+<tr>
+<td class="mono">compress</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether the rollover files should be compressed. This parameter is optional. If not specified the rollover files will not be compressed. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ Modifying statistics settings specifying the interval parameter
+ PUT https://{appliance_hostname}/wga/reverseproxy/{instance_id}/statistics/{component_id}
+
+ PUT_DATA: {
+ "status": "on/off",
+ "interval":"interval",
+ "count":"number_of_entries",
+ "flush_interval":"flush_interval",
+ "rollover_size":"rollover_size",
+ "max_rollover_files":"max_rollover_files"
+ "compress":false
+ }
+ 
+ Modifying statistics settings specifying the interval hours, minutes, and seconds parameters
+ 
+ PUT https://{appliance_hostname}/wga/reverseproxy/{instance_id}
+  /statistics/{component_id}
+ 
+ PUT_DATA: {
+ "status": "on/off",
+ "interval_hours":"interval_hours",
+ "interval_mins":"interval_mins",
+ "interval_secs":"interval_secs",
+ "count":"number_of_entries",
+ "flush_interval":"flush_interval",
+ "rollover_size":"rollover_size",
+ "max_rollover_files":"max_rollover_files"
+ "compress":false
+ }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">
+ 200 ok
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Updating the FIPS Mode configuration</h1>
+<div id="info">
+<div class="content">
+<p><doc> To update the FIPS Mode configuration, issue a PUT request to the FIPS Mode endpoint. </doc></p>
+<p><doc> Note that FIPS configuration can only be set during the First Steps Setup process. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/fips_cfg</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">fipsEnabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Enable FIPS 140-2 Mode</td>
+</tr>
+<tr>
+<td class="mono">tlsv10Enabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Allow TLS v1.0 for LMI sessions</td>
+</tr>
+<tr>
+<td class="mono">tlsv11Enabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Allow TLS v1.1 for LMI sessions </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">PUT https://{appliance_hostname}/fips_cfg
+ 
+ {
+      "fipsEnabled":true,
+      "tlsv10Enabled":true,
+      "tlsv11Enabled":false
+ }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>Note that if FIPS is being enabled, reboot will be returned as true. If reboot is true, the security appliance must be rebooted to start in FIPS mode. You must perform this reboot before continuing with the First Steps setup process. See the topic "Rebooting and enabling the FIPS Mode configuration" to perform the apply and reboot operation.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">fipsEnabled</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Enable FIPS 140-2 Mode</td>
+</tr>
+<tr>
+<td class="mono desc20">tlsv10Enabled</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Allow TLS v1.0 for LMI sessions</td>
+</tr>
+<tr>
+<td class="mono desc20">tlsv11Enabled</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Allow TLS v1.1 for LMI sessions</td>
+</tr>
+<tr>
+<td class="mono desc20">reboot</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">If this value is true, the security appliance must perform an apply and reboot operation to start in FIPS Mode. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">{
+      "fipsEnabled":true,
+      "tlsv10Enabled":true,
+      "tlsv11Enabled":false,
+      "reboot":true
+ }</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>The First Steps setup has already been completed. FIPS mode can only be configured during the First Steps setup process.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>FIPS mode has already been enabled and the request was attempting to disable FIPS mode. FIPS cannot be disabled once enabled.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>An internal error occurred when retrieving the FIPS configuration.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>
