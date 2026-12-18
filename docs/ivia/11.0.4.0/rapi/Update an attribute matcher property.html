@@ -1,0 +1,327 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update an attribute matcher property</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To update the property values of an existing attribute matcher, issue an HTTP PUT   					 command on the attribute-matchers resource URI. </doc></p>
+<p><doc>	 The PUT_DATA must include the attribute matcher fields         			 for predefined, supportedDatatype, and uri, but these cannot        			 be updated.  The values associated with these attributes will be ignored.                    Only the values for any of the properties can be updated.   </doc></p>
+<p><doc>   The values for the properties are processed together as one                    unit. All the properties must be included in the properties                     array to add or update any of them.  It is recommended to                     first issue an HTTP GET command on the attribute matcher to                    get the current property values:                     GET https://{appliance_hostname}/iam/access/v8/attribute-matchers/{attribute_matcher_id}.                    Copy the response payload and use it as the request payload                    for the update command, altering and adding additional                    values where needed, to ensure no previously configured                    value is deleted or unintentionally altered. </doc></p>
+<p><doc>   Properties for the Exact Attribute Matcher and the JavaScript PIP Matcher should                    not be modified. </doc></p>
+<p><doc>   Note: For the change to take effect, it must be deployed as                           described in the Configuration changes commit process. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/attribute-matchers/{attribute_matcher_id}</p>
+<div class="note note">
+<span class="notetitle"><b>Note</b></span>
+ To determine the attribute_matcher_id value of the attribute matcher to be updated, issue an HTTP GET command on the
+ attribute-matchers resource URI:  https://{appliance_hostname}/iam/access/v8/attribute-matchers/.
+ </div>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">attribute_matcher_id</td>
+<td>The system-assigned attribute matcher ID value.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">properties</td>
+<td class="mono">attributeMatcherUpdateProperty[]</td>
+<td>No</td>
+<td>Array of property values associated with this attribute matcher.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">predefined</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>True to indicate the attribute matcher is predefined and ships with the product.  Cannot be updated.</td>
+</tr>
+<tr>
+<td class="mono">supportedDatatype</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>"String" to accept string input for the properties.  Cannot be updated.</td>
+</tr>
+<tr>
+<td class="mono">uri</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The identifier of the attribute matcher that is used in generated XACML. Cannot be updated. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>attributeMatcherUpdateProperty</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The unique name for the attribute matcher property.</td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The value for this property used by the attribute matcher. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ Increase the threshold value of the access time matcher to 0.5.
+ Note:  Make sure all properties for the matcher are included,
+        updating values where needed.
+ 
+ PUT https://{appliance_hostname}/iam/access/v8/attribute-matchers/2
+ 
+ PUT_DATA: {
+ "properties":[{"name":"login.time.probability.threshold",
+                "value":"0.5"}],
+ "predefined":true,
+ "supportedDatatype":"String",
+ "uri":"urn:ibm:security:matcher:login_time_matcher"
+ }
+ 
+ Configuration properties for the Location Matcher can be changed.  The maximum
+ distance property can be increased.  The comparison method can be set to
+ one of 'closest', 'midpoint' or 'farthest'.
+ 
+ PUT https://{appliance_hostname}/iam/access/v8/attribute-matchers/0
+ 
+ PUT_DATA:
+ {
+    "supportedDatatype": "String",
+    "properties": [
+      {
+          "value": "50",
+          "name": "location.allowable.distance"
+      },
+      {
+          "value": "midpoint",
+          "name": "location.comparison"
+      }
+    ],
+    "predefined": true,
+    "uri": "urn:ibm:security:matcher:location_matcher",
+ }
+ 
+ 
+ Configuration properties for the Internet Protocol address matcher can be changed.  The
+ 'ip.blacklist.netmask' and 'ip.blacklist' values are a comma separated list of values.  The
+ order of each comma separated item matches the corresponding comma separated item in the
+ to attribute list.
+ 
+ The 'ip.whitelist.netmask' and 'ip.whitelist' values are a comma separated list of values.  The
+ order of each comma separated item matches the corresponding comma separated item in the
+ to attribute list.
+ 
+
+ PUT https://{appliance_hostname}/iam/access/v8/attribute-matchers/3
+ 
+ PUT_DATA:
+ {
+  "supportedDatatype": "String",
+  "properties": [
+      {
+          "value": "255.255.255.0",
+          "name": "ip.blacklist.netmask"
+      },
+      {
+          "value": "1.2.3.4",
+          "name": "ip.blacklist"
+      },
+      {
+          "value": "255.255.255.0,64",
+          "name": "ip.whitelist.netmask"
+      },
+      {
+          "value": "X.X.X.X,X:X:X:X:X:X:X:X",
+          "name": "ip.whitelist"
+      },
+      {
+          "value": "false",
+          "name": "ip.matcher.reputation.enabled"
+      },
+      {
+          "value": "50",
+          "name": "ip.reputation.threshold"
+      }
+ ],
+ "predefined": true,
+ "uri": "urn:ibm:security:matcher:ipaddr_matcher",
+ }
+ 
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>No content returned.  The request was successful.</p>
+<h3>Response Example</h3>
+<pre class="filled">204 NO CONTENT</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

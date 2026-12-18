@@ -1,0 +1,72 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Applying a snapshot</h1>
+<div id="info">
+<div class="content"><p><doc>     To apply a snapshot, issue a HTTP POST command on the Snapshots URI including the snapshot ID.                       The snapshot ID can be retrieved by using the "Retrieving information about all valid snapshots" API. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/snapshots/apply/{snapshot_id}</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">snapshot_id</td>
+<td>ID of the relevant snapshot. This is an MD5 hash of the snapshot's file name.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:multipart/form-data</td>
+<td>Required for this API. </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled"> POST https://{appliance_hostname}/snapshots/apply/7572b9b2458d5bf1fcfe86a5a4773b0f
+ Content-Type: multipart/form-data
+
+ For example, to apply a snapshot using curl:
+
+ curl https://10.0.6.23/core/snapshots/apply/7572b9b2458d5bf1fcfe86a5a4773b0f
+     -u admin:admin 
+     -X POST
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>Apply operation was started successfully. The LMI will be restarted automatically if required.</p>
+<h3>Response Example</h3>
+<pre class="filled">
+ 204 OK
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>This error is returned when the snapshot ID is incorrect or invalid.</p>
+<h3>Response Example</h3>
+<pre class="filled">
+ 400 Bad Request
+ {"error":"apply_snapshot_failed_removed"}
+ </pre>
+</div>
+</div>
+</body>
+</html>

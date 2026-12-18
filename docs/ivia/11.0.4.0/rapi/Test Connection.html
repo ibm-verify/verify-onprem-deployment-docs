@@ -1,0 +1,255 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Test Connection</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To test the connection, issue an HTTP POST command on the connection resource URI.   </doc></p>
+<p><doc>   The content of the json is validated and syntax errors are reported.   						Then a test connection is performed for the given details. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/testconnection</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">connectionType</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The connection type, either ldap or db.</td>
+</tr>
+<tr>
+<td class="mono">hostName</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The host name or IP address of the server.</td>
+</tr>
+<tr>
+<td class="mono">port</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The port on which the connection should be made to the server.</td>
+</tr>
+<tr>
+<td class="mono">userName</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The user name to use when authenticating with the server.</td>
+</tr>
+<tr>
+<td class="mono">password</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The user password to use when authenticating with the server.</td>
+</tr>
+<tr>
+<td class="mono">isSSL</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Should SSL be used when communicating with the server (true/false)?</td>
+</tr>
+<tr>
+<td class="mono">keystoreName</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the keystore (including the .kdb extension) to be used when communicating with the server.  This field is mandatory when the isSSL field is set to true.</td>
+</tr>
+<tr>
+<td class="mono">authKeyLabel</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the key within the key store to be used during mutual authentication with the server. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ POST https://{appliance_hostname}/iam/access/v8/testconnection
+ 
+ POST_DATA: {
+ 	"connectionType":"ldap",
+ 	"hostName":"localhost",
+ 	"port":389,
+ 	"userName":"testuser",
+ 	"password":"password",
+ 	"isSSL":false
+ }
+ 
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Range:items n-nn/nnn</td>
+<td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">status</td>
+<td class="mono desc20">String</td>
+<td class="desc">A string representation of the response status.</td>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">A message associated with the response status. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ {
+ 	"status":"successful",
+ 	"message":"Test connection successful"
+ }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

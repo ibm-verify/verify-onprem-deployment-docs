@@ -1,0 +1,283 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">List Runtime Template Files Directory Contents</h1>
+<div id="info">
+<div class="content"><p><doc>     To retrieve the certificate database names with the RESTful web service, issue a HTTP GET command on the Runtime Template Files resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/mga/template_files/{path}/?recursive={recursive}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">path</td>
+<td>Path within the template files root.</td>
+</tr>
+<tr>
+<td class="mono">recursive</td>
+<td>Should a recursive directory listing be returned? (true or false)</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+ GET https://{appliance_hostname}/mga/template_files?recursive=true
+ GET https://{appliance_hostname}/mga/template_files/C
+ GET https://{appliance_hostname}/mga/template_files/C?recursive=false
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The file or directory name.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies whether this element is a file or directory. Valid values are "file" or "dir".</td>
+</tr>
+<tr>
+<td class="mono desc20">version</td>
+<td class="mono desc20">String</td>
+<td class="desc">The current version of file. This information is the last modified time of the file. A numerical number that indicates the number of seconds since the Epoch (00:00:00 UTC, January 1, 1970).</td>
+</tr>
+<tr>
+<td class="mono desc20">children</td>
+<td class="mono desc20">Template File JSON[]</td>
+<td class="desc">If the type is "Directory", this entry contains the contant of the directory as an array. This field is only populated when the recursive option is specified in the request. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h3>Response Example</h3>
+<pre class="filled">
+ 
+ The directory structure represented in these example is:
+ ./index.html
+ ./C
+ ./C/test
+ ./C/test/test.html
+ ./C/test/test.css
+ 
+ GET https://{appliance_hostname}/mga/template_files?recursive=true
+ 
+ 200 ok
+
+ [
+  {
+   "id": 0,
+   "name": "C",
+   "type": "Directory",
+   "version": "1431673060"
+   "children": [
+    {
+     "id": 1,
+     "name": "test",
+     "type": "Directory",
+     "version": "1431655453"
+     "children": [
+      {
+       "id": 2,
+       "name": "test.html",
+       "type": "File",
+       "version": "1431490886"
+      },
+      {
+       "id": 3,
+       "name": "test.css",
+       "type": "File",
+       "version": "1431490886"
+      }
+     ],
+    },
+   ]
+  },
+  {
+   "id": 4,
+   "name": "index.html",
+   "type": "File",
+   "version": "1431490886"
+  }
+  ...
+ ]
+ 
+ GET https://{appliance_hostname}/mga/template_files/C?recursive=true
+
+ [
+  {
+   "id": 0,
+   "name": "test",
+   "type": "Directory",
+   "version": "1431655453"
+   "children": [
+    {
+     "id": 1,
+     "name": "test.html",
+     "type": "File",
+     "version": "1431490886"
+    },
+    {
+     "id": 2,
+     "name": "test.css",
+     "type": "File",
+     "version": "1431490886"
+    }
+   ],
+  }
+ ]
+ 
+ GET https://{appliance_hostname}/mga/template_files/C
+
+ [
+  {
+   "id": 0,
+   "name": "test",
+   "type": "Directory",
+   "version": "1431655453"
+  }
+ ]
+ 
+</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

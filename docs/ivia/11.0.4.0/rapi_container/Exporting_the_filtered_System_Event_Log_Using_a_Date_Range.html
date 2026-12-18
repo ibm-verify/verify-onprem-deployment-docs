@@ -1,0 +1,238 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Exporting the filtered System Event Log Using a Date Range</h1>
+<div id="info">
+<div class="content"><p><doc>  To export the event log with the RESTful web service, issue an HTTP GET command on the system events log resource URI with a {time_filter} added to the path.                   Note that "time" is a special path which does not represent a literal field in the event records. When the "time" path is used, the filter is interpreted as a numerical range to be applied on the "occurred" field. To perform string-style matching on the "occurred" field, use the "Exporting the filtered System Event Log" API. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/events/system/time/{time_filter}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">time_filter</td>
+<td>The time filter to apply to the event records. See the examples field for an explanation of the format.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">Note that the time filter uses Unix time in milliseconds and that the occurred
+field in events returned uses Unix time in seconds.
+
+Retrieving all events within a specified time range:
+  time_filter: &lt;start_time&gt;-&lt;end_time&gt;
+  In this example all events which occurred between 1523364226 and 1523400000 
+  are returned.
+  GET https://{appliance_hostname}/events/system/time/1523364226000-1523400000000
+
+Retrieving all events after a specified time:
+  time_filter: &lt;start_time&gt;-
+  In this example all events which occurred after 1523364226 are returned.
+  GET https://{appliance_hostname}/events/system/time/1523364226000-
+
+Retrieving all events before a specified time:
+  time_filter: -&lt;end_time&gt;
+  In this example all events which occurred before 1523364226 are returned.
+  GET https://{appliance_hostname}/events/system/time/-1523364226000
+
+Retrieving all events that occurred at a specified time:
+  time_filter: &lt;time&gt;
+  In this example all events which occurred at 1523364226 are returned.
+  GET https://{appliance_hostname}/events/system/time/1523364226000
+
+  Note: This is equivalent to the following request in the regular System 
+        Events API:
+  GET https://{appliance_hostname}/events/system/occurred/1523364226</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">occurred</td>
+<td class="mono desc20">String</td>
+<td class="desc">The time of the Event, a numerical number that indicates Unix time in seconds.</td>
+</tr>
+<tr>
+<td class="mono desc20">eventId</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Event ID</td>
+</tr>
+<tr>
+<td class="mono desc20">priority</td>
+<td class="mono desc20">String</td>
+<td class="desc">The priority of the event</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">The description for the event</td>
+</tr>
+<tr>
+<td class="mono desc20">tzOffset</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The Timezone offset in milliseconds </td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h3>Response Example</h3>
+<pre class="filled">200 ok
+
+ [
+   {
+     id: 200,
+     "occurred": "1523400000",
+     "eventid": "WGAWA0643E",
+     "priority" "high",
+     "description": "High CPU utilization: 100%",
+     "tzOffset": 36000000
+   },
+   {
+     id: 199,
+     "occurred": "1523364226",
+     "eventid": "WGAWA0643E",
+     "priority" "high",
+     "description": "High CPU utilization: 100%",
+     "tzOffset": 36000000
+   }
+ ]
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieve the current distributed session cache policy</h1>
+<div id="info">
+<div class="content"><p><doc>     The system provides a distributed session cache which                      allows sessions to be shared amongst multiple                      servers.  To retrieve the current distributed                      session cache policy issue a HTTP GET request                      against the distributed session cache URI.  Please                      note that this Web service is only available when                      Verify Identity Access is run under Docker. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/isam/dsc/config</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">GET https://{appliance_hostname}/dsc/config</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">trace_level</td>
+<td class="mono desc20">String</td>
+<td class="desc">The configured trace level for the session cache. A value of 0 disables tracing. </td>
+</tr>
+<tr>
+<td class="mono desc20">worker_threads</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The number of worker threads allocated to processing requests.</td>
+</tr>
+<tr>
+<td class="mono desc20">max_session_lifetime</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The maximum lifetime (in seconds) of any session stored by the DSC.</td>
+</tr>
+<tr>
+<td class="mono desc20">max_session_list</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The maximum number of sessions to return when a "listSessions" request is made to the DSC. Note this may have an impact on performance.</td>
+</tr>
+<tr>
+<td class="mono desc20">client_grace</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The length of time (in seconds) that a client (aka WebSEAL) has to reconnect before sessions owned by that client are discarded.</td>
+</tr>
+<tr>
+<td class="mono desc20">connection_idle_timeout</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The maximum length of time that a connection from a client can remain idle before it is closed by the server.  A value of 0 indicates that connections will not be reused. The default value is 0.</td>
+</tr>
+<tr>
+<td class="mono desc20">service_port</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The port number on which the DSC will listen for requests.</td>
+</tr>
+<tr>
+<td class="mono desc20">replication_port</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The port number on which the DSC will listen for replication requests.</td>
+</tr>
+<tr>
+<td class="mono desc20">ssl_ciphers</td>
+<td class="mono desc20">String</td>
+<td class="desc">The comma separated list of permitted SSL algorithms for TLS connections to the DSC. Valid values include "RSA_WITH_SHA224", "RSA_WITH_SHA256", "RSA_WITH_SHA384", "RSA_WITH_SHA512", "ECDSA_WITH_SHA224", "ECDSA_WITH_SHA256", "ECDSA_WITH_SHA384", and "ECDSA_WITH_SHA512".</td>
+</tr>
+<tr>
+<td class="mono desc20">tls12_cipher_specs</td>
+<td class="mono desc20">String</td>
+<td class="desc">Comma separated list of TLS1.3 cipher specs permitted for encrypting TLS connections to the DSC. Valid values include "TLS_RSA_WITH_NULL_NULL", "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256", "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA", "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA", "TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8", "TLS_RSA_WITH_NULL_SHA256", "TLS_RSA_WITH_NULL_SHA", "TLS_ECDHE_RSA_WITH_NULL_SHA", "TLS_ECDHE_ECDSA_WITH_NULL_SHA", "TLS_RSA_WITH_AES_128_CCM", "TLS_RSA_WITH_AES_256_CCM", "TLS_DHE_RSA_WITH_AES_128_CCM", "TLS_DHE_RSA_WITH_AES_256_CCM", "TLS_RSA_WITH_AES_128_CCM_8", "TLS_RSA_WITH_AES_256_CCM_8", "TLS_DHE_RSA_WITH_AES_128_CCM_8", "TLS_DHE_RSA_WITH_AES_256_CCM_8", "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256", "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256", "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256", "TLS_RSA_WITH_AES_128_GCM_SHA256", "TLS_RSA_WITH_AES_256_GCM_SHA384", "TLS_RSA_WITH_AES_128_CBC_SHA256", "TLS_RSA_WITH_AES_256_CBC_SHA256", "TLS_RSA_WITH_AES_128_CBC_SHA", "TLS_RSA_WITH_AES_256_CBC_SHA", "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA", "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA", "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256", "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384", "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256", "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384", "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256" and "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384".</td>
+</tr>
+<tr>
+<td class="mono desc20">tls13_cipher_specs</td>
+<td class="mono desc20">String</td>
+<td class="desc">Comma separated list of TLS1.2 cipher specs permitted for encrypting TLS connections to the DSC. Valid values include "TLS_AES_128_GCM_SHA256", "TLS_AES_256_GCM_SHA384", "TLS_CHACHA20_POLY1305_SHA256", "TLS_AES_128_CCM_SHA256" and "TLS_AES_128_CCM_8_SHA256".</td>
+</tr>
+<tr>
+<td class="mono desc20">ssl_key_agreement</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of algorithms and parameters that are used for TLS key agreement. Valid values include "hybrid-pqc-supported", "nonhybrid-pqc-supported", "provider-default", "custom".</td>
+</tr>
+<tr>
+<td class="mono desc20">ssl_supported_groups</td>
+<td class="mono desc20">String</td>
+<td class="desc">Comma separated list of supported elliptic curve groups for key exchange in SSL/TLS connections to the DSC. This parameter is required if ssl_key_agreement is set to "custom". Valid values include "ECDHE_X25519MLKEM768", "ECDHE_X25519", "ECDHE_SecP256r1MLKEM768", "ECDHE_SECP256R1", "ECDHE_SecP384r1MLKEM1024", "ECDHE_SECP384R1", "ECDHE_SECP521R1", "ECDHE_X448", "MLKEM768", "MLKEM1024".</td>
+</tr>
+<tr>
+<td class="mono desc20">allow_rsa_key_exchange</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">A flag true/false indicating whether RSA key exchange is allowed for SSL/TLS connections to the DSC.</td>
+</tr>
+<tr>
+<td class="mono desc20">fips_certified_provider</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">A flag true/false indicating whether the DSC should use a FIPS 140 certified cryptography provider for TLS connections. If not specified, the default value is false.</td>
+</tr>
+<tr>
+<td class="mono desc20">servers</td>
+<td class="mono desc20">dscServersJson[]</td>
+<td class="desc">The external connection data for each instance of the DSC.  This corresponds to the IP address and ports to which clients will connect.  Up to 4 servers may be defined (primary, secondary, tertiary and quaternary).  The role of the server will be determined by the order of elements within the servers array. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>dscServersJson Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">ip</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name/IP address over which clients can connect to the DSC.</td>
+</tr>
+<tr>
+<td class="mono desc20">service_port</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The port which can be used by clients to connect to the DSC for session requests.  This can be different to the 'service_port' on which the DSC listens due to the port mapping capability of Docker.</td>
+</tr>
+<tr>
+<td class="mono desc20">replication_port</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The port which can be used by the DSC to replicate data to a replication DSC.  This can be different to the 'replication_port' on which the DSC listens due to the port mapping capability of Docker. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ Content-Type:application/json
+ {
+   "worker_threads": 64,
+   "max_session_lifetime": 3600,
+   "client_grace": 600,
+   "connection_idle_timeout": 10,
+   "service_port": 443,
+   "replication_port": 444,
+   "servers": [
+     {
+       "ip": "10.0.0.1",
+       "service_port": 6443,
+       "replication_port": 6444
+     },
+     {
+       "ip": "10.0.0.1",
+       "service_port": 7443,
+       "replication_port": 7444
+     },
+   ]
+ }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

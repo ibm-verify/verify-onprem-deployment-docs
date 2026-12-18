@@ -1,0 +1,155 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Get information about the latest available update</h1>
+<div id="info">
+<div class="content"><p><doc> To see information about the latest available update, issue a GET result on this endpoint.                  This API will return data provided by the Update notification service. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/updates/available/latest</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service *</td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">GET https://{appliance_hostname}/updates/available/latest</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">product_name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The long product name. For example, "IBM Verify Identity Access"</td>
+</tr>
+<tr>
+<td class="mono desc20">product_shortname</td>
+<td class="mono desc20">String</td>
+<td class="desc">The short product name. For example, "ivia"</td>
+</tr>
+<tr>
+<td class="mono desc20">product_version</td>
+<td class="mono desc20">String</td>
+<td class="desc">The product version string, in the format N.N.N.N.</td>
+</tr>
+<tr>
+<td class="mono desc20">product_release_date</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The product version release date. This is a Unix timestamp.</td>
+</tr>
+<tr>
+<td class="mono desc20">overview</td>
+<td class="mono desc20">String</td>
+<td class="desc">An English language description of the new product version.</td>
+</tr>
+<tr>
+<td class="mono desc20">url</td>
+<td class="mono desc20">String</td>
+<td class="desc">A URL where the new product version can be downloaded. Note that this URL is intended for a browser, it is not a direct link to the new package file.</td>
+</tr>
+<tr>
+<td class="mono desc20">links</td>
+<td class="mono desc20">updateNotificationServiceLinkJson[]</td>
+<td class="desc">Additional links for this version of the product. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>updateNotificationServiceLinkJson Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">url</td>
+<td class="mono desc20">String</td>
+<td class="desc">A URL to a resource related to the product version.</td>
+</tr>
+<tr>
+<td class="mono desc20">label</td>
+<td class="mono desc20">String</td>
+<td class="desc">A description of the resource. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><div class="note note">
+<span class="notetitle"><b>Note:</b></span>Note that the latest version may also be the currently installed version.</div>
+<h3>Response Example</h3>
+<pre class="filled">200 OK
+ 
+{
+  "product_name":         "IBM Verify Identity Access",
+  "product_shortname":    "ivia",
+  "product_version":      "11.0.0.0",
+  "product_release_date": 253402261199,
+  "overview": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec at
+               viverra felis. Nam lobortis scelerisque pharetra. Phasellus a libero 
+               dui. Pellentesque orci odio, pellentesque sit amet metus ut, auctor 
+               pretium sapien.",
+  "links": [
+    {
+      "label": "What's New",
+      "url":   "https://www.ibm.com/docs/en/sva/latest?topic=overview-whats-new-in-this-release"
+    },
+    {
+      "label": "Critical Changes",
+      "url":   "https://www.ibm.com/docs/en/sva/latest?topic=critical-changes-in-this-release"
+    }
+  ],
+  "url": "https://www.ibm.com/support/pages/fixes-version-ibm-security-access-manageribm-security-verify-access",
+  "is_currently_installed": false
+}
+
+If the firmware update notification service is disabled, a message is returned instead:
+ 
+200 OK
+ 
+{
+  "message": "The firmware update notification service is disabled.  To use 
+             this API, update the "wga_notifications.updates.enabled" 
+             tuning parameter."
+}</pre>
+</div>
+</div>
+</body>
+</html>

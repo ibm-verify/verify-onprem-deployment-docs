@@ -1,0 +1,412 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Creating an authorization role</h1>
+<div id="info">
+<div class="content"><p><doc> To create an authorization role, issue an HTTP POST command on the authorization roles resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/authorization/roles/v1</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the authorization role.</td>
+</tr>
+<tr>
+<td class="mono">users</td>
+<td class="mono">Authorization Mapping[]</td>
+<td>No</td>
+<td>The users who are included this role.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">groups</td>
+<td class="mono">Authorization Mapping[]</td>
+<td>No</td>
+<td>The groups whose members are included in this role.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">features</td>
+<td class="mono">Authorization Permission[]</td>
+<td>No</td>
+<td>An array of features and the associated permission.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">scopes</td>
+<td class="mono">Authorization Scope[]</td>
+<td>No</td>
+<td>An array of scopes that this role will have access to. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Authorization Mapping</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the user or group. For local users, this is the user name. For LDAP users, this is the distinguished name.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of the user or group. Valid values are "local" and "ldap". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Authorization Permission</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">feature</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the feature the access permission is set on. See the topic 'Retrieving the list of features ' to retrieve a list of valid features.</td>
+</tr>
+<tr>
+<td class="mono">access</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of access permitted for this feature. Valid values are 'r' for read, and 'w' for read-write. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Authorization Scope</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the scope to add access for this role.</td>
+</tr>
+<tr>
+<td class="mono">client</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The administration UI OIDC client name. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">POST https://{appliance_hostname}/authorization/roles/v1
+ POST_DATA: {
+   "users": [
+     {
+       "name": "webseal-user",
+       "type": "local"
+     }
+    ],
+    "groups": [
+     {
+       "name": "webseal-group",
+       "type": "local"
+     }
+    ],
+    "features": [
+      {
+        "name":   "reverse_proxy",
+        "access": "w"
+      }
+    ],
+    "scopes": [
+      {
+        "name":"test",
+        "client":"testclient"
+      }
+    ],
+   "name": "WebSEAL Administrator"
+ }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the authorization role.</td>
+</tr>
+<tr>
+<td class="mono desc20">users</td>
+<td class="mono desc20">Authorization Mapping[]</td>
+<td class="desc">The users who are included this role.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">groups</td>
+<td class="mono desc20">Authorization Mapping[]</td>
+<td class="desc">The groups whose members are included in this role.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">features</td>
+<td class="mono desc20">Authorization Permission[]</td>
+<td class="desc">An array of features and the associated permission.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">scopes</td>
+<td class="mono desc20">Authorization Scope[]</td>
+<td class="desc">An array of scopes that this role will have access to. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h4>Authorization Mapping Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the user or group. For local users, this is the user name. For LDAP users, this is the distinguished name.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of the user or group. Valid values are "local" and "ldap". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Authorization Permission Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">feature</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the feature the access permission is set on. See the topic 'Retrieving the list of features ' to retrieve a list of valid features.</td>
+</tr>
+<tr>
+<td class="mono desc20">access</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of access permitted for this feature. Valid values are 'r' for read, and 'w' for read-write. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Authorization Scope Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the scope to add access for this role.</td>
+</tr>
+<tr>
+<td class="mono desc20">client</td>
+<td class="mono desc20">String</td>
+<td class="desc">The administration UI OIDC client name. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">200 ok
+ 
+ {
+   "users": [
+     {
+       "name": "webseal-user",
+       "type": "local"
+     }
+    ],
+    "groups": [
+     {
+       "name": "webseal-group",
+       "type": "local"
+     }
+    ],
+    "features": [
+      {
+        "name":   "reverse_proxy",
+        "access": "w"
+      }
+    ],
+    "scopes": [
+      {
+        "name":"test",
+        "client":"testclient"
+      }
+    ],
+   "name": "WebSEAL Administrator"
+ }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

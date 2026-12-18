@@ -1,0 +1,236 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieve a specific authentication policy</h1>
+<div id="info">
+<div class="content"><p><doc>  To retrieve information on a specific authentication policy, issue an HTTP GET command on the authentication policies resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/authentication/policies/{policy_id}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">policy_id</td>
+<td>The system-assigned policy ID value.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+  Retrieve the policy with Id 12
+
+  GET https://{appliance_hostname}/iam/access/v8/authentication/policies/12
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">Internally assigned ID value of the authentication policy.</td>
+</tr>
+<tr>
+<td class="mono desc20">dialect</td>
+<td class="mono desc20">String</td>
+<td class="desc">Authentication policy specification used to format the authentication policy. The only valid value is "urn:ibm:security:authentication:policy:1.0:schema".</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">Description of the authentication policy.</td>
+</tr>
+<tr>
+<td class="mono desc20">userlastmodified</td>
+<td class="mono desc20">String</td>
+<td class="desc">User ID of the user who last made modifications to this authentication policy.</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">A unique name for the authentication policy.</td>
+</tr>
+<tr>
+<td class="mono desc20">lastmodified</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the date and time stamp that the authentication policy was last modified. The string is formatted as a JSON date which has the same format as the ISO-8601 standard: YYYY-MM-DDTHH:mm:ss.sssZ.</td>
+</tr>
+<tr>
+<td class="mono desc20">policy</td>
+<td class="mono desc20">String</td>
+<td class="desc">Configured policy content using the specified authentication policy dialect. This is represented as a single-escaped character string.</td>
+</tr>
+<tr>
+<td class="mono desc20">datecreated</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the date and time stamp that the authentication policy was created. The string is formatted as a JSON date which has the same format as the ISO-8601 standard: YYYY-MM-DDTHH:mm:ss.sssZ.</td>
+</tr>
+<tr>
+<td class="mono desc20">predefined</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Set to True if the authentication policy is predefined and ships with the product. Set to False if the authentication policy is custom defined.</td>
+</tr>
+<tr>
+<td class="mono desc20">uri</td>
+<td class="mono desc20">String</td>
+<td class="desc">Unique identifier of the authentication policy. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ {
+   "id":"12",
+   "dialect":"urn:ibm:security:authentication:policy:1.0:schema",
+   "description":"Two-factor authentication policy requiring both username password and TOTP one-time password authentications.",
+   "userlastmodified":"admin",
+   "name":"Two-factor - Username Password and TOTP",
+   "lastmodified":"2015-03-13T15:47:39Z",
+   "policy":"&lt;?xml version=\"1.0\" encoding=\"UTF-8\"?&gt;\n&lt;Policy PolicyId=\"urn:ibm:security:authentication:asf:password_totp\" xmlns=\"urn:ibm:security:authentication:policy:1.0:schema\" &gt;\n  &lt;Step id=\"Step_1\" type=\"Authenticator\"&gt;\n    &lt;Authenticator id=\"Auth_1\" AuthenticatorId=\"urn:ibm:security:authentication:asf:mechanism:password\"&gt;\n      &lt;Parameters&gt;\n      &lt;\/Parameters&gt;\n    &lt;\/Authenticator&gt;\n  &lt;\/Step&gt;\n  &lt;Step id=\"Step_2\" type=\"Authenticator\"&gt;\n    &lt;Authenticatorid=\"Auth_2\" AuthenticatorId=\"urn:ibm:security:authentication:asf:mechanism:totp\"&gt;\n      &lt;Parameters&gt;\n      &lt;\/Parameters&gt;\n    &lt;\/Authenticator&gt;\n  &lt;\/Step&gt;\n  &lt;Actions&gt;\n    &lt;Action&gt;\n      &lt;AttributeAssignments&gt;\n      &lt;\/AttributeAssignments&gt;\n    &lt;\/Action&gt;\n  &lt;\/Actions&gt;\n&lt;\/Policy&gt;"
+   "datecreated":"2015-03-13T15:47:39Z",
+   "predefined":true,
+   "enabled":true,
+   "uri":"urn:ibm:security:authentication:asf:password_totp"
+ }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

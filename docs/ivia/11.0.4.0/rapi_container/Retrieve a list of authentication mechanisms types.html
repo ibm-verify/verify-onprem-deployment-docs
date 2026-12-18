@@ -1,0 +1,541 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieve a list of authentication mechanisms types</h1>
+<div id="info">
+<div class="content"><p><doc>   To retrieve information about existing authentication mechanism types, issue an HTTP GET command on the                     authentication mechanism types resource URI. Qualify the list returned by specifying one or more of the following                     query parameters: start, count, filter or sortBy. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/authentication/mechanism/types</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">start</td>
+<td>(Optional) The record index from which to start returns. If specified, also define the count query parameter. Default is 0.</td>
+</tr>
+<tr>
+<td class="mono">count</td>
+<td>(Optional) The number of records to return.</td>
+</tr>
+<tr>
+<td class="mono">filter</td>
+<td>(Optional) One or more filter-statements, where filter-statement consists of &lt;name&gt;, &lt;operator&gt;, or &lt;expression&gt;. The &lt;name&gt; is the field name to apply the filter to. The &lt;operator&gt; is one of the following comparator operators: equals, gt, ge, lt, le, notequal, startswith, endswith, contains, or containsignorecase. The &lt;expression&gt; indicates the value to be included in the results. Multiple filter-statements can be combined with ' and '. The filter must be URL-safe encoded. For example: filter=fieldA%20contains%20scr%20and%20fieldB%20gt%205.</td>
+</tr>
+<tr>
+<td class="mono">sortBy</td>
+<td>(Optional) The response field name that the returned data is sorted by. Precede the field name with a plus sign (+) for ascending order and a minus sign (-) for descending order.  Separate multiple field names by a comma. For example: sortBy=+fieldA or sortBy=-fieldB</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+ Retrieve a list of existing authentication mechanisms that are sorted in ascending order by name:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/authentication/mechanism/types?sortBy=+name
+ 
+ Retrieve a list of authentication mechanisms that begin with the letter 'U' (case sensitive):
+ 
+ GET https://{appliance_hostname}/iam/access/v8/authentication/mechanism/types?filter=name%20startswith%20U
+ 
+ Retrieve all authentication mechanism types which reference "one-time password" information:
+ 
+ GET https://{appliance_hostname}/iam/access/v8/authentication/mechanism/types?filter=description%20contains%20one-time%20password
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Range:items n-nn/nnn</td>
+<td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">enabled</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates whether or not this type of authentication mechanism is enabled.</td>
+</tr>
+<tr>
+<td class="mono desc20">implementationVersion</td>
+<td class="mono desc20">String</td>
+<td class="desc">Version of this type of authentication mechanism.</td>
+</tr>
+<tr>
+<td class="mono desc20">properties</td>
+<td class="mono desc20">authMechTypePropJsonResponse[]</td>
+<td class="desc">Array of properties that are specific to this type of authentication mechanism.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">supportsSelector</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Indicates if this type of authentication mechanism supports querying for values from a registry.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">Authentication mechanism type.</td>
+</tr>
+<tr>
+<td class="mono desc20">allowMultipleInstances</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Indicates whether or not multiple instances of this type of authentication mechanism are permitted.</td>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">Internally assigned ID value of the authentication mechanism type.</td>
+</tr>
+<tr>
+<td class="mono desc20">implementationId</td>
+<td class="mono desc20">String</td>
+<td class="desc">Class name or osgi extension id of the implementation.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">Description of this type of authentication mechanism.</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">Name of this type of authentication mechanism.</td>
+</tr>
+<tr>
+<td class="mono desc20">parameters</td>
+<td class="mono desc20">authMechTypeParamJsonResponse[]</td>
+<td class="desc">Array of parameters specific to this type of authentication mechanism.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">implementationType</td>
+<td class="mono desc20">String</td>
+<td class="desc">Always specify "Authenticator" for this version of the product.</td>
+</tr>
+<tr>
+<td class="mono desc20">predefined</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Set to True if the authentication mechanism type is predefined and ships with the product. Set to False if the authentication mechanism type is custom defined. </td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h4>authMechTypePropJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">validValues</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">Where the defined set of valid values resides if this property has a defined set of valid values.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">datatype</td>
+<td class="mono desc20">String</td>
+<td class="desc">One of the following values: Binary, Boolean, Double, Integer, String, JavaScript, KeyStore, Email, X500, URI, URL, Hostname.</td>
+</tr>
+<tr>
+<td class="mono desc20">required</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Indicates whether or not this property is required.</td>
+</tr>
+<tr>
+<td class="mono desc20">key</td>
+<td class="mono desc20">String</td>
+<td class="desc">Unique key identifying this property.</td>
+</tr>
+<tr>
+<td class="mono desc20">sensitive</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Indicates whether or not the value for this property is sensitive. For example: a password </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>authMechTypeParamJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">validValues</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">Where the defined set of valid values resides if this parameter has a defined set of valid values. Note: This is an array of elements.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">Unique name of this parameter</td>
+</tr>
+<tr>
+<td class="mono desc20">datatype</td>
+<td class="mono desc20">String</td>
+<td class="desc">Data type of this parameter.  Valid values include: 'String', 'Double', 'Integer' and 'Boolean'.</td>
+</tr>
+<tr>
+<td class="mono desc20">required</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Indicates if this is a required parameter.</td>
+</tr>
+<tr>
+<td class="mono desc20">defaultValue</td>
+<td class="mono desc20">String</td>
+<td class="desc">Non-empty string if this parameter has a default value. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ [
+   {
+     "enabled":true,
+     "implementationVersion":"8.0.0.3",
+     "properties":
+       [
+         {
+           "validValues":
+             [
+               "6",
+               "7",
+               "8",
+               "9"
+             ],
+           "datatype":"Integer",
+           "required":false,
+           "key":"otp.hotp.length",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [
+               "HmacSHA1",
+               "HmacSHA256",
+               "HmacSHA512"
+             ],
+           "datatype":"String",
+           "required":false,
+           "key":"otp.hotp.macAlgorithm",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [],
+           "datatype":"Integer",
+           "required":false,
+           "key":"otp.hotp.maxLookahead",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [],
+           "datatype":"String",
+           "required":false,
+           "key":"otp.hotp.secretKeyAttributeName",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [],
+           "datatype":"URI",
+           "required":false,
+           "key":"otp.hotp.secretKeyAttributeNamespace",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [],
+           "datatype":"String",
+           "required":false,
+           "key":"otp.hotp.secretKeyUrl",
+           "sensitive":false
+         }
+       ],
+     "supportsSelector":false,
+     "type":"HOTP One-time Password",
+     "allowMultipleInstances":false,
+     "id":"0",
+     "implementationId":"HOTPAuthenticator",
+     "description":"Counter-based one-time password authentication",
+     "name":"HOTP One-time Password",
+     "parameters":
+       [
+         {
+           "validValues":
+             [],
+           "name":"reauthenticate",
+           "datatype":"Boolean",
+           "required":true,
+           "defaultValue":"true"
+         },
+         {
+           "validValues":
+             [],
+           "name":"secretKey",
+           "datatype":"String",
+           "required":false,
+           "defaultValue":""
+         },
+         {
+           "validValues":
+             [],
+           "name":"username",
+           "datatype":"String",
+           "required":false,
+           "defaultValue":""
+         }
+       ],
+     "implementationType":"Authenticator",
+     "predefined":true
+   },
+   {
+     "enabled":true,
+     "implementationVersion":"8.0.0.3",
+     "properties":
+       [
+         {
+           "validValues":
+             [],
+           "datatype":"String",
+           "required":false,
+           "key":"otp.macotp.characters",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [
+               "SHA-1",
+               "SHA-256",
+               "SHA-512"
+             ],
+           "datatype":"String",
+           "required":false,
+           "key":"otp.macotp.hashAlgorithm",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [
+               "6",
+               "7",
+               "8",
+               "9"
+             ],
+           "datatype":"Integer",
+           "required":false,
+           "key":"otp.macotp.length",
+           "sensitive":false
+         },
+         {
+           "validValues":
+             [],
+           "datatype":"Integer",
+           "required":false,
+           "key":"otp.macotp.lifetime",
+           "sensitive":false
+         }
+       ],
+     "supportsSelector":false,
+     "type":"MAC One-time Password",
+     "allowMultipleInstances":false,
+     "id":"1",
+     "implementationId":"MACOTPAuthenticator",
+     "description":"MAC one-time password authentication",
+     "name":"MAC One-time Password",
+     "parameters":
+       [
+         {
+           "validValues":
+             [
+               "Email",
+               "SMS"
+             ],
+          "name":"deliveryType",
+          "datatype":"String",
+          "required":false,
+          "defaultValue":""
+        },
+        {
+          "validValues":
+            [],
+          "name":"emailAddress",
+          "datatype":"Email",
+          "required":false,
+          "defaultValue":""
+        },
+        {
+          "validValues":
+            [],
+          "name":"mobileNumber",
+          "datatype":"String",
+          "required":false,
+          "defaultValue":""
+        },
+        {
+          "validValues":
+            [],
+          "name":"reauthenticate",
+          "datatype":"Boolean",
+          "required":true,
+          "defaultValue":"true"
+        },
+        {
+          "validValues":
+            [],
+          "name":"username",
+          "datatype":"String",
+          "required":false,
+          "defaultValue":""
+        }
+      ],
+    "implementationType":"Authenticator",
+    "predefined":true
+  },
+ ....
+ ]
+ 
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

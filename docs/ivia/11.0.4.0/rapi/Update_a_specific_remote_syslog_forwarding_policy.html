@@ -1,0 +1,419 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update a specific remote syslog forwarding policy</h1>
+<div id="info">
+<div class="content"><p><doc>      Update a specific remote syslog forwarding policy. This can only be used to update the      existing object; it cannot be used to create new ones.  </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/isam/rsyslog_forwarder/{id}</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td>Unique id of the object to update</td>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The unique identifier for this configuration.</td>
+</tr>
+<tr>
+<td class="mono">server</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The IP address or host name of the remote syslog server.</td>
+</tr>
+<tr>
+<td class="mono">port</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The port on which the remote syslog server is listening.</td>
+</tr>
+<tr>
+<td class="mono">debug</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Whether the forwarder process will be started in debug mode.  All trace messages will be sent to the log file of the remote syslog forwarder.</td>
+</tr>
+<tr>
+<td class="mono">protocol</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The protocol which will be used when communicating with the remote syslog server.  Valid options are: 'udp', 'tcp' or 'tls'.</td>
+</tr>
+<tr>
+<td class="mono">format</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The format of the messages which are forwarded to the rsyslog server.  Valid options are: 'rfc-3164' or 'rfc-5424'. Default: 'rfc-3164'.</td>
+</tr>
+<tr>
+<td class="mono">keyfile</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the key file which contains the SSL certificates used when communicating with the remote syslog server (e.g. pdsrv). This option is required if the protocol is 'tls'.</td>
+</tr>
+<tr>
+<td class="mono">ca_certificate</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The label which is used to identify within the SSL key file the CA certificate of the remote syslog server.  This option is required if the protocol is 'tls'.</td>
+</tr>
+<tr>
+<td class="mono">client_certificate</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The label which is used to identify within the SSL key file the client certificate which will be used during mutual authentication with the remote syslog server.</td>
+</tr>
+<tr>
+<td class="mono">permitted_peers</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The subject DN of the remote syslog server.  If this policy data is not specified any certificates which have been signed by the CA will be accepted.</td>
+</tr>
+<tr>
+<td class="mono">sources</td>
+<td class="mono">rsyslogForwarderSourceJson[]</td>
+<td>No</td>
+<td>The source of the log file entries which will be sent to the remote syslog server. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>rsyslogForwarderSourceJson</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the log file source.  The list of available source names can be retrieved via the 'source_names' Web service.</td>
+</tr>
+<tr>
+<td class="mono">tag</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The tag to be used to designate the messages which originate from this source.  This tag will be prepended to all messages that are sent to the remote syslog server.</td>
+</tr>
+<tr>
+<td class="mono">facility</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The syslog facility which will be used when sending messages to the remote syslog server.  Valid values include: kern, user, mail, daemon, auth, syslog, lpr, news, uucp, cron, security, ftp, ntp, logaudit, logalert, clock, local0, local1, local2, local3, local4, local5, local6, local7.</td>
+</tr>
+<tr>
+<td class="mono">severity</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The syslog severity which will be used when sending messages to the remote syslog server.  Valid values include: emerg, alert, crit, error, warning, notice, info, debug. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ PUT https://{appliance_hostname}/rsyslog_forwarder/{id} 
+  Content-Type:application/json
+   {
+     "id": "e9526201-6e1a-4200-ac82-bd657c982cb6",
+     "server": "qradar.ibm.com",
+     "port": 514,
+     "debug": false,
+     "protocol": "tls",
+     "format": "rfc-3164",
+     "keyfile": "pdsrv",
+     "ca_certificate": "qradar_ca",
+     "client_certificate":"qradar_client",
+     "permitted_peers":"qradar.ibm.com",
+     "sources": [
+       {
+         "name": "WebSEAL:default:request.log",
+         "tag": "WebSEAL",
+         "facility": "local0",
+         "severity": "debug"
+       },
+       {
+         "name": "LMI Messages",
+         "tag": "LMI",
+         "facility": "local0",
+         "severity": "debug"
+       }
+     ]
+   }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting Response is in JSON formatting</td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">The unique identifier for this configuration.</td>
+</tr>
+<tr>
+<td class="mono desc20">server</td>
+<td class="mono desc20">String</td>
+<td class="desc">The IP address or host name of the remote syslog server.</td>
+</tr>
+<tr>
+<td class="mono desc20">port</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The port on which the remote syslog server is listening.</td>
+</tr>
+<tr>
+<td class="mono desc20">debug</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether the forwarder process will be started in debug mode.  All trace messages will be sent to the log file of the remote syslog forwarder.</td>
+</tr>
+<tr>
+<td class="mono desc20">protocol</td>
+<td class="mono desc20">String</td>
+<td class="desc">The protocol which will be used when communicating with the remote syslog server.  Valid options are: 'udp', 'tcp' or 'tls'.</td>
+</tr>
+<tr>
+<td class="mono desc20">format</td>
+<td class="mono desc20">String</td>
+<td class="desc">The format of the messages which are forwarded to the rsyslog server.  Valid options are: 'rfc-3164' or 'rfc-5424'. Default: 'rfc-3164'.</td>
+</tr>
+<tr>
+<td class="mono desc20">keyfile</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the key file which contains the SSL certificates used when communicating with the remote syslog server (e.g. pdsrv). This option is required if the protocol is 'tls'.</td>
+</tr>
+<tr>
+<td class="mono desc20">ca_certificate</td>
+<td class="mono desc20">String</td>
+<td class="desc">The label which is used to identify within the SSL key file the CA certificate of the remote syslog server.  This option is required if the protocol is 'tls'.</td>
+</tr>
+<tr>
+<td class="mono desc20">client_certificate</td>
+<td class="mono desc20">String</td>
+<td class="desc">The label which is used to identify within the SSL key file the client certificate which will be used during mutual authentication with the remote syslog server.</td>
+</tr>
+<tr>
+<td class="mono desc20">permitted_peers</td>
+<td class="mono desc20">String</td>
+<td class="desc">The subject DN of the remote syslog server.  If this policy data is not specified any certificates which have been signed by the CA will be accepted.</td>
+</tr>
+<tr>
+<td class="mono desc20">sources</td>
+<td class="mono desc20">rsyslogForwarderSourceJson[]</td>
+<td class="desc">The source of the log file entries which will be sent to the remote syslog server. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>rsyslogForwarderSourceJson Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the log file source.  The list of available source names can be retrieved via the 'source_names' Web service.</td>
+</tr>
+<tr>
+<td class="mono desc20">tag</td>
+<td class="mono desc20">String</td>
+<td class="desc">The tag to be used to designate the messages which originate from this source.  This tag will be prepended to all messages that are sent to the remote syslog server.</td>
+</tr>
+<tr>
+<td class="mono desc20">facility</td>
+<td class="mono desc20">String</td>
+<td class="desc">The syslog facility which will be used when sending messages to the remote syslog server.  Valid values include: kern, user, mail, daemon, auth, syslog, lpr, news, uucp, cron, security, ftp, ntp, logaudit, logalert, clock, local0, local1, local2, local3, local4, local5, local6, local7.</td>
+</tr>
+<tr>
+<td class="mono desc20">severity</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The syslog severity which will be used when sending messages to the remote syslog server.  Valid values include: emerg, alert, crit, error, warning, notice, info, debug. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+  200 OK
+  Content-Type:application/json
+   {
+     "id": "e9526201-6e1a-4200-ac82-bd657c982cb6",
+     "server": "qradar.ibm.com",
+     "port": 514,
+     "debug": false,
+     "protocol": "tls",
+     "format": "rfc-3164",
+     "keyfile": "pdsrv",
+     "ca_certificate": "qradar_ca",
+     "client_certificate":"qradar_client",
+     "permitted_peers":"qradar.ibm.com",
+     "sources": [
+       {
+         "name": "WebSEAL:default:request.log",
+         "tag": "WebSEAL",
+         "facility": "local0",
+         "severity": "debug"
+       },
+       {
+         "name": "LMI Messages",
+         "tag": "LMI",
+         "facility": "local0",
+         "severity": "debug"
+       }
+     ]
+   }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting Response is in JSON formatting</td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting Response is in JSON formatting</td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting Response is in JSON formatting</td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

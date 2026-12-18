@@ -1,0 +1,379 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving the current user profile SCIM configuration settings</h1>
+<div id="info">
+<div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP GET command on the users scim configuration resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/mga/scim/configuration/urn:ietf:params:scim:schemas:core:2.0:User</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">GET https://{appliance_hostname}/mga/scim/configuration/urn:ietf:params:scim:schemas:core:2.0:User</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">urn:ietf:params:scim:schemas:core:2.0:User</td>
+<td class="mono desc20">scimUpJsonResponse</td>
+<td class="desc">The list of SCIM user profile configuration items. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimUpJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">ldap_connection</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the ldap server connection.</td>
+</tr>
+<tr>
+<td class="mono desc20">ldap_object_classes</td>
+<td class="mono desc20">ldapObjectClassesJsonResponse[]</td>
+<td class="desc">The list of ldap object classes that are used to indicate a user object.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">search_suffix</td>
+<td class="mono desc20">String</td>
+<td class="desc">The suffix from which searches will commence in the LDAP server. If connection_type is set to isamruntime this is used only for Verify Identity Access operations and is optional if not required for that purpose.</td>
+</tr>
+<tr>
+<td class="mono desc20">user_suffix</td>
+<td class="mono desc20">String</td>
+<td class="desc">The suffix that will house any users that are created through the SCIM interface.</td>
+</tr>
+<tr>
+<td class="mono desc20">user_dn</td>
+<td class="mono desc20">String</td>
+<td class="desc">The LDAP attribute that will be used to construct the user DN. Defaults to 'cn'.</td>
+</tr>
+<tr>
+<td class="mono desc20">connection_type</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates the type of ldap server connection (ldap or isamruntime). If set to ldap the server details specified in the server connection will be used. If set to isamruntime the configured Verify Identity Access runtime LDAP will be used. This includes any federated directories. If set to isamruntime search_suffix is optional and ldap_connection is ignored. Defaults to ldap.</td>
+</tr>
+<tr>
+<td class="mono desc20">attrs_dir</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of a federated directory used to generate the list of available ldap object classes and ldap attribute names. Only valid if the connection_type is set to isamruntime. Defaults to use the Verify Identity Access runtime primary LDAP server.</td>
+</tr>
+<tr>
+<td class="mono desc20">enforce_password_policy</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Set this field to true if SCIM needs to honour the backend password policy when changing a user password. If this is true when a SCIM password update operation takes place and the SCIM parameter "password" is used, the password update will be run by binding to LDAP as the actual user rather than an LDAP administrator. If the SCIM parameter "passwordNoPolicy" is used, the password update will be run by binding to LDAP as the LDAP administrator. Defaults to false.</td>
+</tr>
+<tr>
+<td class="mono desc20">user_id</td>
+<td class="mono desc20">String</td>
+<td class="desc">The LDAP attribute that will be used as the user ID. Defaults to 'uid'.</td>
+</tr>
+<tr>
+<td class="mono desc20">mappings</td>
+<td class="mono desc20">scimMappingsJsonResponse[]</td>
+<td class="desc">The list of SCIM attribute mappings <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>ldapObjectClassesJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the ldap object class type that is used to indicate a user object. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingsJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">scim_attribute</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the SCIM attribute being mapped</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">scimMappingJsonResponse[]</td>
+<td class="desc">For a complex SCIM attribute - the list of mappings for this attribute.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">scimMappingJsonResponse</td>
+<td class="desc">For a simple SCIM attribute - the mapping for this attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">scimMappingExtAttrJsonResponse[]</td>
+<td class="desc">For a multivalued SCIM attribute - the list of extended attribute mappings for this attribute. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of attribute to map to the SCIM attribute (ldap/session/fixed).</td>
+</tr>
+<tr>
+<td class="mono desc20">source</td>
+<td class="mono desc20">String</td>
+<td class="desc">The attribute to map to the SCIM attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">scim_subattribute</td>
+<td class="mono desc20">String</td>
+<td class="desc">For a multivalued attribute - the second level SCIM attribute name to be mapped. Eg: work or home for SCIM attribute email. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingExtAttrJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">extended_scim_attributes</td>
+<td class="mono desc20">scimExtAttributeJsonResponse[]</td>
+<td class="desc">The list of extended attributes. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimExtAttributeJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the extended attribute (eg: type/primary/display/etc) These are the valid attributes from the schema. The type attribute is a mandatory extended attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">source</td>
+<td class="mono desc20">String</td>
+<td class="desc">The source of the name value. Can be an LDAP attribute, session attribute or fixed value depending on the type.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of attribute to map this scim extended attribute to (ldap/session/fixed). If the name of the extended attribute is "type" this value must be set as "fixed". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ Content-Type:application/json
+ {"urn:ietf:params:scim:schemas:core:2.0:User":
+     {
+         "ldap_object_classes":[
+             {"name":"person"},
+             {"name":"inetOrgPerson"},
+             {"name":"organizationalPerson"}
+         ],
+         "mappings":[
+             {
+                 "mapping":[
+                     {"extended_scim_attributes":[
+                         {"name":"type","source":"work","type":"fixed"},
+                         {"name":"primary","source":"true","type":"fixed"},
+                         {"name":"value","source":"mail","type":"ldap"}
+                       ]
+                     },
+                     {"extended_scim_attributes":[
+                         {"name":"type","source":"home","type":"fixed"},
+                         {"name":"primary","source":"false","type":"fixed"},
+                         {"name":"value","source":"user@mail.com","type":"fixed"}
+                       ]
+                     }
+                 ],
+                 "scim_attribute":"email"
+             },
+             {
+                 "mapping": {"source":"username","type":"session"},
+                 "scim_attribute":"name"
+             }
+         ],
+         "ldap_connection":"test",
+         "search_suffix":"o=test",
+         "user_suffix":"o=test",
+         "user_dn":"cn",
+         "connection_type":"ldap",
+         "enforce_password_policy":false,
+         "user_id":"uid"
+     }
+ }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

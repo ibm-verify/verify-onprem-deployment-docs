@@ -1,0 +1,572 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Modifying a JDBC server connection</h1>
+<div id="info">
+<div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP PUT command on the runtime JDBC servers resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/mga/server_connections/jdbc/{connectionUUID}/v1</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">connectionUUID</td>
+<td>The unique identifier for this connection.</td>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name given for this connection.</td>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A description of the connection.</td>
+</tr>
+<tr>
+<td class="mono">locked</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of database this is a connection to. Valid types are: oracle, db2, soliddb, postgresql, mssql</td>
+</tr>
+<tr>
+<td class="mono">jndiId</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The internal JNDI id used to reference this connection. (Only alphanumeric characters are acceptable for this field.)</td>
+</tr>
+<tr>
+<td class="mono">connection</td>
+<td class="mono">runtimeServerConnectionProperties</td>
+<td>No</td>
+<td>The connection properties.</td>
+</tr>
+<tr>
+<td class="mono">connectionManager</td>
+<td class="mono">runtimeServerConnectionManagerProperties</td>
+<td>Yes</td>
+<td>The connection manager properties. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>runtimeServerConnectionProperties</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">serverName</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The IP address or hostname of the database.</td>
+</tr>
+<tr>
+<td class="mono">portNumber</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The port that the database is listening on.</td>
+</tr>
+<tr>
+<td class="mono">ssl</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Controls whether SSL is used to establish the connection.</td>
+</tr>
+<tr>
+<td class="mono">user</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The user name used to to authenticate with the database.</td>
+</tr>
+<tr>
+<td class="mono">password</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The password used to to authenticate with the database. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The Oracle JDBC driver type. Valid types are (thin, oci) (Only applicable for Oracle connection, this parameter is required for all Oracle connections.)</td>
+</tr>
+<tr>
+<td class="mono">serviceName</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the database service to connect to. (Only applicable for Oracle connections, this parameter is required for all Oracle connections.)</td>
+</tr>
+<tr>
+<td class="mono">databaseName</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the database to connect to. (Only applicable for DB2, MSSQL and PostgreSQL connections, this parameter is required for all DB2, MSSQL and PostgreSQL connections.)</td>
+</tr>
+<tr>
+<td class="mono">instanceName</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The database instance name to connect to. (Only applicable for MSSQL connections).</td>
+</tr>
+<tr>
+<td class="mono">trustServerCertificate</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Should the server certificate be trusted? (Only applicable for MSSQL connections).</td>
+</tr>
+<tr>
+<td class="mono">url</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The full JDBC connection URL. (Only applicable for Oracle connections, this parameter is optional for all Oracle connections. If this parameter is set, the serverName and portNumber values become optional and are ignored if set.) </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>runtimeServerConnectionManagerProperties</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">agedTimeout</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Amount of time before a physical connection can be discarded by pool maintenance. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "-1")</td>
+</tr>
+<tr>
+<td class="mono">connectionTimeout</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Amount of time after which a connection request times out. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "30s")</td>
+</tr>
+<tr>
+<td class="mono">maxConnectionsPerThread</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Limits the number of open connections on each thread.</td>
+</tr>
+<tr>
+<td class="mono">maxIdleTime</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Amount of time after which an unused or idle connection can be discarded during pool maintenance, if doing so does not reduce the pool below the minimum size. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "30m")</td>
+</tr>
+<tr>
+<td class="mono">maxPoolSize</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Maximum number of physical connections for a pool. A value of 0 means unlimited. (Default value: 50)</td>
+</tr>
+<tr>
+<td class="mono">minPoolSize</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Minimum number of physical connections to maintain in the pool. The pool is not pre-populated. Aged timeout can override the minimum.</td>
+</tr>
+<tr>
+<td class="mono">numConnectionsPerThreadLocal</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Caches the specified number of connections for each thread.</td>
+</tr>
+<tr>
+<td class="mono">purgePolicy</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies which connections to destroy when a stale connection is detected in a pool. Valid values are: EntirePool (When a stale connection is detected, all connections in the pool are marked stale, and when no longer in use, are closed.) FailingConnectionOnly (When a stale connection is detected, only the connection which was found to be bad is closed.) ValidateAllConnections (When a stale connection is detected, connections are tested and those found to be bad are closed.) (Default value: "EntirePool")</td>
+</tr>
+<tr>
+<td class="mono">reapTime</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Amount of time between runs of the pool maintenance thread. A value of -1 disables pool maintenance. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "3m") </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">PUT https://{appliance_hostname}/mga/server_connections/jdbc/2d99b88e-d9f1-40b7-89da-f4b24ae6d37f/v1
+
+ POST DATA:
+   {
+    "connection": {
+      "user": "isamUser",
+      "password": "password",
+      "serverName": "oracle.isam-test.ibm.com",
+      "portNumber": "401",
+      "ssl": true,
+      "serviceName": "isamService",
+      "type": "thin"
+    },
+    "connectionManager": {
+      "agedTimeout": "20s",
+      "connectionTimeout": "1m30s",
+      "minPoolSize": 5,
+      "maxPoolSize": 20,
+      "purgePolicy": "ValidateAllConnections",
+      "reapTime": "30s",
+      "maxConnectionsPerThread": 5,
+      "numConnectionsPerThreadLocal": 10
+    },
+    "jndiId": "oracleTest",
+    "type": "oracle",
+    "name": "OracleTestConnection",
+    "description": "An updated test connection to an Oracle database",
+    "locked": false
+  }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name given for this connection.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">A description of the connection.</td>
+</tr>
+<tr>
+<td class="mono desc20">uuid</td>
+<td class="mono desc20">String</td>
+<td class="desc">A unique identifier for this connection. (Automatically generated, only visible in responses)</td>
+</tr>
+<tr>
+<td class="mono desc20">locked</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether the connection is allowed to be deleted.  If not present, a default of 'false' will be assumed, except when updating an existing connection, where the existing lock status will be assumed.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of database this is a connection to. Valid types are: oracle, db2, soliddb, postgresql, mssql</td>
+</tr>
+<tr>
+<td class="mono desc20">jndiId</td>
+<td class="mono desc20">String</td>
+<td class="desc">The internal JNDI id used to reference this connection. (Only alphanumeric characters are acceptable for this field.)</td>
+</tr>
+<tr>
+<td class="mono desc20">connection</td>
+<td class="mono desc20">runtimeServerConnectionProperties</td>
+<td class="desc">The connection properties.</td>
+</tr>
+<tr>
+<td class="mono desc20">connectionManager</td>
+<td class="mono desc20">runtimeServerConnectionManagerProperties</td>
+<td class="desc">The connection manager properties. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>runtimeServerConnectionProperties Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">serverName</td>
+<td class="mono desc20">String</td>
+<td class="desc">The IP address or hostname of the database.</td>
+</tr>
+<tr>
+<td class="mono desc20">portNumber</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The port that the database is listening on.</td>
+</tr>
+<tr>
+<td class="mono desc20">ssl</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Controls whether SSL is used to establish the connection.</td>
+</tr>
+<tr>
+<td class="mono desc20">user</td>
+<td class="mono desc20">String</td>
+<td class="desc">The user name used to to authenticate with the database.</td>
+</tr>
+<tr>
+<td class="mono desc20">password</td>
+<td class="mono desc20">String</td>
+<td class="desc">The password used to to authenticate with the database. Note: The password is not returned in responses. When updating a connection, this parameter is optional.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Oracle JDBC driver type. Valid types are (thin, oci) (Only applicable for Oracle connection, this parameter is required for all Oracle connections.)</td>
+</tr>
+<tr>
+<td class="mono desc20">serviceName</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the database service to connect to. (Only applicable for Oracle connections, this parameter is required for all Oracle connections.)</td>
+</tr>
+<tr>
+<td class="mono desc20">databaseName</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the database to connect to. (Only applicable for DB2, MSSQL and PostgreSQL connections, this parameter is required for all DB2, MSSQL and PostgreSQL connections.)</td>
+</tr>
+<tr>
+<td class="mono desc20">instanceName</td>
+<td class="mono desc20">String</td>
+<td class="desc">The database instance name to connect to. (Only applicable for MSSQL connections).</td>
+</tr>
+<tr>
+<td class="mono desc20">trustServerCertificate</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Should the server certificate be trusted? (Only applicable for MSSQL connections).</td>
+</tr>
+<tr>
+<td class="mono desc20">url</td>
+<td class="mono desc20">String</td>
+<td class="desc">The full JDBC connection URL. (Only applicable for Oracle connections, this parameter is optional for all Oracle connections. If this parameter is set, the serverName and portNumber values become optional and are ignored if set.) </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>runtimeServerConnectionManagerProperties Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">agedTimeout</td>
+<td class="mono desc20">String</td>
+<td class="desc">Amount of time before a physical connection can be discarded by pool maintenance. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "-1")</td>
+</tr>
+<tr>
+<td class="mono desc20">connectionTimeout</td>
+<td class="mono desc20">String</td>
+<td class="desc">Amount of time after which a connection request times out. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "30s")</td>
+</tr>
+<tr>
+<td class="mono desc20">maxConnectionsPerThread</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Limits the number of open connections on each thread.</td>
+</tr>
+<tr>
+<td class="mono desc20">maxIdleTime</td>
+<td class="mono desc20">String</td>
+<td class="desc">Amount of time after which an unused or idle connection can be discarded during pool maintenance, if doing so does not reduce the pool below the minimum size. A value of -1 disables this timeout. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "30m")</td>
+</tr>
+<tr>
+<td class="mono desc20">maxPoolSize</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Maximum number of physical connections for a pool. A value of 0 means unlimited. (Default value: 50)</td>
+</tr>
+<tr>
+<td class="mono desc20">minPoolSize</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Minimum number of physical connections to maintain in the pool. The pool is not pre-populated. Aged timeout can override the minimum.</td>
+</tr>
+<tr>
+<td class="mono desc20">numConnectionsPerThreadLocal</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Caches the specified number of connections for each thread.</td>
+</tr>
+<tr>
+<td class="mono desc20">purgePolicy</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies which connections to destroy when a stale connection is detected in a pool. Valid values are: EntirePool (When a stale connection is detected, all connections in the pool are marked stale, and when no longer in use, are closed.) FailingConnectionOnly (When a stale connection is detected, only the connection which was found to be bad is closed.) ValidateAllConnections (When a stale connection is detected, connections are tested and those found to be bad are closed.) (Default value: "EntirePool")</td>
+</tr>
+<tr>
+<td class="mono desc20">reapTime</td>
+<td class="mono desc20">String</td>
+<td class="desc">Amount of time between runs of the pool maintenance thread. A value of -1 disables pool maintenance. Specify a positive integer followed by a unit of time, which can be hours (h), minutes (m), or seconds (s). For example, specify 30 seconds as 30s. You can include multiple values in a single entry. For example, 1m30s is equivalent to 90 seconds. (Default value: "3m") </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ Content-Type:application/json
+   {
+    "connection": {
+      "user": "isamUser",
+      "serverName": "oracle.isam-test.ibm.com",
+      "portNumber": "401",
+      "ssl": true,
+      "serviceName": "isamService",
+      "type": "thin"
+    },
+    "connectionManager": {
+      "agedTimeout": "20s",
+      "connectionTimeout": "1m30s",
+      "minPoolSize": 5,
+      "maxPoolSize": 20,
+      "purgePolicy": "ValidateAllConnections",
+      "reapTime": "30s",
+      "maxConnectionsPerThread": 5,
+      "numConnectionsPerThreadLocal": 10
+    },
+    "jndiId": "oracleTest",
+    "type": "oracle",
+    "name": "OracleTestConnection",
+    "description": "An updated test connection to an Oracle database",
+    "locked": false,
+    "uuid": "2d99b88e-d9f1-40b7-89da-f4b24ae6d37f"
+  }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

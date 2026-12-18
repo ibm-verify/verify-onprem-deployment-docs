@@ -1,0 +1,97 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update an existing installed extension</h1>
+<div id="info">
+<div class="content"><p><doc>     To update an already installed extension with the RESTful web service, issue an HTTP PUT command on the extensions URI.  </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/extensions/</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">extension_support_package</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the extension support package to install (as an application/octet-stream).</td>
+</tr>
+<tr>
+<td class="mono">config_data</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Configuration data related to the extension (as multipart/form-data). </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ PUT https://{appliance_hostname}/extensions
+ 
+ PUT_DATA: {
+ "extension_support_package": "file name",
+ "config_data":{"extId":"extension's Id", "key1":"value1,...}
+ }
+ 
+ curl https://{appliance_hostname}/fixpacks -u admin:password 
+   --form extension_support_package=@extension_package.ext
+   --form config_data={"key1":"value1} -X POST 
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Response Example</h3>
+<pre class="filled">
+ 200 ok
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content"><p>There is a problem with the request. The JSON message describes the problem.</p></div>
+<h3>Code: 404</h3>
+<div class="content"><p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p></div>
+<h3>Code: 500</h3>
+<div class="content"><p>An internal error occurred. The JSON message indicates the problem.</p></div>
+</div>
+</body>
+</html>

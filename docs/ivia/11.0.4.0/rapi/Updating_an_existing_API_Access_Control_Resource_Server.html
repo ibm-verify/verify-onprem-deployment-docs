@@ -1,0 +1,788 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Updating an existing API Access Control Resource Server</h1>
+<div id="info">
+<div class="content">
+<p><doc>     To update an existing API Access Control Resource Server with the RESTful web service, issue an HTTP PUT command on the API Access Control resource server URI. </doc></p>
+<p><doc> Note that prior to running this web service the Verify Identity Access administrator credential must be stored using the Store the Verify Identity Access administrator credentials web service. </doc></p>
+<p><doc> Note that if the resource server junction type is virtual host then the server_type=vhj query string parameter must be set. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/wga/apiac/resource/instance/{instance_name}/server/{resource_server_name}</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">instance_name</td>
+<td>The name of the Reverse Proxy Instance.</td>
+</tr>
+<tr>
+<td class="mono">resource_server_name</td>
+<td>The name of the API Access Control Resource Server.</td>
+</tr>
+<tr>
+<td class="mono">server_type</td>
+<td>The type of the specified resource server junction. Valid values are "vhj" for a virtual junction or "standard" for a standard junction. Defaults to standard if not specified.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">server_hostname</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The DNS host name or IP address of the target back-end server.</td>
+</tr>
+<tr>
+<td class="mono">junction_point</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Name of the location in the Reverse Proxy namespace where the root of the back-end application server namespace is mounted. For an update this value cannot be changed.</td>
+</tr>
+<tr>
+<td class="mono">junction_type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Type of junction. The value is one of: tcp, ssl, tcpproxy, sslproxy, mutual. Default port for -t tcp is 80. Default port for -t ssl is 443.</td>
+</tr>
+<tr>
+<td class="mono">force</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Specifies whether to overwrite an existing junction of the same name. Value must be set to "true" for an update operation.</td>
+</tr>
+<tr>
+<td class="mono">policy</td>
+<td class="mono">policyJson</td>
+<td>No</td>
+<td>The Policy that is associated with this Resource Server.</td>
+</tr>
+<tr>
+<td class="mono">authentication</td>
+<td class="mono">createauthnJson</td>
+<td>No</td>
+<td>The OAuth authentication settings for this Resource Server.</td>
+</tr>
+<tr>
+<td class="mono">static_response_headers</td>
+<td class="mono">responseHeader[]</td>
+<td>Yes</td>
+<td>A list of header names and values that should be added to the HTTP response.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">jwt</td>
+<td class="mono">jwtConfig[]</td>
+<td>Yes</td>
+<td>The JWT configuration that is associated with this Resource Server.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>An optional description for this junction.</td>
+</tr>
+<tr>
+<td class="mono">junction_hard_limit</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Defines the hard limit percentage for consumption of worker threads. Valid value is an integer from "0" to "100".</td>
+</tr>
+<tr>
+<td class="mono">junction_soft_limit</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Defines the soft limit percentage for consumption of worker threads. Valid value is an integer from "0" to "100".</td>
+</tr>
+<tr>
+<td class="mono">basic_auth_mode</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Defines how the Reverse Proxy server passes client identity information in HTTP basic authentication (BA) headers to the back-end server. The value is one of: filter (default), ignore, supply, gso.</td>
+</tr>
+<tr>
+<td class="mono">tfim_sso</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Enables IBM Federated Identity Manager single sign-on (SSO) for the junction. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">remote_http_header</td>
+<td class="mono">String[]</td>
+<td>Yes</td>
+<td>Controls the insertion of Verify Identity Access specific client identity information in HTTP headers across the junction. The value is an array containing a combination of: iv-user, iv-user-l, iv-groups, iv-creds or all.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">stateful_junction</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether the junction supports stateful applications. By default, junctions are not stateful. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">http2_junction</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether the junction supports the HTTP/2 protocol. By default, junctions do not support the HTTP/2 protocol. A valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">http2_proxy</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether the junction proxy support the HTTP/2 protocol. By default, junction proxies do not support the HTTP/2 protocol. A valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">sni_name</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The server name indicator (SNI) to send to TLS junction servers.  By default, no SNI is sent.  Any valid DNS name is permitted.</td>
+</tr>
+<tr>
+<td class="mono">preserve_cookie</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether modifications of the names of non-domain cookies are to be made. Valid value is "yes" or "no". This parameter is not valid for virtual junctions.</td>
+</tr>
+<tr>
+<td class="mono">cookie_include_path</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether script generated server-relative URLs are included in cookies for junction identification. Valid value is "yes" or "no". This parameter is not valid for virtual junctions.</td>
+</tr>
+<tr>
+<td class="mono">transparent_path_junction</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether a transparent path junction is created. Valid value is "yes" or "no". This parameter is not valid for virtual junctions.</td>
+</tr>
+<tr>
+<td class="mono">mutual_auth</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether to enforce mutual authentication between a front-end Reverse Proxy server and a back-end Reverse Proxy server over SSL. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">insert_ltpa_cookies</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Controls whether LTPA cookies are passed to the junctioned Web server. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">insert_session_cookies</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Controls whether to send the session cookie to the junctioned Web server. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">request_encoding</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies the encoding to use when the system generates HTTP headers for junctions. Possible values for encoding are: utf8_bin, utf8_uri, lcp_bin, and lcp_uri.</td>
+</tr>
+<tr>
+<td class="mono">enable_basic_auth</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether to use BA header information to authenticate to back-end server. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">key_label</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The key label for the client-side certificate that is used when the system authenticates to the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono">gso_resource_group</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the GSO resource or resource group.</td>
+</tr>
+<tr>
+<td class="mono">junction_cookie_javascript_block</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Controls the junction cookie JavaScript block. The value should be one of: trailer, inhead, onfocus, xhtml10. Use trailer to append the junction cookie JavaScript to HTML page returned from back-end server. Use inhead to insert the JavaScript block between   tags for HTML 4.01 compliance. Use onfocus to use the onfocus event handler in the JavaScript to ensure the correct junction cookie is used in a multiple-junction/multiple-browser-window scenario. Use xhtml10 to insert a JavaScript block that is HTML 4.01 and XHTML 1.0 compliant.</td>
+</tr>
+<tr>
+<td class="mono">client_ip_http</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether to insert the IP address of the incoming request into an HTTP header for transmission to the junctioned Web server. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">version_two_cookies</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether LTPA version 2 cookies (LtpaToken2) are used. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">ltpa_keyfile</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Location of the key file that is used to encrypt the LTPA cookie data.</td>
+</tr>
+<tr>
+<td class="mono">authz_rules</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether to allow denied requests and failure reason information from authorization rules to be sent in the Boolean Rule header (AM_AZN_FAILURE) across the junction. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">fsso_config_file</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the configuration file that is used for forms based single sign-on.</td>
+</tr>
+<tr>
+<td class="mono">username</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The Reverse Proxy user name. Used to send BA header information to the back-end server.</td>
+</tr>
+<tr>
+<td class="mono">password</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The Reverse Proxy password. Used to send BA header information to the back-end server.</td>
+</tr>
+<tr>
+<td class="mono">server_uuid</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies the UUID that will be used to identify the junctioned Web server. This field is used for stateful junctions.</td>
+</tr>
+<tr>
+<td class="mono">server_port</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>TCP port of the back-end third-party server. Default is 80 for TCP junctions and 443 for SSL junctions.</td>
+</tr>
+<tr>
+<td class="mono">virtual_hostname</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Virtual host name that is used for the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono">server_dn</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies the distinguished name of the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono">server_cn</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies the common name, or subject alternative name, of the junctioned Web server.</td>
+</tr>
+<tr>
+<td class="mono">local_ip</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies the local IP address that the Reverse Proxy uses when the system communicates with the target back-end server. If this option is not provided, the Reverse Proxy uses the default address as determined by the operating system. If you supply an address for a particular junction, the Reverse Proxy is modified to bind to this local address for all communication with the junctioned server.</td>
+</tr>
+<tr>
+<td class="mono">query_contents</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Provides the Reverse Proxy with the correct name of the query_contents program file and where to find the file. By default, the Windows file is called query_contents.exe and the UNIX file is called query_contents.sh. By default, the Reverse Proxy looks for the file in the cgi_bin directory of the back-end Web server. Required for back-end Windows and UNIX Web servers.</td>
+</tr>
+<tr>
+<td class="mono">case_insensitive_url</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether the Reverse Proxy server treats URLs as case sensitive. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">windows_style_url</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Specifies whether Windows style URLs are supported. Valid value is "yes" or "no".</td>
+</tr>
+<tr>
+<td class="mono">ltpa_keyfile_password</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Password for the key file that is used to encrypt LTPA cookie data.</td>
+</tr>
+<tr>
+<td class="mono">https_port</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>HTTPS port of the back-end third-party server. Applicable when the junction type is ssl.</td>
+</tr>
+<tr>
+<td class="mono">http_port</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>HTTP port of the back-end third-party server. Applicable when the junction type is tcp.</td>
+</tr>
+<tr>
+<td class="mono">proxy_hostname</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The DNS host name or IP address of the proxy server. Applicable when the junction type is sslproxy.</td>
+</tr>
+<tr>
+<td class="mono">proxy_port</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The TCP port of the proxy server. Applicable when the junction type is tcpproxy.</td>
+</tr>
+<tr>
+<td class="mono">sms_environment</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Only applicable for virtual junctions. Specifies the replica set that sessions on the virtual junction are managed under. The replica set also provides the ability to group or separate log in sessions among multiple virtual hosts. If this option is not used to specify the replica set, the virtual host junction is automatically assigned to a replica set matching its virtual host name. For example, if the virtual host name is vhostA.example.com, the replica set is named vhostA.example.com. The replica set used for the virtual host junction must be present in the [replica-sets] stanza of the Reverse Proxy configuration file. This option cannot be used in a non-DSC environment.</td>
+</tr>
+<tr>
+<td class="mono">vhost_label</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Only applicable for virtual junctions. Causes a second virtual junction to share the protected object space with the initial virtual junction. This option is appropriate for junction pairs only (2 junctions with complementary protocols). The option does not support the association of more than 2 junctions.</td>
+</tr>
+<tr>
+<td class="mono">delegation_support</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>This option is valid only with junctions that were created with the type of ssl or sslproxy. Indicates single sign-on from a front-end Reverse Proxy server to a back-end Reverse Proxy server.</td>
+</tr>
+<tr>
+<td class="mono">scripting_support</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>Supplies junction identification in a cookie to handle script-generated server-relative URLs. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>policyJson</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of Policy. The valid values are unauthenticated, anyauthenticated, none, default or custom.</td>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the custom policy if the type is custom. </td>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the custom policy if the type is custom. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>createauthnJson</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of Oauth authentication. The valid values are default or oauth.</td>
+</tr>
+<tr>
+<td class="mono">oauth_introspection</td>
+<td class="mono">createoauthJson</td>
+<td>Yes</td>
+<td>The OAuth introspection settings if the type has been set as oauth. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>responseHeader</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the response header.</td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The value of the response header. </td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The value of the response header. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jwtConfig</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">header_name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the HTTP header that will contain the JWT.</td>
+</tr>
+<tr>
+<td class="mono">certificate</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The label of the personal certificate that will sign the JWT.</td>
+</tr>
+<tr>
+<td class="mono">claims</td>
+<td class="mono">jwtClaim[]</td>
+<td>No</td>
+<td>The list of claims to add to the JWT. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>createoauthJson</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">transport</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The transport type. The valid values are none, http, https or both.</td>
+</tr>
+<tr>
+<td class="mono">endpoint</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>This is the introspection endpoint which will be called to handle the token introspection.</td>
+</tr>
+<tr>
+<td class="mono">proxy</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The proxy, if any, used to reach the introspection endpoint.</td>
+</tr>
+<tr>
+<td class="mono">auth_method</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The method for passing the authentication data to the introspection endpoint. Valid values are client_secret_basic or client_secret_post.</td>
+</tr>
+<tr>
+<td class="mono">client_id</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The client identifier which is used for authentication with the external OAuth introspection endpoint.</td>
+</tr>
+<tr>
+<td class="mono">client_secret</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The client secret which is used for authentication with the external OAuth introspection endpoint. If the client Id is also specified a BA header will be generated from the client Id and secret.  If the client Id is not specified the client secret will be used as a bearer token.</td>
+</tr>
+<tr>
+<td class="mono">client_id_hdr</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The name of the HTTP header which contains the client identifier which is used to authenticate to the introspection endpoint. Only valid if client_id has not been set.</td>
+</tr>
+<tr>
+<td class="mono">token_type_hint</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A hint about the type of the token submitted for introspection.</td>
+</tr>
+<tr>
+<td class="mono">mapped_id</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A formatted string which is used to construct the Verify Identity Access principal name from elements of the introspection response. Claims can be added to the identity string, surrounded by '{}'.</td>
+</tr>
+<tr>
+<td class="mono">external_user</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>A boolean which is used to indicate whether the mapped identity should correspond to a known Verify Identity Access identity or not.</td>
+</tr>
+<tr>
+<td class="mono">response_attributes</td>
+<td class="mono">oauthAttribute[]</td>
+<td>Yes</td>
+<td>A list of rules indicating which parts of the json response should be added to the credential. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>jwtClaim</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of claim to add to the JWT. Valid values are either "text" for a literal text claim or "attr" for a credential attribute claim.</td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The value for the claim. If the type is "text" this will be the literal text that is added to the JWT. If the type is "attr" this will be the name of the credential attribute to add to the JWT. Credential attribute claims may include the wildcard characters "*" or "?" to map multiple attributes. Eg: AZN_CRED_*</td>
+</tr>
+<tr>
+<td class="mono">claim_name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the claim that is added to the JWT. For attr type claims this is optional and if not specified the claim name will be set as the name of the credential attribute. If the type is attr and the value contains a wildcard this field is invalid and if specified will result in an error. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>oauthAttribute</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">pos</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The position of this attribute in the ordered list of all attributes.</td>
+</tr>
+<tr>
+<td class="mono">action</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The action to perform for this attribute. Valid values are put and remove. Put will add the attribute to the response while remove will remote it from the response.</td>
+</tr>
+<tr>
+<td class="mono">attribute</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the attribute. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">PUT https://{appliance_hostname}/wga/apiac/resource/instance/default/server/scim?server_type=standard
+
+ PUT_DATA: {
+   "force":true,
+   "description":"SCIM Application",
+   "junction_point":"/scim",
+   "junction_type":"SSL",
+   "policy":{"type":"default"},
+   "authentication":{
+     "type":"oauth,
+     "oauth_introspection":{
+       "transport":"both",
+       "endpoint":"external.com/oauth",
+       "client_id":"admin",
+       "mapped_id":"{iss}/{sub}",
+       "external_user":true
+     }
+   },
+   "static_response_headers":[
+     {"name":"Access-Control-Allow-Origin", "value":"true"},
+     {"name":"Access-Control-Max-Age", "value":"600"}
+   ],
+   "jwt": {
+     "header_name":"iv-jwt",
+     "certiciate":"cert",
+     "claims": [
+       {"type":"attr", "value":"AZN_CRED_PRINCIPAL_NAME", "claim_name":"sub"}
+     ]
+   }
+ }
+
+</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">200 OK</pre>
+</div>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">200 OK</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Completing the First Steps Setup</h1>
+<div id="info">
+<div class="content">
+<p><doc> The first steps setup contains system level web services and configuration that must be completed before using the appliance. </doc></p>
+<p><doc> At any time during this process, the Firmware Settings APIs are available and can be used to determine the version of the security appliance. </doc></p>
+<p><doc> 	• Manage: System Settings &gt; Updates and Licensing &gt; Firmware Settings </doc></p>
+<p><doc> The first required step is to ensure that you have agreed to the Service Agreements. Requests to all configuration APIs will redirect to the Service Agreements API until it has been agreed to. </doc></p>
+<p><doc> 	• First Steps &gt; Service Agreements </doc></p>
+<p><doc> If FIPS mode is required on the security appliance, it must be set during the First Steps Setup. FIPS configuration cannot be changed once the First Steps Setup process is complete. </doc></p>
+<p><doc> Any changes to the FIPS configuration, including the Apply and Reboot step must be performed before setup is completed. </doc></p>
+<p><doc> 	• First Steps &gt; FIPS Configuration (if applicable) </doc></p>
+<p><doc> Once the Service Agreements and FIPS Configuration (if applicable) steps are completed, the First Steps Setup can be completed using the API described on this page. </doc></p>
+<p><doc> Optionally, the following APIs can also be used during the First Steps Setup: </doc></p>
+<p><doc> 	• Manage: System Settings &gt; Updates and Licensing &gt; Licenses </doc></p>
+<p><doc> 	• Manage: System Settings &gt; System Settings &gt; Snapshots </doc></p>
+<p><doc> 	• Manage: System Settings &gt; System Settings &gt; Administrator Settings </doc></p>
+<p><doc> 	• Manage: System Settings &gt; Network Settings &gt; Management Interfaces </doc></p>
+<p><doc> 	• Manage: System Settings &gt; Network Settings &gt; Application Interfaces </doc></p>
+<p><doc> 	• Manage: System Settings &gt; System Settings &gt; Date/Time </doc></p>
+<p><doc> To complete the First Steps Setup process, issue a PUT request to the setup complete endpoint. </doc></p>
+<p><doc> The LMI will restart automatically if required. If the LMI will not restart automatically, a response body containing lmi_restart with the value of 'false' is returned. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/setup_complete</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Accept</td>
+<td>application/json </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">PUT https://{appliance_hostname}/setup_complete</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>Success</p>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">lmi_restarting</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">If the LMI does not need to restart, this parameter will be returned with a value of false. If the LMI is restarting, the response will contain no JSON body. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">If no LMI restart is required:
+ 200 OK
+ {"lmi_restart": false}
+
+ If an LMI restart is NOT required, this web service will return no body.
+ 200 OK
+ no json body</pre>
+</div>
+<h3>Code: 302</h3>
+<div class="content">
+<p>If the service agreement has not yet been accepted, this API will return a redirect to the Service Agreements endpoint.</p>
+<h3>Response Example</h3>
+<pre class="filled">HTTP/1.1 302 Found
+ ...
+ Location: https://{appliance_hostname}/setup_service_agreements</pre>
+</div>
+</div>
+</body>
+</html>
