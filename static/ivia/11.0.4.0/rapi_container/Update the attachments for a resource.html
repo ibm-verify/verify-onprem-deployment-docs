@@ -1,0 +1,289 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update the attachments for a resource</h1>
+<div id="info">
+<div class="content"><p><doc>   To update the policy attachments for a resource, issue an HTTP PUT command on the  				     policy attachments policies resource URI. Specify the action query parameter to  					 indicate the type of change to the policy attachment. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/policyattachments/{policy_attachment_id}/policies</p>
+<div class="note note">
+<span class="notetitle"><b>Note</b></span>
+ To determine the policy_attachment_id value of the policy attachment to be updated, issue an HTTP GET command on the
+ policy attachments resource URI:  https://{appliance_hostname}/iam/access/v8/policyattachments/.
+ </div>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">policy_attachment_id</td>
+<td>The system-assigned policy attachment ID value.</td>
+</tr>
+<tr>
+<td class="mono">action</td>
+<td>Indicates the type of change to the policy attachment.  Valid values are 'add', 'remove', 'force_remove', or 'set'. Specify an array of attachments (policies, policy sets, and definitions) to be added, removed, or set as the new list of attachments for this resource. 'set' replaces what is currently assigned to the resource with the new list.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">attachments</td>
+<td class="mono">attachment[]</td>
+<td>No</td>
+<td>Array of attachment objects to be added, removed, or set for access to the resource. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>attachment</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Internally assigned ID value of the policy, policy set, or API protection definition to be attached to the resource.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of attachment.  Values include 'policy', 'policyset', or 'definition'. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ Add policy set with ID 2 to the policy attachment with ID 4:
+
+ https://{appliance_hostname}/iam/access/v8/policyattachments/4/policies
+ ?action=add
+
+ PUT_DATA: [
+ {
+ "id":"2",
+ "type":"policyset"
+ }
+ ]
+
+ Add policies with ID 5 and 12 to the policy attachment with ID 4:
+
+ https://{appliance_hostname}/iam/access/v8/policyattachments/4/policies
+ ?action=add
+
+ PUT_DATA: [
+ {
+ "id":"5",
+ "type":"policy"
+ },
+ {
+ "id":"12",
+ "type":"policy"
+ }
+ ]
+
+
+ Remove policy with ID 5 from the policy attachment with ID 4:
+
+ https://{appliance_hostname}/iam/access/v8/policyattachments/4/policies
+ ?action=remove
+
+ PUT_DATA: [
+ {
+ "id":"5",
+ "type":"policy"
+ }
+ ]
+
+ For policy attachment with ID 2, set policy with ID 1 and policy set
+ with ID 3 as its attachments:
+
+ https://{appliance_hostname}/iam/access/v8/policyattachments/2/policies
+ ?action=set
+
+ PUT_DATA: [
+ {
+ "id":"1",
+ "type":"policy"
+ },
+ {
+ "id":"3",
+ "type":"policyset"
+ }
+ ]
+
+ Note:  To determine the policy ID values to use, issue an HTTP GET command
+        on the policies resource URI:
+        https://{appliance_hostname}/iam/access/v8/policies/.
+        To determine the policy set ID values to use, issue an HTTP GET
+        command on the policy sets URI:
+        https://{appliance_hostname}/iam/access/v8/policysets/.
+
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>No content returned.  The request was successful.</p>
+<h3>Response Example</h3>
+<pre class="filled">204 NO CONTENT</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

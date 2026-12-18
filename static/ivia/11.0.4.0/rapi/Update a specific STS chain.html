@@ -1,0 +1,454 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update a specific STS chain</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To update the settings of an existing STS chain, issue an HTTP PUT command on the   					 STS chain resource URI specifying the ID of the STS chain to be updated.   </doc></p>
+<p><doc>   Note: For the changes to take effect, they must be deployed as                           described in the Configuration changes commit process. </doc></p>
+<p><doc>   Note: More details regarding each STS module specific parameters can be found                          in this Knowledge Center documentation:                          http://www-01.ibm.com/support/knowledgecenter/SSPREK_9.0.0/com.ibm.isam.doc/config/concept/Tokenmodulepropertiesoverview.html?lang=en </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/sts/chains/{sts_chain_instance_id}</p>
+<div class="note note">
+<span class="notetitle"><b>Note</b></span>
+ To determine the instance_id value of the attribute to be updated, issue an HTTP GET command on the
+ STS module instance resource URI:  https://{appliance_hostname}/iam/access/v8/sts/chains/.
+ </div>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">sts_chain_instance_id</td>
+<td>The system-assigned STS chain ID value.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A friendly name for the STS Chain</td>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A description of the STS Chain</td>
+</tr>
+<tr>
+<td class="mono">chainId</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The Id of the STS Chain Template that is referenced by this STS Chain</td>
+</tr>
+<tr>
+<td class="mono">requestType</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of request to associate with this chain. The request is one of the types that are supported by the WS-Trust specification</td>
+</tr>
+<tr>
+<td class="mono">tokenType</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The STS module type to map a request message to an STS Chain Template</td>
+</tr>
+<tr>
+<td class="mono">xPath</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The custom lookup rule in XML Path Language to map a requet message to an STS Chain Template</td>
+</tr>
+<tr>
+<td class="mono">signResponses</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether to sign the Trust Server SOAP response messages</td>
+</tr>
+<tr>
+<td class="mono">signatureKey</td>
+<td class="mono">stsChainKeyIdentifier</td>
+<td>Yes</td>
+<td>The key to sign the Trust Server SOAP response messages</td>
+</tr>
+<tr>
+<td class="mono">validateRequests</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether requires a signature on the received SOAP request message that contains the RequestSecurityToken message</td>
+</tr>
+<tr>
+<td class="mono">validationKey</td>
+<td class="mono">stsChainKeyIdentifier</td>
+<td>Yes</td>
+<td>The key to validate the received SOAP request message</td>
+</tr>
+<tr>
+<td class="mono">sendValidationConfirmation</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether to send signature validation confirmation</td>
+</tr>
+<tr>
+<td class="mono">issuer</td>
+<td class="mono">stsChainQNameAddress</td>
+<td>Yes</td>
+<td>The issuer of the token</td>
+</tr>
+<tr>
+<td class="mono">appliesTo</td>
+<td class="mono">stsChainQNameAddress</td>
+<td>Yes</td>
+<td>The scope of the token</td>
+</tr>
+<tr>
+<td class="mono">properties</td>
+<td class="mono">stsChainProperties</td>
+<td>Yes</td>
+<td>The properties for all modules within the STS Chain Template referenced in the STS Chain </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>stsChainKeyIdentifier</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">keyAlias_db</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The keystore name of the key</td>
+</tr>
+<tr>
+<td class="mono">keyAlias_cert</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The label of the key</td>
+</tr>
+<tr>
+<td class="mono">includeCertificateData</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether to include the BASE64 encoded certificate data with your signature</td>
+</tr>
+<tr>
+<td class="mono">includePublicKey</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether to include the public key with the signature</td>
+</tr>
+<tr>
+<td class="mono">includeSubjectKeyIdentifier</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether to include the X.509 subject key identifier with the signature</td>
+</tr>
+<tr>
+<td class="mono">includeIssuerDetails</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether to include the issuer name and the certificate serial number with the signature</td>
+</tr>
+<tr>
+<td class="mono">includeSubjectName</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether to include the subject name with the signature </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>stsChainQNameAddress</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">address</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The URI of the company or enterprise</td>
+</tr>
+<tr>
+<td class="mono">portTypeNamespace</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The namespace URI part of a qualified name for a Web service port type</td>
+</tr>
+<tr>
+<td class="mono">portTypeName</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The local part of a qualified name for a Web service port type</td>
+</tr>
+<tr>
+<td class="mono">serviceNamespace</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The namespace URI part of a qualified name for a Web service</td>
+</tr>
+<tr>
+<td class="mono">serviceName</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>The local part of a qualified name for a Web service </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>stsChainProperties</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">partner</td>
+<td class="mono">stsChainPropertyItem[]</td>
+<td>Yes</td>
+<td>The partner properties for all modules within the STS Chain Template referenced in the STS Chain<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">self</td>
+<td class="mono">stsChainPropertyItem[]</td>
+<td>Yes</td>
+<td>The self properties for all modules within the STS Chain Template referenced in the STS Chain <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>stsChainPropertyItem</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the configuration property</td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String[]</td>
+<td>No</td>
+<td>The values of the configuration property <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ Update the configuration of the STS chain 'Example Chain' with the chain id example_chain_id.
+ All the required fields should be included in the PUT_DATA with the values updated where needed.  
+ 
+ PUT https://{appliance_hostname}/iam/access/v8/sts/chains/example_chain_id
+ 
+ PUT_DATA: {
+	   "name" : "STS Chain name",
+	   "description" : "STS Chain description",
+	   "chainId" : "STS Chain Template id",
+	   "requestType" : "http://schemas.xmlsoap.org/ws/2005/02/trust/Validate",
+	   "appliesTo" : {
+	      "address" : "UNIQUE ADDRESS for appliedto"
+	   },
+	   "issuer" : {
+	      "address" : "UNIQUE ADDRESS for issuer"
+	   },
+	   "validateRequests" : false,
+	   "sendValidationConfirmation" : false,
+	   "signResponses" : false,
+	   "properties" : {
+	      "self" : [
+           {
+              "name": "SelfPropertyName1",
+              "value": [
+                 "SelfPropertyValue1"
+              ]
+           }
+        ],
+	      "partner" : [
+           {
+              "name": "PartnerPropertyName1",
+              "value": [
+                 "PartnerPropertyValue1"
+              ]
+           }
+	      ]
+	   }
+ }
+ 
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>No content returned.  The request was successful.</p>
+<h3>Response Example</h3>
+<pre class="filled">204 NO CONTENT</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

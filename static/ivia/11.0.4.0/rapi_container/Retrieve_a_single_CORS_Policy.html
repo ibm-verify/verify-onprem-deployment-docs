@@ -1,0 +1,236 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieve a single CORS Policy</h1>
+<div id="info">
+<div class="content"><p><doc> To retrieve a single CORS Policy with the RESTful web service, issue an HTTP GET command on the CORS Policy resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/wga/apiac/cors/{cors_policy_name}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">cors_policy_name</td>
+<td>The name of the CORS Policy.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">GET https://{appliance_hostname}/wga/apiac/cors/WebSEAL-API</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of this CORS policy.</td>
+</tr>
+<tr>
+<td class="mono desc20">allowed_origins</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">An array of origins which are allowed to make cross origin requests to this resource. A value of * indicates that any origin will be allowed.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">allow_credentials</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Controls whether or not the Access-Control-Allow-Credentials header will be set.</td>
+</tr>
+<tr>
+<td class="mono desc20">exposed_headers</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">The values populated in the Access-Control-Expose-Headers header.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">handle_preflight</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Indicates whether or not the Reverse Proxy is handling pre-flight requests.</td>
+</tr>
+<tr>
+<td class="mono desc20">allowed_methods</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">The methods permitted in pre-flight requests and the subsequent Access-Control-Allow-Methods header. This option only relates to pre-flight requests handled by the Reverse Proxy.  Methods are case sensitive and simple methods (eg: GET, HEAD and POST) are always implicitly allowed.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">allowed_headers</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">The headers permitted in pre-flight requests and the subsequent Access-Control-Allow-Headers header. This option only relates to pre-flight requests handled by the Reverse Proxy.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">max_age</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The Access-Control-Max-Age header added to pre-flight requests. If set to zero, the header will not be added to pre-flight responses. If set to -1, clients will be told not to cache at all. This option only relates to pre-flight requests handled by the Reverse Proxy. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">200 ok
+{
+  "name": "WebSEAL-API",
+  "allowed_origins": [
+    "https://webseal.ibm.com",
+    "https://webseal.ibm.com:9443",
+    "http://static.webseal.ibm.com",
+    "http://static.webseal.ibm.com:9080"
+  ],
+  "allow_credentials": true,
+  "exposed_headers": [
+    "X-ISAM-VERSION",
+    "X-ISAM-KEY"
+  ],
+  "handle_preflight": true,
+  "allowed_methods": [
+    "retry", 
+    "IBMPost", 
+    "Remove"
+  ],
+  "allowed_headers": [
+    "X-ISAM-MODE",
+    "Content-type"
+  ],
+  "max_age": 86400
+}</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

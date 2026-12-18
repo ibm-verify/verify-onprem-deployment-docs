@@ -1,0 +1,247 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving all statistics components and details</h1>
+<div id="info">
+<div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP GET command on the Reverse Proxy statistics resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/wga/reverseproxy/{instance_id}/statistics</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">instance_id</td>
+<td>ID of the relevant instance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+ GET https://{appliance_hostname}/wga/reverseproxy/{instance_id}/statistics
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">The statistics component identifier.</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The statistics component name.</td>
+</tr>
+<tr>
+<td class="mono desc20">status</td>
+<td class="mono desc20">String</td>
+<td class="desc">The current statistics status for this component. Can be either on or off.</td>
+</tr>
+<tr>
+<td class="mono desc20">file_size</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The current accumulated size of the statistics log file and all rollover files for this component in bytes.</td>
+</tr>
+<tr>
+<td class="mono desc20">interval</td>
+<td class="mono desc20">String</td>
+<td class="desc">The time interval between reports of information in the format hours:minutes:seconds.</td>
+</tr>
+<tr>
+<td class="mono desc20">count</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The number of entries that is sent to the log file.</td>
+</tr>
+<tr>
+<td class="mono desc20">flush_interval</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The number of seconds between the flushing of cached records to the log file. This property exists only if the status is on.</td>
+</tr>
+<tr>
+<td class="mono desc20">rollover size</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The maximum file size (in bytes) before the file is rolled-over. This property exists only if the status is on.</td>
+</tr>
+<tr>
+<td class="mono desc20">max_rollover_files</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The maximum number of rollover files to be kept on disk. This parameter is optional. If not specified, all rollover files will be kept.</td>
+</tr>
+<tr>
+<td class="mono desc20">compress</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether the rollover files should be compressed. This parameter is optional. If not specified the rollover files will not be compressed. </td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h3>Response Example</h3>
+<pre class="filled">
+ [{
+ "id": "statistics_component",
+ "name": "statistics_component",
+ "status": "on/off",
+ "file_size": "512",
+ "interval":"interval",
+ "count":"number_of_entries",
+ "flush_interval":"flush_interval",
+ "rollover_size":"rollover_size",
+ "max_rollover_files":"max_rollover_files"
+ "compress":false
+ },
+ {
+ "id": "statistics_component2",
+ "name": "statistics_component2",
+ "status": "on/off",
+ "file_size": "1024",
+ "interval":"interval",
+ "count":"number_of_entries",
+ "flush_interval":"flush_interval",
+ "rollover_size":"rollover_size",
+ "max_rollover_files":"max_rollover_files"
+ "compress":false
+ },
+ {
+ ....
+ }]
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

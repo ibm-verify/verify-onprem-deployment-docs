@@ -1,0 +1,272 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving a summary of Reverse Proxy health</h1>
+<div id="info">
+<div class="content">
+<p><doc> To retrieve a summary of the health of all configured Reverse Proxy instance using the web service, issue an HTTP GET command on the resource URI. </doc></p>
+<p><doc> The health states are represented as an integer. Their valid states include: 0 Healthy, 1 Unhealthy, 2 Warning </doc></p>
+<p><doc> An item is considered Healthy or Unhealthy if all children Junctions and Servers are Healthy or Unhealthy.  A warning is returned for items which contain a mixture of Healthy and Unhealthy Junction/Servers. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/wga/widgets/health.json</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">GET https://{appliance_hostname}/wga/widgets/health.json</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">items</td>
+<td class="mono desc20">Reverse Proxy Instance Health[]</td>
+<td class="desc">The nodes containing the Reverse Proxy instances and their health.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">label</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the element containing the human readable label for each node.</td>
+</tr>
+<tr>
+<td class="mono desc20">identifier</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the element containing the unique identifier for each node. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Reverse Proxy Instance Health Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Reverse Proxy Instance name. (Can be used as a unique identifier)</td>
+</tr>
+<tr>
+<td class="mono desc20">label</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Reverse Proxy Instance name.</td>
+</tr>
+<tr>
+<td class="mono desc20">health</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The overall health for this Reverse Proxy instance.</td>
+</tr>
+<tr>
+<td class="mono desc20">children</td>
+<td class="mono desc20">Junction Health[]</td>
+<td class="desc">Nodes containing information about the junctions configured on this Reverse Proxy instance. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Junction Health Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Reverse Proxy Instance name and junction label. (Can be used as a unique identifier)</td>
+</tr>
+<tr>
+<td class="mono desc20">label</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Junction label.</td>
+</tr>
+<tr>
+<td class="mono desc20">health</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The overall health for this Reverse Proxy junction.</td>
+</tr>
+<tr>
+<td class="mono desc20">children</td>
+<td class="mono desc20">Junctioned Server Health[]</td>
+<td class="desc">Nodes containing information about the back-end servers for this junction. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Junctioned Server Health Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The Reverse Proxy Instance name, junction label, server IP/hostname and port. (Can be used as a unique identifier)</td>
+</tr>
+<tr>
+<td class="mono desc20">label</td>
+<td class="mono desc20">String</td>
+<td class="desc">The back-end server hostname/IP address and port.</td>
+</tr>
+<tr>
+<td class="mono desc20">health</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The health of this back-end server. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">200 ok
+ 
+ In this example: 
+ 
+ - the default instance is 'Healthy', as all junctions and junctioned servers are Healthy
+ - the default2 instance is 'Warning', as only some junctions and junctioned servers are Healthy.
+ - the default3 instance is 'Unhealthy'. It is stopped, so no junction information is returned.
+ - the default4 instance is 'Unhealthy'. It is running, but all junctions and junctioned servers are Unhealthy.
+ 
+ {
+   "items": [
+     {
+       "name": "default",
+       "children": [
+         {
+           "name": "default/",
+           "label": "/",
+           "health": "0"
+         },
+         {
+           "name": "default/test",
+           "children": [
+             {
+               "name": "default/test10.251.210.10:80",
+               "label": "10.251.210.10:80",
+               "health": "0"
+             }
+           ],
+           "label": "/test",
+           "health": "0"
+         }
+       ],
+       "label": "default",
+       "health": "0"
+     },
+     {
+       "name": "default2",
+       "children": [
+         {
+           "name": "default2/",
+           "label": "/",
+           "health": "0"
+         },
+         {
+           "name": "default2/test",
+           "children": [
+             {
+               "name": "default2/test10.251.210.10:80",
+               "label": "10.251.210.10:80",
+               "health": "1"
+             }
+           ],
+           "label": "/test",
+           "health": "1"
+         }
+       ],
+       "label": "default2",
+       "health": "2"
+     },
+     {
+       "name": "default3",
+       "children": [],
+       "label": "default3",
+       "health": "1"
+     },
+     {
+       "name": "default4",
+       "children": [
+         {
+           "name": "default4/",
+           "label": "/",
+           "health": "1"
+         },
+         {
+           "name": "default4/test",
+           "children": [
+             {
+               "name": "default4/test10.251.210.10:80",
+               "label": "10.251.210.10:80",
+               "health": "1"
+             }
+           ],
+           "label": "/test",
+           "health": "1"
+         }
+       ],
+       "label": "default4",
+       "health": "1"
+     },
+   ],
+   "label": "name",
+   "identifier": "name"
+ }</pre>
+</div>
+</div>
+</body>
+</html>

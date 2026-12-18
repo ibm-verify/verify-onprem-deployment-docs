@@ -1,0 +1,300 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieve a list of obligations</h1>
+<div id="info">
+<div class="content"><p><doc>   To retrieve information on existing obligations, issue an HTTP  				     GET command on the obligations resource URI. Qualify the list returned  				     by specifying one or more query parameters: sortBy or filter. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/obligations/</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">sortBy</td>
+<td>(Optional) The response field name that the returned data is sorted by. Precede the field name with a plus sign (+) for ascending order and a minus sign (-) for descending order.  Separate multiple field names by a comma. For example: sortBy=+fieldA or sortBy=-fieldB</td>
+</tr>
+<tr>
+<td class="mono">filter</td>
+<td>(Optional) One or more filter-statements, where filter-statement consists of &lt;name&gt;, &lt;operator&gt;, or &lt;expression&gt;. The &lt;name&gt; is the field name to apply the filter to. The &lt;operator&gt; is one of the following comparator operators: equals, gt, ge, lt, le, notequal, startswith, endswith, contains, or containsignorecase. The &lt;expression&gt; indicates the value to be included in the results. Multiple filter-statements can be combined with ' and '. The filter must be URL-safe encoded. For example: filter=fieldA%20contains%20scr%20and%20fieldB%20gt%205.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+ Retrieve a list of existing obligations sorted ascendingly by name:
+
+ GET https://{appliance_hostname}/iam/access/v8/obligations/?sortBy=+name
+
+ Retrieve the obligations that are used for registering devices sorted alphabetically:
+
+ GET https://{appliance_hostname}/iam/access/v8/obligations/
+ ?filter=obligationURI%20contains%20device&amp;sortBy=+name
+
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Range:items n-nn/nnn</td>
+<td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">Internally assigned ID value of the obligation.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">A description of the obligation.</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">A unique name for the obligation.</td>
+</tr>
+<tr>
+<td class="mono desc20">parameters</td>
+<td class="mono desc20">obligationParameter[]</td>
+<td class="desc">Array of parameters associated with the obligation.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">"Obligation"</td>
+</tr>
+<tr>
+<td class="mono desc20">obligationURI</td>
+<td class="mono desc20">String</td>
+<td class="desc">The identifier of the obligation that is used in generated XACML.</td>
+</tr>
+<tr>
+<td class="mono desc20">predefined</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">True, if the obligation is predefined and ships with the product; false, if the obligation is custom defined. Predefined obligations cannot be modified or deleted.</td>
+</tr>
+<tr>
+<td class="mono desc20">typeId</td>
+<td class="mono desc20">String</td>
+<td class="desc">The obligation type id that the obligation is based on.</td>
+</tr>
+<tr>
+<td class="mono desc20">properties</td>
+<td class="mono desc20">obligationProperty[]</td>
+<td class="desc">Array of properties associated with the obligations. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h4>obligationParameter Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">A unique name for the parameter.</td>
+</tr>
+<tr>
+<td class="mono desc20">label</td>
+<td class="mono desc20">String</td>
+<td class="desc">Label for the parameter.</td>
+</tr>
+<tr>
+<td class="mono desc20">datatype</td>
+<td class="mono desc20">String</td>
+<td class="desc">Data type for the parameter. Valid values are 'Boolean', 'Date', 'Double', 'Integer', 'String', 'Time', or 'X500Name'. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>obligationProperty Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">key</td>
+<td class="mono desc20">String</td>
+<td class="desc">A unique key for the property.</td>
+</tr>
+<tr>
+<td class="mono desc20">value</td>
+<td class="mono desc20">String</td>
+<td class="desc">The value for the property </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ [
+ {"id":"9",
+ "description":"Notify department QSA about all devices registered.",
+ "name":"Notify Device Registered",
+ "parameters":[{"name":"userid","label":"userid","datatype":"String"}],
+ "type":"Obligation",
+ "obligationURI":"urn:XXX:security:obligation:notify_device_register",
+ "predefined":false,
+ "typeId":"1",
+ "properties":[]
+ },
+ {
+ "id":"1",
+ "description":"Register a device",
+ "name":"Register Device",
+ "parameters":[],
+ "type":"Obligation",
+ "obligationURI":"urn:ibm:security:obligation:register_device",
+ "predefined":true,
+ "typeId":"2",
+ "properties":[]
+ }
+ ]
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieve a list of resources in a protected object space</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To retrieve a list of containers and resources in a protected object space,  				  issue an HTTP POST command on the policy attachments pdadmin resource URI.  In the POST  				  DATA, specify the command "object list" and provide the fully-qualified name of the object                    space path. This command only returns all resources and containers directly associated                    with the specified path. </doc></p>
+<p><doc>   A protected object space is the logical and hierarchical portrayal                    of resources that belong to a domain.  It consists of resource objects                    and container objects.  Security policy can be applied to both resource                    and container objects. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/policyattachments/pdadmin</p>
+<div class="note note">
+<span class="notetitle"><b>Note</b></span> If an authentication failure message is returned, issue an HTTP POST command on the
+                policy attachments pdadmin resource URI.  Specify the command "setCredential" and the
+                username and password to login to the Verify Identity Access in the POST DATA.</div>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+ Retrieve a list of web containers in WebSEAL:
+
+ POST https://{appliance_hostname}/iam/access/v8/policyattachments/pdadmin
+
+ POST_DATA: {
+ "command":"object list",
+ "object":"/WebSEAL"
+ }
+
+ Retrieve a list of containers and resources in the reverse proxy DTest1:
+
+ POST https://{appliance_hostname}/iam/access/v8/policyattachments/pdadmin
+
+ POST_DATA: {
+ "command":"object list",
+ "object":"/WebSEAL/myServer-DTest1"
+ }
+
+ Retrieve a list of containers and resources in the WebSEAL
+ junction benefits/medical:
+
+ POST_DATA: {
+ "command":"object list",
+ "object":"/WebSEAL/myServer-jct/benefits/medical"
+ }
+
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Range:items n-nn/nnn</td>
+<td>Indicates which records out of the total number of records were returned in a format similar to the following example: items 0-49/100. </td>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">object</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">List of resource and container objects in the queried object space. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ [
+ {
+ "object":"/WebSEAL/myServer-DTest1/icons"
+ },
+ {
+ "object":"/WebSEAL/myServer-DTest1/index.html"
+ },
+ {
+ "object":"/WebSEAL/myServer-DTest1/pics"
+ }
+ ]
+
+ </pre>
+</div>
+<h3>Code: 204</h3>
+<div class="content">
+<p>No content returned. The Policy Server has not been configured.</p>
+<h3>Response Example</h3>
+<pre class="filled">
+ 204 No Content
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

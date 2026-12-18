@@ -1,0 +1,230 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving a service</h1>
+<div id="info">
+<div class="content"><p><doc> To complete the operation with the RESTful web service, issue an HTTP GET command on the FELB service resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/isam/felb/configuration/services/{service_name}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">service_name</td>
+<td>Name of the service to retrieve configuration attributes for</td>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">GET https://{appliance_hostname}/isam/felb/configuration/services/{service_name}</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">enabled</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Specifies whether the new service is enabled.</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the name of the new service.</td>
+</tr>
+<tr>
+<td class="mono desc20">address</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the IP address that connects this service to the public network.</td>
+</tr>
+<tr>
+<td class="mono desc20">port</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Specifies the port on which this service listens.</td>
+</tr>
+<tr>
+<td class="mono desc20">netmask</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the network mask to be applied to the IP address for the service.</td>
+</tr>
+<tr>
+<td class="mono desc20">interface</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the appliance interface on which the new service connects to the public network. The value must be one of the application interface names (1.1, 1.2, etc.).</td>
+</tr>
+<tr>
+<td class="mono desc20">scheduler</td>
+<td class="mono desc20">String</td>
+<td class="desc">Specifies the scheduling algorithm for distributing jobs to the real servers. The choices are: round-robin, static-round-robin, least-conn, source-hash.</td>
+</tr>
+<tr>
+<td class="mono desc20">health_check_interval</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Specifies the number of seconds between consecutive health checks of a server.</td>
+</tr>
+<tr>
+<td class="mono desc20">rise</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Specifies the number of consecutive successful health checks before a server is considered active.</td>
+</tr>
+<tr>
+<td class="mono desc20">fall</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">Specifies the number of consecutive unsuccessful health checks before a server is considered inactive. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">200 ok
+
+ {
+ "enabled":"true/false",
+ "name":"service name",
+ "address":"1.1.1.1",
+ "port":"2000",
+ "netmask":"255.255.255.0",
+ "interface":"1.1",
+ "scheduler":"round-robin",
+ "health_check_interval":"30",
+ "rise":"10",
+ "fall":"10"
+ }</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

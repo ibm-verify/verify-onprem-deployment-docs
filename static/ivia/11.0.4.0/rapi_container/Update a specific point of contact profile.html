@@ -1,0 +1,373 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update a specific point of contact profile</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To update the settings of an existing point of contact profile,                    issue an HTTP PUT command on the point of contact profile resource                    URI specifying the ID of the profile to be updated. </doc></p>
+<p><doc>   Note: For the changes to take effect, they must be                    deployed as described in the Configuration changes                    commit process. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/poc/profiles/{id}</p>
+<div class="note note">
+<span class="notetitle"><b>Note</b></span>
+ To determine the id value of the point of contact profile to be updated,
+ issue an HTTP GET command on the point of contact profile resource URI:
+ https://{appliance_hostname}/iam/access/v8/poc/profiles/.
+ </div>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td>The system-assigned point of contact profile identifier.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type: application/json</td>
+<td>Media type sent. </td>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A meaningful name to identify this point of contact profile.</td>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A description of the point of contact profile.</td>
+</tr>
+<tr>
+<td class="mono">authenticateCallbacks</td>
+<td class="mono">PocCallback[]</td>
+<td>Yes</td>
+<td>An array of callbacks for authentication.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">signInCallbacks</td>
+<td class="mono">PocCallback[]</td>
+<td>Yes</td>
+<td>An array of callbacks for sign in.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">localIdCallbacks</td>
+<td class="mono">PocCallback[]</td>
+<td>Yes</td>
+<td>An array of callbacks for local identity.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">signOutCallbacks</td>
+<td class="mono">PocCallback[]</td>
+<td>Yes</td>
+<td>An array of callbacks for sign out.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">authnPolicyCallbacks</td>
+<td class="mono">PocCallback[]</td>
+<td>Yes</td>
+<td>An array of callbacks for authentication policy. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>PocCallback</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">index</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>A number reflects the position in the callbacks array.</td>
+</tr>
+<tr>
+<td class="mono">moduleReferenceId</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The module ID referened in the callback. It must be one of the supported module IDs.</td>
+</tr>
+<tr>
+<td class="mono">parameters</td>
+<td class="mono">PocCallbackParameter[]</td>
+<td>Yes</td>
+<td>The parameters used by the callback. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>PocCallbackParameter</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the parameter.</td>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The value of the parameter. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ PUT https://{appliance_hostname}/iam/access/v8/poc/profiles/uuid3f1d4b94-013d-15c0-b5d0-dbdbece43d22
+
+ PUT_DATA: 
+ {
+ "name":"MyPoCProfile",
+ "description":"MyPoCProfile description",
+ "authenticateCallbacks": 
+ [
+ {
+ "index": 0,
+ "moduleReferenceId": "websealPocAuthenticateCallback",
+ "parameters": 
+ [
+ {
+	"name": "authentication.level",
+	"value": "1"
+ }
+ ]
+ }
+ ],
+ "signInCallbacks": 
+ [
+ {
+ "index": 0,
+ "moduleReferenceId": "websealPocSignInCallback",
+ "parameters": 
+ [
+ {
+	"name": "fim.user.response.header.name",
+	"value": "am-fim-eai-user-id"
+ }
+ ]
+ }
+ ],
+ "localIdCallbacks": 
+ [
+ {
+ "index": 0,
+ "moduleReferenceId": "websealPocLocalIdentityCallback",
+ "parameters": 
+ [
+ {
+	"name": "fim.cred.request.header.name",
+	"value": "iv-creds"
+ }
+ ]
+ }
+ ],
+ "signOutCallbacks": 
+ [
+ {
+ "index": 0,
+ "moduleReferenceId": "websealPocSignOutCallback",
+ "parameters": 
+ [
+ {
+	"name": "fim.user.session.id.request.header.name",
+	"value": "user_session_id"
+ }
+ ]
+ }
+ ],
+ "authnPolicyCallbacks": 
+ [
+ {
+ "index": 0,
+ "moduleReferenceId": "genericPocAuthnPolicyCallback",
+ "parameters": 
+ [
+ {
+	"name": "authentication.level",
+	"value": "1"
+ }
+ ]
+ }
+ ]
+ }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>No content returned.  The request was successful.</p>
+<h3>Response Example</h3>
+<pre class="filled">204 NO CONTENT</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

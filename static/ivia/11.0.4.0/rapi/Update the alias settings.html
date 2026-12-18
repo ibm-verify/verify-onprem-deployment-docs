@@ -1,0 +1,93 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Update the alias settings</h1>
+<div id="info">
+<div class="content"><p><doc>   To update information Alias database settings. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/alias_settings</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table><tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr></table>
+<h3>Request Headers</h3>
+<table><tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr></table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">aliasDBType</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The alias database type, JDBC or LDAP.</td>
+</tr>
+<tr>
+<td class="mono">properties</td>
+<td class="mono">ldappropertiesJSON</td>
+<td>No</td>
+<td>LDAP connection properties. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>ldappropertiesJSON</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">aliasLDAPConnection</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The LDAP server connection name.</td>
+</tr>
+<tr>
+<td class="mono">aliasLDAPBaseDN</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The baseDN to search for the user entry </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+  Update alias settings 
+ 
+  PUT https://{appliance_hostname}/iam/access/v8/alias_settings
+ 	Update alias database to JDBC.
+  PUT_DATA: {
+  	{
+ 		"aliasDBType": "JDBC"
+  	}
+  }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>No content returned.  The request was successful.</p>
+<h3>Response Example</h3>
+<pre class="filled">204 NO CONTENT</pre>
+</div>
+</div>
+</body>
+</html>

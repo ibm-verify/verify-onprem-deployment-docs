@@ -1,0 +1,389 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Get All Container Configurations</h1>
+<div id="info">
+<div class="content">
+<p><doc>      Get all known deployment properties for all managed containers. </doc></p>
+<p><doc> Warning: This API does not function without installing the Appliance Container Extension                  from the IBM Security App Exchange. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/isam/container_ext/container</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+      GET https://{appliance_hostname}/isam/container_ext/container
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">Appliance generated unique identifier for this container deployment.</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">Name of the managed container.</td>
+</tr>
+<tr>
+<td class="mono desc20">image</td>
+<td class="mono desc20">String</td>
+<td class="desc">Container image deployed.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">Container deployment metadata type.</td>
+</tr>
+<tr>
+<td class="mono desc20">ephemeral</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Value indicates if an alternative entrypoint has been given.</td>
+</tr>
+<tr>
+<td class="mono desc20">ports</td>
+<td class="mono desc20">containerPortMap[]</td>
+<td class="desc">Mapping between container ports and host ports.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">volumes</td>
+<td class="mono desc20">containerVolumeMap[]</td>
+<td class="desc">Container volume mount properties<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">env</td>
+<td class="mono desc20">containerEnvMap[]</td>
+<td class="desc">Container environment variable properties.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">secrets</td>
+<td class="mono desc20">containerSecret[]</td>
+<td class="desc">A list of secrets which are referenced by the container.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">logging</td>
+<td class="mono desc20">containerLogging</td>
+<td class="desc">Container logfile rollover properties.</td>
+</tr>
+<tr>
+<td class="mono desc20">target-state</td>
+<td class="mono desc20">String</td>
+<td class="desc">Requested state of the containers.</td>
+</tr>
+<tr>
+<td class="mono desc20">state</td>
+<td class="mono desc20">containerState</td>
+<td class="desc">Properties for current container state. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>containerPortMap Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">Name of the Metadata port mapping being forwarded to the host appliance.</td>
+</tr>
+<tr>
+<td class="mono desc20">value</td>
+<td class="mono desc20">String</td>
+<td class="desc">Host port to map to. This can optionally include an interface address. for example, "192.168.42.201:30443" </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>containerVolumeMap Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">Name of Metadata volume mount point.</td>
+</tr>
+<tr>
+<td class="mono desc20">value</td>
+<td class="mono desc20">String</td>
+<td class="desc">Id of the volume being mounted. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>containerEnvMap Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">Name of environment variable to create.</td>
+</tr>
+<tr>
+<td class="mono desc20">value</td>
+<td class="mono desc20">String</td>
+<td class="desc">Value of environment variable. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>containerSecret Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the secret.</td>
+</tr>
+<tr>
+<td class="mono desc20">target</td>
+<td class="mono desc20">String</td>
+<td class="desc">The target for the secret (either a filename or an environment variable, distinguished by embedded '/' characters). </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>containerLogging Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">max_files</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The maximum number of roll-over log files to keep. If a value is not specified, the default of 10 (10 files) will be used.</td>
+</tr>
+<tr>
+<td class="mono desc20">max_size</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The maximum size of a log file, in megabytes, before it will be rolled over.  If a value is not specified, the default of 10 (10MB) will be used. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>containerState Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">container-id</td>
+<td class="mono desc20">String</td>
+<td class="desc">64 character container id generated by the container runtime.</td>
+</tr>
+<tr>
+<td class="mono desc20">container-running</td>
+<td class="mono desc20">String</td>
+<td class="desc">Boolean value of whether the container is running.</td>
+</tr>
+<tr>
+<td class="mono desc20">container-image-id</td>
+<td class="mono desc20">String</td>
+<td class="desc">64 character image id generated by container runtime. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+  [
+    {
+      "id": "5fedc3d8-3d6b-11ee-87d8-5254003b7b74",
+      "name": "iag-deployment",
+      "type": "ibm-application-gateway",
+      "image": "icr.io/ibmappgateway/ibm-application-gateway:23.04",
+      "target-state": "running",
+      "ephemeral": false,
+      "ports": [
+        {
+          "name": "https",
+          "value": 30443
+        },
+        {
+          "name": "http",
+          "value": 30080
+        }
+      ],
+      "volumes": [
+        {
+          "name": "configuration",
+          "value": "config.volume"
+        }
+      ],
+      "env": [
+        {}
+      ],
+      "secrets": [
+        {}
+      ],
+      "logging": {
+        "max_size": 20,
+        "max_files": 10
+      }
+    }
+  ]
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

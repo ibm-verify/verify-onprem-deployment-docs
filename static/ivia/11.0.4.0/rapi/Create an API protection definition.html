@@ -1,0 +1,530 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Create an API protection definition</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To create an API protection definition, issue an HTTP POST command on the                    definitions resource URI. </doc></p>
+<p><doc>   As part of the create process, a pre-token generation and a post-token                    generation mapping rule is automatically generated for each definition.                    These mapping rules are JavaScript code files that run during the OAuth 2.0                    flow.  They can be exported from the appliance, updated, and replaced. </doc></p>
+<p><doc>   Note: For the change to take effect, it must be deployed as                          described in the Configuration changes commit process. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/definitions/</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A unique name for the API protection definition.</td>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The id to assign to the new API protection definition. The value must be unique. If not provided a unique ID will be generated.</td>
+</tr>
+<tr>
+<td class="mono">accessPolicyId</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The id of access policy assigned to this definition.</td>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A description of the API protection definition. If not provided, the description is set to an empty string, "".</td>
+</tr>
+<tr>
+<td class="mono">grantTypes</td>
+<td class="mono">String[]</td>
+<td>No</td>
+<td>A list of supported authorization grant types. Valid values are "AUTHORIZATION_CODE", "RESOURCE_OWNER_PASSWORD_CREDENTIALS", "CLIENT_CREDENTIALS", "IMPLICIT_GRANT", "SAML_BEARER", "JWT_BEARER", and "DEVICE".  At least one must be specified.  The list is an array.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">tcmBehavior</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Identifies the Trusted Client Manager behavior concerning trusted clients and consent. Specify "ALWAYS_PROMPT" to always prompt the user to provide their consent for a new authorization grant.  Specify "NEVER_PROMPT" to allow implicit consent whereby the user is never shown a consent to authorize prompt.  Specify "PROMPT_ONCE_AND_REMEMBER" to have the user prompted for consent to authorize when a previous consent for the client with the particular scope is not already stored and to have the Trusted Client Manager store the consent decision when consent is granted so it can be referred to during the next access attempt.</td>
+</tr>
+<tr>
+<td class="mono">accessTokenLifetime</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Validity of the access token, in seconds. When this lifetime expires, the client cannot use the current access token to access the protected resource. If not provided, the access token lifetime is set to 3600 seconds.</td>
+</tr>
+<tr>
+<td class="mono">accessTokenLength</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Length (characters) of an access token. Maximum value is 500 characters. If not provided, the access token length is set to 20 characters.</td>
+</tr>
+<tr>
+<td class="mono">enforceSingleUseAuthorizationGrant</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>True if all tokens of the authorization grant should be revoked after an access token is validated. If not provided, the single-use authorization grant is not enforced.</td>
+</tr>
+<tr>
+<td class="mono">authorizationCodeLifetime</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Validity period, in seconds, of the authorization code. This field is required if grantTypes includes "AUTHORIZATION_CODE". If not provided, the authorization code lifetime is set to 300 seconds.</td>
+</tr>
+<tr>
+<td class="mono">authorizationCodeLength</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Length of an authorization code.  This field is required if grantTypes includes "AUTHORIZATION_CODE". Maximum value is 500 characters. If not provided, the authorization code length is set to 30 characters.</td>
+</tr>
+<tr>
+<td class="mono">issueRefreshToken</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>True if a refresh token should be issued to the client. This option is only applicable when grantTypes includes "AUTHORIZATION_CODE" or "RESOURCE_OWNER_PASSWORD_CREDENTIALS". Otherwise, include this field with a value of false. If not provided, it is set to true.</td>
+</tr>
+<tr>
+<td class="mono">refreshTokenLength</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Length of a refresh token. Maximum value is 500 characters.If not provided, the refresh token length is set to 40 characters.</td>
+</tr>
+<tr>
+<td class="mono">maxAuthorizationGrantLifetime</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The maximum duration of a grant, in seconds, where the resource owner authorized the client to access the protected resource. When this lifetime expires, the resource owner must reauthorize the client to obtain an authorization grant to access the protected resource. The maximum value is 604800 seconds; the minimum is 1.  The value for this lifetime must be greater than the values specified for the authorization code and access token lifetimes. If not provided, the value is set to 604800.</td>
+</tr>
+<tr>
+<td class="mono">enforceSingleAccessTokenPerGrant</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>True if previously granted access tokens should be revoked after a new access token is generated by presenting the refresh token to the authorization server. Applicable if issueRefreshToken is true. Otherwise, include this field with a value of false. If not provided, the single access token per authorization grant is enforced.</td>
+</tr>
+<tr>
+<td class="mono">doNotRotateRefreshToken</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>True if Refresh token rotate is enabled. Applicable if issueRefreshToken is true.</td>
+</tr>
+<tr>
+<td class="mono">enableMultipleRefreshTokensForFaultTolerance</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>True if multiple refresh tokens are stored so that the old refresh token is valid until the new refresh token is successfully delivered. Applicable if issueRefreshToken is true. Otherwise, include this field with a value of false. If not provided, the default value is false.</td>
+</tr>
+<tr>
+<td class="mono">pinPolicyEnabled</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>True if the refresh token will be further protected with a PIN provided by the API protection client. Applicable when issueRefreshToken is true.  Otherwise, include this field with a value of false. If not provided, the PIN policy is disabled.</td>
+</tr>
+<tr>
+<td class="mono">pinLength</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The length of a PIN.  Applicable when pinPolicyEnabled is true. Maximum value is 12 characters. Minimum value is 3 characters. If not provided, the PIN length is set to 4 characters.</td>
+</tr>
+<tr>
+<td class="mono">tokenCharSet</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>String of characters that can be used to generate tokens. If not provided, the value will be set to alphanumeric character set, "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz".  The maximum number of token characters that can be specified is 200.</td>
+</tr>
+<tr>
+<td class="mono">oidc</td>
+<td class="mono">oidcConfig</td>
+<td>No</td>
+<td>The OIDC configuration for this API protection definition.</td>
+</tr>
+<tr>
+<td class="mono">attributeSources</td>
+<td class="mono">attributeSources[]</td>
+<td>No</td>
+<td>Array of configured attribute sources to use in id_token generation and userinfo requests<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">hashSecrets</td>
+<td class="mono">Boolean</td>
+<td>Yes</td>
+<td>Whether or not to use a one way hash on the client secret before storing. If set to true the secret can no longer be retrieved once it has been created. Use the client secret rotation API to update the secret and optionally keep the old secret active. Note that once hashSecrets is set to true, it cannot be changed.</td>
+</tr>
+<tr>
+<td class="mono">maxActiveSecrets</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The maximum number of secrets that can be active for a client at any given time.  If not provided, the value will be set to 2. Valid values are in the range 1 to 10. Only valid when hashSecrets is true.</td>
+</tr>
+<tr>
+<td class="mono">minSecretCharacters</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>The minimum number of characters that a client secret must contain. If not specified the value will be set to 0. A value of 0 means there is no minimum. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>oidcConfig</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">enabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>If OpenID Connect is enabled for this definition.</td>
+</tr>
+<tr>
+<td class="mono">iss</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The issuer identifier of this definition. Should have the prefix 'https://'.</td>
+</tr>
+<tr>
+<td class="mono">poc</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The Point of Contact URL for this definition, must be a valid URL. Should include the junction portion.</td>
+</tr>
+<tr>
+<td class="mono">lifetime</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The lifetime of the id_tokens issued</td>
+</tr>
+<tr>
+<td class="mono">alg</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The signing algorithm for the JWT, can be any combination of the following: HS/ES/RS 256/384/512, Eg RS256. If HS* signing is used, clients MUST have a client secret to form JWTs. Default value is 'RS256'</td>
+</tr>
+<tr>
+<td class="mono">db</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The database containing the signing key for RS/ES signing methods.</td>
+</tr>
+<tr>
+<td class="mono">cert</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The certificate label of the signing key for RS/ES signing methods.</td>
+</tr>
+<tr>
+<td class="mono">enc</td>
+<td class="mono">oidcEncConfig</td>
+<td>No</td>
+<td>JWT encrption config.</td>
+</tr>
+<tr>
+<td class="mono">includeIssInAuthResp</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>If ISS should included in the authorization response.</td>
+</tr>
+<tr>
+<td class="mono">dynamicClients</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Whether or not the client registration endpoint will be enabled for this definition. If not presented in an update or create then a value of 'false' will be used.</td>
+</tr>
+<tr>
+<td class="mono">issueSecret</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Whether or not a client secret will be issued to dynamic clients. When this is set to true, a client secret will only be issued to a client registration request which is made by an authenticated user. If not presented in an update or create then a value of 'false' will be used.</td>
+</tr>
+<tr>
+<td class="mono">oidcCompliant</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Whether or not the definition should be strictly OIDC Compliant.</td>
+</tr>
+<tr>
+<td class="mono">fapiCompliant</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Whether or not the definition should be strictly FAPI Compliant. Setting this to true will automatically set OIDC Compliant to true. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>attributeSources</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">attributeName</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Name the attribute should be exposed as.</td>
+</tr>
+<tr>
+<td class="mono">attributeSourceId</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Reference to the attribute source which should be used to retrieve the value. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>oidcEncConfig</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">enabled</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>is encryption enabled for this definition.</td>
+</tr>
+<tr>
+<td class="mono">alg</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The key agreement algorithm for encryption. See LMI for choices. Default value is 'RSA-OAEP-256'.</td>
+</tr>
+<tr>
+<td class="mono">enc</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The encryption algorithm. Default value is 'A128CBC-HS256'. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ POST https://{appliance_hostname}/iam/access/v8/definitions/
+
+ POST_DATA: {
+   "name":"myDefinition1",
+   "accessPolicyId":12,
+   "description":"My test definition",
+   "grantTypes":["AUTHORIZATION_CODE"],
+   "tcmBehavior":"NEVER_PROMPT",
+   "accessTokenLifetime":3600,
+   "accessTokenLength":20,
+   "enforceSingleUseAuthorizationGrant":false,
+   "authorizationCodeLifetime":300,
+   "authorizationCodeLength":30,
+   "issueRefreshToken":true,
+   "refreshTokenLength":40,
+   "maxAuthorizationGrantLifetime":604800,
+   "enforceSingleAccessTokenPerGrant":true,
+   "enableMultipleRefreshTokensForFaultTolerance":true,
+   "pinPolicyEnabled":false,
+   "doNotRotateRefreshToken":false,
+   "pinLength":5,
+   "tokenCharSet":"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+   "hashSecrets":true,
+   "maxActiveSecrets":2,
+   "minSecretCharacters": 40,
+   "oidc":{
+     "enabled":true,
+     "alg":"RS256",
+     "db":"rt_profile_keys",
+     "cert":"server",
+     "poc":"https://www.myWebSEAL.com",
+     "lifetime":3600,
+     "includeIssInAuthResp":true,
+     "enc":{
+       "enabled":false
+     },
+     "attributeSources":[
+       {
+         "attributeName": "exampleAttribute",
+         "attributeSourceId": "1"
+       }
+     ]
+   }
+ }
+
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 201</h3>
+<div class="content">
+<p>Created. A new resource was created. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Location: https://{appliance_hostname}/iam/access/v8/{object}/{id}</td>
+<td>URI to newly created object. </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">201 Created</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

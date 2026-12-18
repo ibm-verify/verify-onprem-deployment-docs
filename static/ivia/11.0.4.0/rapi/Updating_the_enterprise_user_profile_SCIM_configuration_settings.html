@@ -1,0 +1,418 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Updating the enterprise user profile SCIM configuration settings</h1>
+<div id="info">
+<div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP PUT command on the enterprise users SCIM configuration resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/mga/scim/configuration/urn:ietf:params:scim:schemas:extension:enterprise:2.0:User</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">mappings</td>
+<td class="mono">scimMappingsJsonResponse[]</td>
+<td>No</td>
+<td>The list of SCIM enterprise user attribute mappings <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingsJsonResponse</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">scim_attribute</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the SCIM attribute being mapped</td>
+</tr>
+<tr>
+<td class="mono">mapping</td>
+<td class="mono">scimMappingJsonResponse[]</td>
+<td>No</td>
+<td>For a complex SCIM attribute - the list of mappings for this attribute.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">mapping</td>
+<td class="mono">scimMappingJsonResponse</td>
+<td>No</td>
+<td>For a simple SCIM attribute - the mapping for this attribute.</td>
+</tr>
+<tr>
+<td class="mono">mapping</td>
+<td class="mono">scimMappingExtAttrJsonResponse[]</td>
+<td>No</td>
+<td>For a multivalued SCIM attribute - the list of extended attribute mappings for this attribute. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingJsonResponse</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of attribute to map to the SCIM attribute (ldap/session/fixed).</td>
+</tr>
+<tr>
+<td class="mono">source</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The attribute to map to the SCIM attribute.</td>
+</tr>
+<tr>
+<td class="mono">scim_subattribute</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>For a multivalued attribute - the second level SCIM attribute name to be mapped. Eg: work or home for SCIM attribute email. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingExtAttrJsonResponse</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">extended_scim_attributes</td>
+<td class="mono">scimExtAttributeJsonResponse[]</td>
+<td>No</td>
+<td>The list of extended attributes. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimExtAttributeJsonResponse</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the extended attribute (eg: type/primary/display/etc) These are the valid attributes from the schema. The type attribute is a mandatory extended attribute.</td>
+</tr>
+<tr>
+<td class="mono">source</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The source of the name value. Can be an LDAP attribute, session attribute or fixed value depending on the type.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The type of attribute to map this scim extended attribute to (ldap/session/fixed). If the name of the extended attribute is "type" this value must be set as "fixed". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ PUT https://{appliance_hostname}/mga/scim/configuration/urn:ietf:params:scim:schemas:extension:enterprise:2.0:User
+ PUT_DATA:
+ {
+     "mappings":[
+         {
+             "mapping": {"source":"employeeNumber","type":"ldap"},
+             "scim_attribute":"employeeNumber"
+         }
+     ]
+ }</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">urn:ietf:params:scim:schemas:extension:enterprise:2.0:User</td>
+<td class="mono desc20">scimUpEntJsonResponse</td>
+<td class="desc">The list of SCIM enterprise user profile mappings. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimUpEntJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">mappings</td>
+<td class="mono desc20">scimMappingsJsonResponse[]</td>
+<td class="desc">The list of SCIM enterprise user attribute mappings <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingsJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">scim_attribute</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the SCIM attribute being mapped</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">scimMappingJsonResponse[]</td>
+<td class="desc">For a complex SCIM attribute - the list of mappings for this attribute.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">scimMappingJsonResponse</td>
+<td class="desc">For a simple SCIM attribute - the mapping for this attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">scimMappingExtAttrJsonResponse[]</td>
+<td class="desc">For a multivalued SCIM attribute - the list of extended attribute mappings for this attribute. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of attribute to map to the SCIM attribute (ldap/session/fixed).</td>
+</tr>
+<tr>
+<td class="mono desc20">source</td>
+<td class="mono desc20">String</td>
+<td class="desc">The attribute to map to the SCIM attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">scim_subattribute</td>
+<td class="mono desc20">String</td>
+<td class="desc">For a multivalued attribute - the second level SCIM attribute name to be mapped. Eg: work or home for SCIM attribute email. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimMappingExtAttrJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">extended_scim_attributes</td>
+<td class="mono desc20">scimExtAttributeJsonResponse[]</td>
+<td class="desc">The list of extended attributes. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>scimExtAttributeJsonResponse Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the extended attribute (eg: type/primary/display/etc) These are the valid attributes from the schema. The type attribute is a mandatory extended attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">source</td>
+<td class="mono desc20">String</td>
+<td class="desc">The source of the name value. Can be an LDAP attribute, session attribute or fixed value depending on the type.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of attribute to map this scim extended attribute to (ldap/session/fixed). If the name of the extended attribute is "type" this value must be set as "fixed". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 OK
+ {
+     "mappings":[
+         {
+             "mapping":{"source":"employeeNumber","type":"ldap"},
+             "scim_attribute":"employeeNumber"
+         }
+     ]
+ }
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

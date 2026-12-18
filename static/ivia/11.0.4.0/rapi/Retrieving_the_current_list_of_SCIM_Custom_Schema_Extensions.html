@@ -1,0 +1,386 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving the current list of SCIM Custom Schema Extensions</h1>
+<div id="info">
+<div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP GET command on the Verify Identity Access SCIM Custom Schema Extensions resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/mga/scim/configuration/schema_extensions</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+ GET https://{appliance_hostname}/mga/scim/configuration/schema_extensions
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">The URN of the custom schema extension. This is the key that will be present in the SCIM User Payload.</td>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the custom schema extension.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">A description of the custom schema extension.</td>
+</tr>
+<tr>
+<td class="mono desc20">attributes</td>
+<td class="mono desc20">Custom Schema Attributes[]</td>
+<td class="desc">The list of custom attributes. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h4>Custom Schema Attributes Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the custom attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">A description of the custom attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of the attribute. Can be one of: string, boolean, decimal, integer, dateTime, reference, complex (object), binary.</td>
+</tr>
+<tr>
+<td class="mono desc20">multiValued</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether or not the attribute is an array or singular.</td>
+</tr>
+<tr>
+<td class="mono desc20">required</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether or not the attribute is required.</td>
+</tr>
+<tr>
+<td class="mono desc20">mutability</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates whether or not an attribute is modifiable. Can be one of: readOnly, readWrite, immutable, writeOnly, adminWrite, userWrite.</td>
+</tr>
+<tr>
+<td class="mono desc20">returned</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates when an attribute is returned in a response (e.g., to a query). Can be one of: always, never, default, request.</td>
+</tr>
+<tr>
+<td class="mono desc20">canonicalValues</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">A collection of canonical values. Enforced when the user is modified in a POST/PATCH/PUT request.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">Custom Schema Attribute Mapping</td>
+<td class="desc">The mapping of this attribute to either LDAP, Session, or Fixed values. Must be included if type is not "complex".</td>
+</tr>
+<tr>
+<td class="mono desc20">subAttributes</td>
+<td class="mono desc20">Custom Schema Sub-Attributes[]</td>
+<td class="desc">The list of custom sub-attributes. Must be included if type is "complex". <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Custom Schema Attribute Mapping Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">sourceType</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of the source to fetch this custom attribute from. Can be one of: ldap, session, fixed.</td>
+</tr>
+<tr>
+<td class="mono desc20">sourceAttribute</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the LDAP or Session attribute to source the attribute value from, or the fixed value, depending on the source type. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Custom Schema Sub-Attributes Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the custom attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">A description of the custom attribute.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The type of the attribute. Can be one of: string, boolean, decimal, integer, dateTime, reference, complex (object), binary.</td>
+</tr>
+<tr>
+<td class="mono desc20">multiValued</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether or not the attribute is an array or singular.</td>
+</tr>
+<tr>
+<td class="mono desc20">required</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether or not the attribute is required.</td>
+</tr>
+<tr>
+<td class="mono desc20">mutability</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates whether or not an attribute is modifiable. Can be one of: readOnly, readWrite, immutable, writeOnly, adminWrite, userWrite.</td>
+</tr>
+<tr>
+<td class="mono desc20">returned</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates when an attribute is returned in a response (e.g., to a query). Can be one of: always, never, default, request.</td>
+</tr>
+<tr>
+<td class="mono desc20">canonicalValues</td>
+<td class="mono desc20">String[]</td>
+<td class="desc">A collection of canonical values. Enforced when the user is modified in a POST/PATCH/PUT request.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">mapping</td>
+<td class="mono desc20">Custom Schema Attribute Mapping</td>
+<td class="desc">The mapping of this attribute to either LDAP, Session, or Fixed values. Must be included if type is not "complex". </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">200 OK
+ Content-Type:application/json
+ [
+   {
+     "id": "urn:UserAttributes",
+     "name": "Custom User Attributes",
+     "description": "",
+     "attributes": [
+       {
+         "name": "accountLocked",
+         "description": "A boolean attr that is read only.",
+         "type": "boolean",
+         "multiValued": false,
+         "required": true,
+         "mutability": "readOnly",
+         "returned": "default",
+         "mapping": {
+           "sourceAttribute": "pwdAccountLocked",
+           "sourceType": "ldap"
+         }
+       },
+       {
+         "name": "customArray",
+         "description": "An array of strings.",
+         "type": "string",
+         "multiValued": true,
+         "required": true,
+         "mutability": "readWrite",
+         "returned": "default",
+         "mapping": {
+           "sourceAttribute": "customArr",
+           "sourceType": "ldap"
+         }
+       },
+       {
+         "name": "customObj",
+         "description": "A custom object with sub-attributes.",
+         "type": "complex",
+         "multiValued": false,
+         "required": false,
+         "mutability": "readWrite",
+         "returned": "default",
+         "subAttributes": [
+           {
+             "name": "customSubAttribute",
+             "description": "The child attribute of customObj, which can only be 1 of the configured canonical values.",
+             "type": "string",
+             "multiValued": false,
+             "required": false,
+             "mutability": "readWrite",
+             "returned": "default",
+             "canonicalValues": [
+               "a",
+               "b",
+               "c"
+             ],
+             "mapping": {
+               "sourceAttribute": "customSubAttr",
+               "sourceType": "ldap"
+             }
+           }
+         ]
+       }
+     ]
+   }
+ ]</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving the currently assigned addresses</h1>
+<div id="info">
+<div class="content"><p><doc>  The currently assigned addresses includes all devices and their addresses that are currently active on the appliance.                   This includes the automatically assigned local addresses and DHCP IP addresses received by the appliance. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/sys/ifaces</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table><tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr></table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>Request Successful</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">ContentType:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">interfaces</td>
+<td class="mono desc20">Active Interfaces[]</td>
+<td class="desc">The active network interfaces on this system. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Active Interfaces Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">device</td>
+<td class="mono desc20">String</td>
+<td class="desc">The system device.</td>
+</tr>
+<tr>
+<td class="mono desc20">label</td>
+<td class="mono desc20">String</td>
+<td class="desc">The interface label.</td>
+</tr>
+<tr>
+<td class="mono desc20">ipv4</td>
+<td class="mono desc20">Active IP Address[]</td>
+<td class="desc">The active IPv4 addresses on this device.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">ipv6</td>
+<td class="mono desc20">Active IP Address[]</td>
+<td class="desc">The active IPv6 addresses on this device. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Active IP Address Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">scope</td>
+<td class="mono desc20">String</td>
+<td class="desc">The address scope.</td>
+</tr>
+<tr>
+<td class="mono desc20">address</td>
+<td class="mono desc20">String</td>
+<td class="desc">The IP address.</td>
+</tr>
+<tr>
+<td class="mono desc20">maskOrPrefix</td>
+<td class="mono desc20">String</td>
+<td class="desc">The IPv4 netmask or IPv6 prefix for this address.</td>
+</tr>
+<tr>
+<td class="mono desc20">broadcastAddress</td>
+<td class="mono desc20">String</td>
+<td class="desc">The broadcast address associated with the address. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+  200 OK
+  ContentType:application/json
+  {
+    "interfaces": [
+      {
+        "device": "eth0",
+        "label":  "1.1",
+        "ipv4": [
+          {
+            "scope":            "global",
+            "address":          "10.12.13.10",
+            "maskOrPrefix":     "24",
+            "broadcastAddress": "10.12.13.255"
+          },
+          {
+            "scope":            "global",
+            "address":          "10.12.13.105",
+            "maskOrPrefix":     "24",
+            "broadcastAddress": "10.12.13.255"
+          }
+        ],
+        "ipv6": [
+          {
+            "scope":            "link",
+            "address":          "fe80::5054:ff:fe7d:2b2d",
+            "maskOrPrefix":     "64",
+            "broadcastAddress": ""
+          }
+        ]
+      },
+      {
+        "device": "eth1",
+        "label":  "1.2",
+        "ipv4": [
+          {
+            "scope":            "global",
+            "address":          "10.12.14.9",
+            "maskOrPrefix":     "24",
+            "broadcastAddress": "10.12.14.255"
+          },
+          {
+            "scope":            "global",
+            "address":          "10.12.14.8",
+            "maskOrPrefix":     "24",
+            "broadcastAddress": "10.12.14.255"
+          }
+        ],
+        "ipv6": [
+          {
+            "scope":            "link",
+            "address":          "fe80::5054:ff:fe1d:4f64",
+            "maskOrPrefix":     "64",
+            "broadcastAddress": ""
+          }
+        ]
+      },
+       ...
+    ]
+  }
+ </pre>
+</div>
+</div>
+</body>
+</html>

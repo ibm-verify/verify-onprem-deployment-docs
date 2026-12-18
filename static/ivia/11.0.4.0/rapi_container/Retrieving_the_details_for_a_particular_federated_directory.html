@@ -1,0 +1,130 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving the details for a particular federated directory</h1>
+<div id="info">
+<div class="content"><p><doc> To retrieve the details of a particular federated directory, issue an HTTP GET command on the federated directory resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/isam/runtime_components/federated_directories/{directory_name}/v1</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">directory_name</td>
+<td>The federated directory name. Special characters must be URI encoded.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table><tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr></table>
+<h3>Request Example</h3>
+<pre class="filled">
+ GET https://{appliance_hostname}/isam/runtime_components/federated_directories/inst1/v1
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>OK, The request was successful.</p>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">The identifier for the federated directory.</td>
+</tr>
+<tr>
+<td class="mono desc20">hostname</td>
+<td class="mono desc20">String</td>
+<td class="desc">The hostname for the directory</td>
+</tr>
+<tr>
+<td class="mono desc20">port</td>
+<td class="mono desc20">String</td>
+<td class="desc">The port used to communicate with the directory</td>
+</tr>
+<tr>
+<td class="mono desc20">bind_dn</td>
+<td class="mono desc20">String</td>
+<td class="desc">The dn used to authenticate with the directory.  May be "anonymous" for anonymous LDAP bind.</td>
+</tr>
+<tr>
+<td class="mono desc20">ignore_if_down</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether the server will continue to operate using the other configured federated registries if this user registry is unavailable.</td>
+</tr>
+<tr>
+<td class="mono desc20">use_ssl</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Whether or not SSL is used to communicate with the directory.</td>
+</tr>
+<tr>
+<td class="mono desc20">client_cert_label</td>
+<td class="mono desc20">String</td>
+<td class="desc">The client certificate to use when communicating with the directory using SSL.</td>
+</tr>
+<tr>
+<td class="mono desc20">suffix</td>
+<td class="mono desc20">Suffix[]</td>
+<td class="desc">A json array representing the suffixes that are configured for this directory. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Suffix Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">id</td>
+<td class="mono desc20">String</td>
+<td class="desc">The identifier for the suffix. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+ 200 ok
+
+ {
+   "id":"inst1",
+   "hostname":"1.2.3.4",
+   "port":"389",
+   "bind_dn":"cn=root",
+   "ignore_if_down":false,
+   "use_ssl":false,
+   "client_cert_label":"label",
+   "suffix":
+   [
+     {
+       "id":"o=ibm"
+     }
+   ]
+ }
+ </pre>
+</div>
+</div>
+</body>
+</html>

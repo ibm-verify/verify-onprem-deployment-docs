@@ -1,0 +1,265 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Create a risk profile</h1>
+<div id="info">
+<div class="content">
+<p><doc>   To create a risk profile, issue an HTTP POST command on the   					 /risk/profiles resource URI. </doc></p>
+<p><doc>   Note: For the change to take effect, it must be deployed as                           described in the Configuration changes commit process. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/iam/access/v8/risk/profiles/</p>
+<h3>Method</h3>
+<p class="filled">POST</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization: Basic</td>
+<td>Basic authentication header. </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service. </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>Yes</td>
+<td>A brief description of the risk profile. If omitted, the description is set to null.</td>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>A unique name for the risk profile.</td>
+</tr>
+<tr>
+<td class="mono">active</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>True indicates this risk profile is the currently active risk profile. Only one profile can be active at a time.</td>
+</tr>
+<tr>
+<td class="mono">attributes</td>
+<td class="mono">riskProfileAttributeRequest[]</td>
+<td>Yes</td>
+<td>Array of attributes comprising this risk profile and the weight value of each attribute which is used in determining the risk score.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">predefined</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>False to indicate this risk profile is custom defined. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>riskProfileAttributeRequest</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">weight</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>Determines the importance of this attribute within the associated risk profile. A higher weight value indicates the attribute has more importance within the risk profile. The weight values of the attributes are used in determining the risk score or the level of risk associated with permitting a request to access a resource.</td>
+</tr>
+<tr>
+<td class="mono">attributeID</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Internally assigned ID value of the attribute.  The attribute must have a type field value of 'true' for 'risk'. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ POST https://{appliance_hostname}/iam/access/v8/risk/profiles/
+ 
+ POST_DATA: {
+ "name":"myLocation",
+ "active":false,
+ "attributes":[{"weight":50,"attributeID":"28"},
+               {"weight":10,"attributeID":"32"},
+               {"weight":10,"attributeID":"33"},
+               {"weight":10,"attributeID":"34"}],
+ "predefined":false
+ }
+ 
+ Note:  To determine the attributeID value for adding attributes
+ to a risk profile, issue an HTTP GET command on the attributes resource URI:  
+ https://{appliance_hostname}/iam/access/v8/attributes/.
+ 
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 201</h3>
+<div class="content">
+<p>Created. A new resource was created. The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Location: https://{appliance_hostname}/iam/access/v8/{object}/{id}</td>
+<td>URI to newly created object. </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">201 Created</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>Bad Request. There is a problem with the request. The JSON result describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>Not Found. The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 409</h3>
+<div class="content">
+<p>Conflict. The JSON result indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting. </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">result</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Replacing all OIDC Provider clients</h1>
+<div id="info">
+<div class="content"><p><doc> To replace all OIDC Provider clients, issue an HTTP PUT command on the OIDC Provider clients resource URI. The request body may be a single client object or a JSON array of client objects. For each client that already exists, set secret to "********" to leave its stored secret untouched, or to an empty string to remove the secret and make the client a public client. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/administration_uis/clients/v1</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">name</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The unique name identifying the client.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The client type. This must be the name of an installed container type or "other", as returned by GET @rd_base_path/container_types/v1.</td>
+</tr>
+<tr>
+<td class="mono">secret</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The client secret used for authentication. This property is required. The secret is stored obfuscated and is never returned: responses show "********". On an update of an existing client, send "********" to leave the stored secret untouched. Send an empty string ("") to remove the secret, which makes the client a public client. Any other value sets a new secret. "********" is rejected with a 400 if the client does not exist or has no secret.</td>
+</tr>
+<tr>
+<td class="mono">description</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>An optional human-readable description of the client (may be omitted or null).</td>
+</tr>
+<tr>
+<td class="mono">redirectUris</td>
+<td class="mono">OIDC Provider Redirect URI[]</td>
+<td>No</td>
+<td>One or more absolute URIs registered as permitted redirect targets.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">postLogoutRedirectUris</td>
+<td class="mono">OIDC Provider Redirect URI[]</td>
+<td>No</td>
+<td>Zero or more absolute URIs to redirect to after logout (optional).<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">adminUiUris</td>
+<td class="mono">OIDC Provider Redirect URI[]</td>
+<td>No</td>
+<td>Zero or more absolute http or https URLs of administration UIs for this client (optional).<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono">scopes</td>
+<td class="mono">OIDC Provider Scope[]</td>
+<td>No</td>
+<td>One or more OAuth 2.0 scopes granted to this client. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed">Note: Request body is an array.</b><br><h4>OIDC Provider Redirect URI</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">uri</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>An absolute URI that the provider is permitted to redirect to after authentication. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>OIDC Provider Scope</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">value</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>An OAuth 2.0 scope string granted to the client (e.g. "openid", "profile", "email"). </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">PUT https://{appliance_hostname}/administration_uis/clients/v1
+ PUT_DATA: [
+   {
+     "name": "my-app",
+     "type": "confidential",
+     "secret": "s3cr3t",
+     "redirectUris": [
+       { "uri": "https://my-app.example.com/callback" }
+     ],
+     "scopes": [
+       { "value": "openid" }
+     ]
+   }
+ ]
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">name</td>
+<td class="mono desc20">String</td>
+<td class="desc">The unique name identifying the client.</td>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">The client type. This must be the name of an installed container type or "other", as returned by GET @rd_base_path/container_types/v1.</td>
+</tr>
+<tr>
+<td class="mono desc20">secret</td>
+<td class="mono desc20">String</td>
+<td class="desc">The client secret used for authentication. This property is required. The secret is stored obfuscated and is never returned: responses show "********". On an update of an existing client, send "********" to leave the stored secret untouched. Send an empty string ("") to remove the secret, which makes the client a public client. Any other value sets a new secret. "********" is rejected with a 400 if the client does not exist or has no secret.</td>
+</tr>
+<tr>
+<td class="mono desc20">description</td>
+<td class="mono desc20">String</td>
+<td class="desc">An optional human-readable description of the client (may be omitted or null).</td>
+</tr>
+<tr>
+<td class="mono desc20">redirectUris</td>
+<td class="mono desc20">OIDC Provider Redirect URI[]</td>
+<td class="desc">One or more absolute URIs registered as permitted redirect targets.<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">postLogoutRedirectUris</td>
+<td class="mono desc20">OIDC Provider Redirect URI[]</td>
+<td class="desc">Zero or more absolute URIs to redirect to after logout (optional).<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">adminUiUris</td>
+<td class="mono desc20">OIDC Provider Redirect URI[]</td>
+<td class="desc">Zero or more absolute http or https URLs of administration UIs for this client (optional).<p>Note: This is an array of elements.</p>
+</td>
+</tr>
+<tr>
+<td class="mono desc20">scopes</td>
+<td class="mono desc20">OIDC Provider Scope[]</td>
+<td class="desc">One or more OAuth 2.0 scopes granted to this client. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed">Note: Response body is an array.</b><br><h4>OIDC Provider Redirect URI Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">uri</td>
+<td class="mono desc20">String</td>
+<td class="desc">An absolute URI that the provider is permitted to redirect to after authentication. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>OIDC Provider Scope Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">value</td>
+<td class="mono desc20">String</td>
+<td class="desc">An OAuth 2.0 scope string granted to the client (e.g. "openid", "profile", "email"). </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">
+
+ 200 OK
+
+ [
+   {
+     "name": "my-app",
+     "type": "confidential",
+     "secret": "********",
+     "redirectUris": [
+       { "uri": "https://my-app.example.com/callback" }
+     ],
+     "scopes": [
+       { "value": "openid" }
+     ],
+     "dateCreated": "2026-01-15T10:30:00"
+   }
+ ]
+ </pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">If a required parameter is missing, the following JSON is returned:
+ {"error": "Parameter is required : type"}
+
+ If a parameter is not valid, for example a type that is not the name of an installed container type, the following JSON is returned:
+ {"error": "Parameter is not valid : type"}
+ </pre>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

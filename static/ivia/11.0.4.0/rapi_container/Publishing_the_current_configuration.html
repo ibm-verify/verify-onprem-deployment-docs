@@ -1,0 +1,81 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Publishing the current configuration</h1>
+<div id="info">
+<div class="content">
+<p><doc> To publish the current configuration, issue a HTTP PUT request to the publish URL. </doc></p>
+<p><doc> This operation will publish the current configuration to the shared volume. </doc></p>
+<p><doc> The published configuration is placed on the shared volume and any containers on the same host which use the same shared volume will automatically apply it when starting up. </doc></p>
+<p><doc> Each runtime container will need to be restarted or refreshed to receive the updated configuration. Consult the Information Center for further information. </doc></p>
+<p><doc> The existing published configuration on the shared volume will be overwritten by this operation. </doc></p>
+<p><doc> Any pending changes must be deployed before this operation is performed or they will not be included in the published configuration. </doc></p>
+</div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/docker/publish</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">PUT https://{appliance_hostname}/core/docker/publish</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 201</h3>
+<div class="content">
+<p>The configuration was published successfully. The JSON response contains the filename of the published configuration that was created or updated on the shared volume.</p>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">filename</td>
+<td class="mono desc20">String</td>
+<td class="desc">The file name of the published configuration created/updated on the shared volume. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">On Verify Identity Access version 11.0.0.0, running on a docker host with the hostname "isva-ibm-com".
+
+ {"filename":"isva_10.0.0.0_published_isva-ibm-com.snapshot"}</pre>
+</div>
+<h3>Code: 500</h3>
+<div class="content"><p>An internal error occurred while attempting to publish the configuration.</p></div>
+</div>
+</body>
+</html>

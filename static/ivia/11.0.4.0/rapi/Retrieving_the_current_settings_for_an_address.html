@@ -1,0 +1,211 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving the current settings for an address</h1>
+<div id="info">
+<div class="content"><p><doc> To complete this operation with the RESTful web service, issue an HTTP GET command on the application interface addresses resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/isam/application_interfaces/{interface_id}/addresses/{id}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">interface_id</td>
+<td>ID of the application interface. Valid values are P.1, P.2, P.3, and P.4.</td>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td>A unique identifier that is generated for each address on an application interface. Valid values are 0-98.</td>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">GET https://{appliance_hostname}/isam/application_interfaces/{interface_id}/addresses/{id}</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">type</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates whether the address is an IPv4 address or an IPv6 address. The value is ipv4 or ipv6.</td>
+</tr>
+<tr>
+<td class="mono desc20">enabled</td>
+<td class="mono desc20">Boolean</td>
+<td class="desc">Indicates whether the address is enabled. The value is true or false.</td>
+</tr>
+<tr>
+<td class="mono desc20">mode4</td>
+<td class="mono desc20">String</td>
+<td class="desc">Indicates whether the address is static or DHCP-assigned. The value is static or auto. This field is only returned if the address type is ipv4.</td>
+</tr>
+<tr>
+<td class="mono desc20">netmask</td>
+<td class="mono desc20">String</td>
+<td class="desc">If the mode4 parameter is set to static, this field contains the user specified IPv4 subnet mask. If the mode4 parameter is set to auto, this field contains the DHCP-assigned IPv4 subnet mask. Note: Because there is a lag between configuring an address and DHCP assigning the address value, this field might be empty for auto addresses. This field is only returned if the address type is ipv4.</td>
+</tr>
+<tr>
+<td class="mono desc20">prefix</td>
+<td class="mono desc20">String</td>
+<td class="desc">This field contains the user-specified IPv6 prefix. This field is only returned if the address type is ipv6.</td>
+</tr>
+<tr>
+<td class="mono desc20">address</td>
+<td class="mono desc20">String</td>
+<td class="desc">If the type parameter is set to ipv4 and the mode4 parameter is set to static, this field contains the user-specified IPv4 address. If the type parameter is set to ipv4 and the mode4 parameter is set to auto, this field contains the DHCP-assigned IPv4 address. Note: Because there is a lag between configuring an address and DHCP assigning the address value, this field might be empty for auto addresses. If the address type is IPv6, this field contains the user-specified IPv6 address. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">200 ok
+
+ {
+ "id":"The address identifier",
+ "type":"The address type (ipv4/ipv6)",
+ "enabled":"true/false",
+ "mode4":"static/auto",
+ "netmask":"The IPv4 subnet mask",
+ "prefix":"The IPv6 prefix",
+ "address":"The IP address"
+ }</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

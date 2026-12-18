@@ -1,0 +1,387 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Setting multiple tuning parameters</h1>
+<div id="info">
+<div class="content"><p><doc>     To complete this operation with the RESTful web service, issue an HTTP PUT command on the runtime tuning resource URI.                      All parameters are optional for this web service. If no parameters are specified, or if an invalid value is given for one or more parameters, no modifications will be made. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/mga/runtime_tuning/v1</p>
+<h3>Method</h3>
+<p class="filled">PUT</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Body</h3>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">accept_client_certs</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Controls whether client certificates will be accepted by the server.</td>
+</tr>
+<tr>
+<td class="mono">require_mtls</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Controls whether access to the server requires authentication using MTLS.</td>
+</tr>
+<tr>
+<td class="mono">enabled_server_protocols</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Specifies which secure protocols will be accepted when connecting to the server.  The value should correspond to a supported IBMJSSE2 option.  The current supported options include: TLS, TLSv1, TLSv1.1, TLSv1.2, and TLSv1.3.</td>
+</tr>
+<tr>
+<td class="mono">enable_sso</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Controls whether the LTPA single sign-on cookie is supported by the server.</td>
+</tr>
+<tr>
+<td class="mono">auto_restart</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Controls whether or not the runtime profile will be automatically restarted when configuration changes are deployed that require a restart to take effect.</td>
+</tr>
+<tr>
+<td class="mono">auto_reload</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Controls whether or not the runtime profile will be automatically reloaded when configuration changes are deployed that require a reload to take effect.</td>
+</tr>
+<tr>
+<td class="mono">trace_specification</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>Specifies the initial state for various trace components. This value conforms to the trace specification grammar.</td>
+</tr>
+<tr>
+<td class="mono">suppress_sensitive_trace</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Indicates whether to stop potentially sensitive information from being exposed in log and trace files.</td>
+</tr>
+<tr>
+<td class="mono">session_max_count</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Maximum number of sessions to allow in the session cache.</td>
+</tr>
+<tr>
+<td class="mono">session_invalidation_timeout</td>
+<td class="mono">Integer</td>
+<td>Yes</td>
+<td>Amount of time a session can go unused before it is no longer valid.</td>
+</tr>
+<tr>
+<td class="mono">session_reaper_poll_interval</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The wake-up interval, in seconds, for the process that removes invalid sessions. The minimum value is 30 seconds. If a value less than the minimum is entered, an appropriate value is automatically determined and used. This value overrides the default installation value, which is between 30 and 360 seconds, based off the session timeout value. Because the default session timeout is 30 minutes, the reaper interval is usually between 2 and 3 minutes.</td>
+</tr>
+<tr>
+<td class="mono">max_heap_size</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The maximum size of the JVM heap in MB.</td>
+</tr>
+<tr>
+<td class="mono">min_heap_size</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The minimum/initial size of the JVM in MB.</td>
+</tr>
+<tr>
+<td class="mono">shared_cache_size</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The size of the shared class cache, in megabytes, for the runtime JVM. When set, the shared class cache will be automatically configured. When removed, the existing cache will be destroyed.</td>
+</tr>
+<tr>
+<td class="mono">max_threads</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The maximum number of threads which will handle runtime requests. A default value of -1 is used. Any value that is less than or equal to 0 means the maximum number of threads is set to unlimited.</td>
+</tr>
+<tr>
+<td class="mono">min_threads</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The minimum number of threads which will handle runtime requests. A default value of -1 is used. Any value that is less than or equal to 0 means the minimum number of threads is set to the number of hardware threads.</td>
+</tr>
+<tr>
+<td class="mono">enable_crldp</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Whether CRL distribution point checking for the PKIX trust manager is enabled.</td>
+</tr>
+<tr>
+<td class="mono">dns_resolution_cache_lifetime</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The lifetime of the DNS resolution result cache.</td>
+</tr>
+<tr>
+<td class="mono">keystore</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the key database to use as the keystore.</td>
+</tr>
+<tr>
+<td class="mono">keystore_label</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the key in the keystore to be used as the SSL configurations key. This attribute is only required if the keystore has more than one key entry in it. If the keystore has more than one key entry and this attribute does not specify a key, then the JSSE picks a key.</td>
+</tr>
+<tr>
+<td class="mono">truststore</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the key database to use as the truststore.</td>
+</tr>
+<tr>
+<td class="mono">inbound_keystore</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the key database to use as the keystore for inbound SSL connections.</td>
+</tr>
+<tr>
+<td class="mono">inbound_keystore_label</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the key in the keystore to be used as the SSL configurations key for inbound SSL connections. This attribute is only required if the keystore has more than one key entry in it. If the keystore has more than one key entry and this attribute does not specify a key, then the JSSE picks a key.</td>
+</tr>
+<tr>
+<td class="mono">inbound_truststore</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The name of the key database to use as the truststore for inbound SSL connections.</td>
+</tr>
+<tr>
+<td class="mono">endpoints</td>
+<td class="mono">runtimeTuningEndpointJsonResponse[]</td>
+<td>No</td>
+<td>Information on all configured endpoints. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>runtimeTuningEndpointJsonResponse</h4>
+<table>
+<tr>
+<th class="desc20">Name</th>
+<th class="desc20">Type</th>
+<th class="desc20">Optional</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono">id</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>The interface and port, separated by a ':' character.</td>
+</tr>
+<tr>
+<td class="mono">interface</td>
+<td class="mono">String</td>
+<td>No</td>
+<td>This is a combination of the interface and IP address UUIDs, separated by a '.' character. To use the DHCP address on an adapter, replace the address UUID with either "dhcp.ipv4" for the IPv4 DHCP address or "dhcp.ipv6" for the IPv6 DHCP address. The special identifier all-application-interfaces may also be used to indicate that all application IP addresses will be used.</td>
+</tr>
+<tr>
+<td class="mono">port</td>
+<td class="mono">Integer</td>
+<td>No</td>
+<td>The port the endpoint will listen on.</td>
+</tr>
+<tr>
+<td class="mono">secure</td>
+<td class="mono">Boolean</td>
+<td>No</td>
+<td>Indicates whether the endpoint will use SSL. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Request Example</h3>
+<pre class="filled">
+ PUT https://{appliance_hostname}/mga/runtime_tuning/v1
+ POST_DATA: 
+ {"trace_specification":"*=info", 
+ "accept_client_certs":false,
+ "require_mtls":false,
+ "enabled_server_protocols":"TLSv1.2",
+ "enable_sso":false,
+ "auto_restart":false,
+ "auto_reload":false,
+ "console_log_level":"OFF",
+ "suppress_sensitive_trace":false,
+ "session_max_count": 1000,
+ "session_invalidation_timeout":1800,
+ "session_reaper_poll_interval":30,
+ "max_heap_size":1024,
+ "min_heap_size":512,
+ "shared_cache_size":256,
+ "max_threads":20,
+ "min_threads":10,
+ "max_files": 2,
+ "max_file_size": 40,
+ "enable_crldp":false,
+ "dns_resolution_cache_lifetime":604800
+ "keystore":"rt_profile_keys",
+ "keystore_label":"server",
+ "truststore":"rt_profile"keys",
+ "inbound_keystore":"rt_profile_keys",
+ "inbound_keystore_label":"server",
+ "inboundtruststore":"rt_profile"keys"
+ "endpoints":[
+     {"interface":"fb61cf92-a126-4d9d-9ef9-8dc3cf8ba298.dhcp.ipv4",
+      "port":80,
+      "secure":false},
+      {"interface":"38a69185-a61a-44a1-b574-a3b502f01414.f980aabe-80b7-4738-9cda-bccede8d34f2",
+      "port":8080,
+      "secure":true}
+ ]
+ }
+ </pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 204</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Example</h3>
+<pre class="filled">204 NO CONTENT</pre>
+</div>
+<h3>Code: 400</h3>
+<div class="content">
+<p>There is a problem with the request. The JSON message describes the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 404</h3>
+<div class="content">
+<p>File not Found, The requested service does not exist. The JSON message indicates which resource.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+<h3>Code: 500</h3>
+<div class="content">
+<p>An internal error occurred. The JSON message indicates the problem.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">message</td>
+<td class="mono desc20">String</td>
+<td class="desc">The error message. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br>
+</div>
+</div>
+</body>
+</html>

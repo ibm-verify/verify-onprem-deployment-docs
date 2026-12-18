@@ -1,0 +1,152 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="./RAPI.css">
+</head>
+<body>
+<h1 class="heading">Retrieving security action events for a Reverse Proxy instance</h1>
+<div id="info">
+<div class="content"><p><doc> To retrieve security action event records for a Reverse Proxy instance using the web service, issue an HTTP GET command on the resource URI. </doc></p></div>
+<hr>
+<h2>Request</h2>
+<div class="content">
+<h3>URL</h3>
+<p class="filled">https://{appliance_hostname}/analysis/reverse_proxy_traffic/pam_events?duration={duration}&amp;date={date}&amp;instance={instance}&amp;type={type}</p>
+<h3>Method</h3>
+<p class="filled">GET</p>
+<h3>URL Parameters</h3>
+<table>
+<tr>
+<th class="desc40">Parameter</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">appliance_hostname</td>
+<td>Host name of the appliance.</td>
+</tr>
+<tr>
+<td class="mono">date</td>
+<td>The starting time, represented as a UNIX time stamp.</td>
+</tr>
+<tr>
+<td class="mono">duration</td>
+<td>The duration of records from the starting time to retrieve, in seconds. (For example, 86400 for one day)</td>
+</tr>
+<tr>
+<td class="mono">instance</td>
+<td>The name of the Reverse Proxy instance to retrieve records for.</td>
+</tr>
+<tr>
+<td class="mono">type</td>
+<td>The type of actions to return. This is a sum of any of the type+x values listed in this table. For example, type=1 for dropped requests, type=3 for dropped requests and blocked clients, type=4 for ignored events, type=15 for all events. type+1 : Events that resulted in requests being dropped. type+2 : Events that resulted in clients being blocked. type+4 : Events that were ignored. type+8 : Events that were audited.</td>
+</tr>
+</table>
+<h3>Request Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Authorization</td>
+<td>Basic Authentication header </td>
+</tr>
+<tr>
+<td class="mono">Accept:application/json</td>
+<td>Required for requests to the service </td>
+</tr>
+</table>
+<h3>Request Example</h3>
+<pre class="filled">
+ Example 1: Retrieving security action events on the default2 instance that dropped requests or blocked clients. (type = 1 + 2 = 3)
+ GET https://{appliance_hostname}/analysis/reverse_proxy_traffic/pam_events?duration=86400&amp;date=1390323600&amp;instance=default2&amp;type=3
+
+ Example 2: Retrieving all security action events on the default instance. (type = 1 + 2 + 4 + 8 = 15)
+ GET https://{appliance_hostname}/analysis/reverse_proxy_traffic/pam_events?duration=86400&amp;date=1390323600&amp;instance=default&amp;type=15
+ 
+ Example 3: Retrieving just the security action events that dropped requests on the default instance. (type = 1)
+ GET https://{appliance_hostname}/analysis/reverse_proxy_traffic/pam_events?duration=86400&amp;date=1390323600&amp;instance=default&amp;type=1
+</pre>
+</div>
+<hr>
+<h2>Response</h2>
+<h3>Code: 200</h3>
+<div class="content">
+<p>The request was successful.</p>
+<h3>Headers</h3>
+<table>
+<tr>
+<th class="desc40">Header</th>
+<th class="desc">Description</th>
+</tr>
+<tr>
+<td class="mono">Content-Type:application/json</td>
+<td>Response is in JSON formatting </td>
+</tr>
+</table>
+<h3>Response Body</h3>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">bucket_size</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The interval of the records, in seconds. (For example, 600 for ten minutes, 86400 for 24 hours)</td>
+</tr>
+<tr>
+<td class="mono desc20">instance</td>
+<td class="mono desc20">String</td>
+<td class="desc">The name of the Reverse Proxy instance records were returned for.</td>
+</tr>
+<tr>
+<td class="mono desc20">start_time</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The time of the first record returned in this set.</td>
+</tr>
+<tr>
+<td class="mono desc20">records</td>
+<td class="mono desc20">Security Action Records[]</td>
+<td class="desc">The returned records. <p>Note: This is an array of elements.</p>
+</td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h4>Security Action Records Type Definition
+                      </h4>
+<table>
+<tr>
+<th class="desc30">Name</th>
+<th class="desc30">Type</th>
+<th class="desc40">Description</th>
+</tr>
+<tr>
+<td class="mono desc20">t</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The starting time of this interval.</td>
+</tr>
+<tr>
+<td class="mono desc20">e</td>
+<td class="mono desc20">Integer</td>
+<td class="desc">The total number of recorded actions during this interval. </td>
+</tr>
+</table>
+<b class="tabbed"></b><br><h3>Response Example</h3>
+<pre class="filled">200 ok
+ 
+ {
+  "bucket_size": 600,
+  "start_time":  1390323600,
+  "instance":    "default",
+  "records": [
+    {"t":1390323600, "e":318}, 
+    {"t":1390323600, "e":318},
+    ...
+   ],
+ }</pre>
+</div>
+</div>
+</body>
+</html>
